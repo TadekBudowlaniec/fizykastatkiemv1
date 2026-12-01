@@ -214,10 +214,25 @@
     "slug": "termodynamika",
     "name": "Termodynamika i ciepło",
     "dopelniacz": "termodynamiki",
-    "metaTeoria": "Termodynamika i ciepło - temperatura, ciepło właściwe, bilans cieplny i zasady termodynamiki. Wzory, definicje i wyjaśnienia krok po kroku do matury.",
+    "h1": "Termodynamika - wzory i zasady",
+    "singleCta": true,
+    "updated": "2026-12-01",
+    "metaTeoria": "Termodynamika - wzory i zasady: tabela czterech zasad termodynamiki, przemiany gazowe (praca, ciepło, energia wewnętrzna), ciepło właściwe i molowe, sprawność silnika.",
     "metaMatura": "Zadania maturalne z termodynamiki: bilans cieplny, ciepło właściwe, przemiany fazowe i I zasada termodynamiki. Rozwiązania krok po kroku i strategia CKE.",
-    "intro": "Termodynamika opisuje energię cieplną, temperaturę i przemiany energii. Poznasz tu ciepło właściwe, bilans cieplny, przemiany fazowe oraz zasady termodynamiki. To kluczowy dział na maturze z fizyki na poziomie rozszerzonym.",
+    "intro": "Termodynamika to dział fizyki, który opisuje przemiany energii: ciepło, pracę i energię wewnętrzną w układach złożonych z ogromnej liczby cząsteczek, np. w gazie zamkniętym w cylindrze. Najważniejszy wzór to I zasada termodynamiki ΔU = Q + W. Na maturze najczęściej trafiają się przemiany gazu doskonałego, bilans cieplny i sprawność silnika cieplnego.",
     "theory": [
+      {
+        "heading": "Zasady termodynamiki - wzory w tabeli",
+        "html": "<p>Najważniejsze wzory z termodynamiki mieszczą się w dwóch tabelach: zasady termodynamiki i przemiany gazowe. Każdy wzór przećwiczysz na zadaniach z rozwiązaniami krok po kroku: <a href=\"/zadania-z-fizyki/gazy-przemiany/\">zadania z przemian gazowych</a> oraz <a href=\"/zadania-z-fizyki/termodynamika/przemiany-fazowe/\">zadania z przemian fazowych</a>.</p><table><thead><tr><th>Zasada</th><th>Co mówi</th><th>Wzór</th></tr></thead><tbody><tr><td>Zerowa</td><td>Ciała w kontakcie cieplnym dążą do tej samej temperatury. Jeśli ciała A i B są w równowadze termicznej z ciałem C, to są też w równowadze ze sobą.</td><td>\\( T_A=T_B \\)</td></tr><tr><td>Pierwsza</td><td>Energia wewnętrzna gazu zmienia się o pobrane ciepło i o pracę wykonaną nad gazem. To zasada zachowania energii.</td><td>\\( \\Delta U=Q+W \\)</td></tr><tr><td>Druga</td><td>Ciepło nie przepływa samorzutnie od ciała zimniejszego do cieplejszego. Żaden silnik cieplny nie zamieni całego pobranego ciepła na pracę.</td><td>\\( \\eta \\lt 1 \\)</td></tr><tr><td>Trzecia</td><td>Temperatury zera bezwzględnego nie da się osiągnąć w skończonej liczbie kroków.</td><td>\\( T \\gt 0\\,\\text{K} \\)</td></tr></tbody></table><blockquote><p><strong>ΔU = Q + W czy ΔU = Q − W?</strong> Na maturze obowiązuje zapis z karty wzorów CKE: \\( \\Delta U=Q+W \\), gdzie \\( W \\) to praca wykonana <em>nad</em> gazem. Przy sprężaniu \\( W \\gt 0 \\), przy rozprężaniu \\( W \\lt 0 \\). Ciepło pobrane przez gaz jest dodatnie, oddane - ujemne. W części podręczników i na studiach spotkasz zapis \\( \\Delta U=Q-W \\), w którym \\( W \\) to praca wykonana <em>przez</em> gaz. Oba zapisy opisują to samo, różnią się tylko znakiem pracy. Wybierz jeden i trzymaj się go w całym zadaniu.</p></blockquote>"
+      },
+      {
+        "heading": "Przemiany gazowe - tabela wzorów",
+        "html": "<p>Tabela dotyczy stałej ilości gazu doskonałego (\\( n \\) moli). \\( W \\) to praca wykonana nad gazem, tak jak w I zasadzie powyżej. \\( C_V \\) i \\( C_p \\) to ciepła molowe przy stałej objętości i przy stałym ciśnieniu.</p><table><thead><tr><th>Przemiana</th><th>Co jest stałe</th><th>Prawo</th><th>Praca \\( W \\)</th><th>Ciepło \\( Q \\)</th><th>\\( \\Delta U \\)</th></tr></thead><tbody><tr><td>Izotermiczna</td><td>\\( T \\)</td><td>\\( pV=\\text{const} \\)</td><td>\\( |W| \\) = pole pod izotermą; przy rozprężaniu \\( W \\lt 0 \\), przy sprężaniu \\( W \\gt 0 \\). Wzór (poza kartą CKE): \\( W=-nRT\\ln\\frac{V_2}{V_1} \\)</td><td>\\( Q=-W \\)</td><td>\\( 0 \\)</td></tr><tr><td>Izobaryczna</td><td>\\( p \\)</td><td>\\( \\frac{V}{T}=\\text{const} \\)</td><td>\\( W=-p\\Delta V \\)</td><td>\\( Q=nC_p\\Delta T \\)</td><td>\\( nC_V\\Delta T \\)</td></tr><tr><td>Izochoryczna</td><td>\\( V \\)</td><td>\\( \\frac{p}{T}=\\text{const} \\)</td><td>\\( W=0 \\)</td><td>\\( Q=nC_V\\Delta T \\)</td><td>\\( \\Delta U=Q \\)</td></tr><tr><td>Adiabatyczna</td><td>brak wymiany ciepła</td><td>\\( pV^{\\kappa}=\\text{const} \\)</td><td>\\( W=\\Delta U \\)</td><td>\\( Q=0 \\)</td><td>\\( nC_V\\Delta T \\)</td></tr></tbody></table><ul><li>Równanie Clapeyrona (prawdziwe w każdym stanie gazu): \\( pV=nRT \\), gdzie \\( R\\approx 8{,}31\\,\\frac{\\text{J}}{\\text{mol}\\cdot\\text{K}} \\).</li><li>Związek ciepeł molowych: \\( C_p=C_V+R \\), wykładnik adiabaty \\( \\kappa=\\frac{C_p}{C_V} \\).</li><li>Gaz jednoatomowy (np. hel, argon): \\( C_V=\\frac{3}{2}R \\), \\( C_p=\\frac{5}{2}R \\), \\( \\kappa=\\frac{5}{3} \\). Gaz dwuatomowy (np. azot, tlen) w temperaturze pokojowej: \\( C_V=\\frac{5}{2}R \\).</li><li>Energia wewnętrzna gazu doskonałego zależy tylko od temperatury, dlatego w każdej przemianie \\( \\Delta U=nC_V\\Delta T \\).</li></ul><p>Skąd biorą się prawa przemian, wyjaśniamy w dziale <a href=\"/fizyka/gazy-przemiany/\">gazy doskonałe i przemiany gazowe</a>. Wzory z tabeli przećwiczysz w <a href=\"/zadania-z-fizyki/gazy-przemiany/\">zadaniach z przemian gazowych z rozwiązaniami</a>.</p>"
+      },
+      {
+        "heading": "Wzór na ciepło Q i wzór na pracę w termodynamice",
+        "html": "<p>Ciepło liczysz jednym z trzech wzorów. Wybór zależy od tego, co podano w zadaniu i czy zmienia się stan skupienia:</p><ul><li>\\( Q=mc\\Delta T \\) - \\( c \\) to ciepło właściwe w \\( \\frac{\\text{J}}{\\text{kg}\\cdot\\text{K}} \\); używasz, gdy znasz masę (ciecze, ciała stałe),</li><li>\\( Q=nC\\Delta T \\) - \\( C \\) to ciepło molowe w \\( \\frac{\\text{J}}{\\text{mol}\\cdot\\text{K}} \\); używasz dla gazów (\\( C_V \\) albo \\( C_p \\), zależnie od przemiany),</li><li>\\( Q=mL \\) - ciepło przemiany fazowej; temperatura się wtedy nie zmienia.</li></ul><p>Pracę gazu odczytujesz z wykresu \\( p(V) \\): jej wartość to pole pod wykresem. Przy stałym ciśnieniu to pole jest prostokątem, więc gaz wykonuje pracę \\( p\\Delta V \\), a praca wykonana nad gazem wynosi \\( W=-p\\Delta V \\). Pole jest zawsze dodatnie, więc znak \\( W \\) ustalasz z kierunku przemiany: przy rozprężaniu \\( W \\lt 0 \\), przy sprężaniu \\( W \\gt 0 \\). W cyklu (zamknięta pętla na wykresie) wartość pracy w jednym obiegu jest równa polu wewnątrz pętli.</p><figure><svg viewBox=\"0 0 320 200\" width=\"100%\" style=\"max-width:320px\" role=\"img\" aria-label=\"Wykres p(V) przemiany izobarycznej: praca gazu to pole prostokąta pod odcinkiem poziomym\"><rect x=\"90\" y=\"70\" width=\"140\" height=\"100\" fill=\"#e9e4ff\"/><line x1=\"40\" y1=\"170\" x2=\"300\" y2=\"170\" stroke=\"#0b1224\" stroke-width=\"2\"/><line x1=\"40\" y1=\"170\" x2=\"40\" y2=\"20\" stroke=\"#0b1224\" stroke-width=\"2\"/><line x1=\"90\" y1=\"70\" x2=\"230\" y2=\"70\" stroke=\"#6b4df6\" stroke-width=\"3\"/><line x1=\"90\" y1=\"70\" x2=\"90\" y2=\"170\" stroke=\"#6b4df6\" stroke-dasharray=\"4 4\"/><line x1=\"230\" y1=\"70\" x2=\"230\" y2=\"170\" stroke=\"#6b4df6\" stroke-dasharray=\"4 4\"/><text x=\"150\" y=\"62\" font-size=\"16\" fill=\"#6b4df6\">→</text><text x=\"28\" y=\"24\" font-size=\"14\">p</text><text x=\"292\" y=\"190\" font-size=\"14\">V</text><text x=\"82\" y=\"188\" font-size=\"12\">V1</text><text x=\"222\" y=\"188\" font-size=\"12\">V2</text><text x=\"112\" y=\"126\" font-size=\"13\">pole = pΔV</text></svg><figcaption>Izobaryczne rozprężanie od V1 do V2: zacieniowane pole to praca wykonana przez gaz, p(V2 − V1).</figcaption></figure><h3>Przykład: izobaryczne ogrzewanie gazu</h3><p>2 mole helu (gaz jednoatomowy) ogrzewamy przy stałym ciśnieniu o \\( \\Delta T=50\\,\\text{K} \\). Ile ciepła trzeba dostarczyć?</p><ol><li>Zmiana energii wewnętrznej: \\( \\Delta U=nC_V\\Delta T=2\\cdot\\frac{3}{2}\\cdot 8{,}31\\cdot 50\\approx 1247\\,\\text{J} \\).</li><li>Praca gazu: \\( p\\Delta V=nR\\Delta T=2\\cdot 8{,}31\\cdot 50=831\\,\\text{J} \\), więc praca nad gazem \\( W=-831\\,\\text{J} \\).</li><li>Z I zasady: \\( Q=\\Delta U-W\\approx 1247+831=2078\\,\\text{J} \\).</li><li>Sprawdzenie: \\( Q=nC_p\\Delta T=2\\cdot\\frac{5}{2}\\cdot 8{,}31\\cdot 50\\approx 2078\\,\\text{J} \\), czyli około 2,1 kJ.</li></ol><p>Z 2078 J dostarczonego ciepła tylko około 1247 J zostaje w gazie jako energia wewnętrzna. Reszta, 831 J, idzie na pracę rozprężania. Dlatego \\( C_p \\) jest większe od \\( C_V \\).</p>"
+      },
       {
         "heading": "Temperatura i energia wewnętrzna",
         "html": "<p>Temperatura jest miarą średniej energii kinetycznej cząsteczek substancji. W układzie SI mierzymy ją w kelwinach (K). Zależność między skalą Celsjusza a Kelvina: \\( T=t+273{,}15 \\).</p><ul><li>Zero bezwzględne (0 K) to najniższa możliwa temperatura, w której ustaje ruch cieplny cząsteczek.</li><li>Energia wewnętrzna \\( U \\) to suma energii kinetycznej i potencjalnej wszystkich cząsteczek ciała.</li></ul><p>Energię wewnętrzną można zmieniać na dwa sposoby: przez wykonanie pracy lub przez wymianę ciepła z otoczeniem.</p>"
@@ -232,7 +247,7 @@
       },
       {
         "heading": "Przemiany fazowe i ciepło przemiany",
-        "html": "<p>Podczas zmiany stanu skupienia (topnienia, wrzenia) temperatura ciała nie zmienia się, mimo dostarczania ciepła. Energia idzie na zerwanie wiązań między cząsteczkami. Ciepło topnienia: \\( Q=m L_t \\), ciepło parowania: \\( Q=m L_p \\).</p><ul><li>\\( L_t \\) to ciepło topnienia, \\( L_p \\) to ciepło parowania (utajone).</li><li>Dla wody: \\( L_t\\approx 334\\,\\frac{\\text{kJ}}{\\text{kg}} \\), \\( L_p\\approx 2260\\,\\frac{\\text{kJ}}{\\text{kg}} \\).</li></ul><p>W zadaniach z lodem i wodą trzeba rozdzielić etapy: ogrzewanie, topnienie i dalsze ogrzewanie.</p>"
+        "html": "<p>Podczas zmiany stanu skupienia (topnienia, wrzenia) temperatura ciała nie zmienia się, mimo dostarczania ciepła. Energia idzie na zerwanie wiązań między cząsteczkami. Ciepło topnienia: \\( Q=m L_t \\), ciepło parowania: \\( Q=m L_p \\).</p><ul><li>\\( L_t \\) to ciepło topnienia, \\( L_p \\) to ciepło parowania (utajone).</li><li>Dla wody: \\( L_t\\approx 334\\,\\frac{\\text{kJ}}{\\text{kg}} \\), \\( L_p\\approx 2260\\,\\frac{\\text{kJ}}{\\text{kg}} \\).</li></ul><p>W zadaniach z lodem i wodą trzeba rozdzielić etapy: ogrzewanie, topnienie i dalsze ogrzewanie.</p><p>Na wykresie temperatury od dostarczonego ciepła \\( T(Q) \\) przemiany fazowe to odcinki poziome: temperatura stoi, a dostarczone ciepło rośnie o \\( mL \\). Odcinki nachylone to ogrzewanie jednej fazy (\\( Q=mc\\Delta T \\)). Im mniejsze ciepło właściwe tej fazy, tym bardziej stromy odcinek. Taki wykres i zadania etapowe przećwiczysz w <a href=\"/zadania-z-fizyki/termodynamika/przemiany-fazowe/\">zadaniach z przemian fazowych</a>.</p>"
       },
       {
         "heading": "Pierwsza zasada termodynamiki",
@@ -240,18 +255,26 @@
       },
       {
         "heading": "Druga zasada termodynamiki i silniki cieplne",
-        "html": "<p>Druga zasada termodynamiki mówi, że ciepło samorzutnie przepływa od ciała cieplejszego do chłodniejszego, a nie odwrotnie. Określa też kierunek procesów i wprowadza pojęcie entropii.</p><ul><li>Sprawność silnika cieplnego: \\( \\eta=\\frac{W}{Q_p}=1-\\frac{Q_o}{Q_p} \\).</li><li>Maksymalna sprawność (cykl Carnota): \\( \\eta_{max}=1-\\frac{T_{ch}}{T_g} \\).</li></ul><p>Żaden silnik nie może mieć sprawności 100 procent - zawsze część energii jest oddawana do chłodnicy.</p>"
+        "html": "<p>Druga zasada termodynamiki mówi, że ciepło samorzutnie przepływa od ciała cieplejszego do chłodniejszego, a nie odwrotnie. Określa też kierunek procesów i wprowadza pojęcie entropii.</p><ul><li>Sprawność silnika cieplnego: \\( \\eta=\\frac{W}{Q_p}=1-\\frac{Q_o}{Q_p} \\).</li><li>Maksymalna sprawność (cykl Carnota): \\( \\eta_{max}=1-\\frac{T_{ch}}{T_g} \\).</li></ul><p>Żaden silnik nie może mieć sprawności 100 procent - zawsze część energii jest oddawana do chłodnicy.</p><p>W jednym cyklu silnik pobiera z grzejnicy ciepło \\( Q_p \\), oddaje chłodnicy \\( Q_o \\) i wykonuje pracę \\( W=Q_p-Q_o \\). Dlatego oba zapisy sprawności z listy powyżej dają ten sam wynik.</p><p><strong>Typowy błąd na maturze:</strong> podstawianie do wzoru Carnota temperatur w stopniach Celsjusza. Silnik pracuje między 327 °C a 27 °C. Poprawnie: \\( T_g\\approx 600\\,\\text{K} \\), \\( T_{ch}\\approx 300\\,\\text{K} \\), więc \\( \\eta_{max}=1-\\frac{300}{600}=50\\% \\). Po podstawieniu stopni Celsjusza wyszłoby \\( 1-\\frac{27}{327}\\approx 92\\% \\), czyli wynik fizycznie błędny.</p>"
+      },
+      {
+        "heading": "Termodynamika na maturze z fizyki - co trzeba umieć",
+        "html": "<p>Na maturze termodynamika rzadko sprowadza się do podstawienia liczb do jednego wzoru. Zwykle trzeba połączyć kilka kroków. Sprawdź, czy umiesz:</p><ol><li>rozpoznać przemianę na wykresie \\( p(V) \\), \\( p(T) \\) lub \\( V(T) \\) i ocenić, czy gaz pobiera, czy oddaje ciepło,</li><li>stosować I zasadę termodynamiki z poprawnymi znakami \\( Q \\) i \\( W \\),</li><li>wyprowadzić z równania Clapeyrona prawa przemian i obliczyć brakujący parametr gazu,</li><li>obliczyć pracę gazu jako pole pod wykresem, także w cyklu,</li><li>ułożyć bilans cieplny z przemianą fazową (lód, woda, para),</li><li>obliczyć sprawność silnika i porównać ją ze sprawnością Carnota (temperatury w kelwinach).</li></ol><p>Typowe zadania maturalne z tego działu i strategię ich rozwiązywania opisaliśmy na stronie <a href=\"/matura-z-fizyki/termodynamika/\">termodynamika na maturze</a>.</p><p><strong>Przygotowujesz się do matury z fizyki?</strong> Termodynamikę i pozostałe działy przerobisz według jednego planu, z lekcjami wideo i zadaniami typu CKE, w <a href=\"/kurs-maturalny-z-fizyki/\" data-cta=\"kurs_maturalny\">kursie maturalnym z fizyki online</a>.</p>"
       }
     ],
     "formulas": [
-      { "name": "Ciepło ogrzewania", "latex": "Q=mc\\Delta T", "desc": "Ciepło potrzebne do zmiany temperatury ciała." },
-      { "name": "Bilans cieplny", "latex": "Q_{oddane}=Q_{pobrane}", "desc": "Zasada zachowania energii dla wymiany ciepła." },
+      { "name": "I zasada termodynamiki", "latex": "\\Delta U=Q+W", "desc": "Zmiana energii wewnętrznej równa sumie ciepła pobranego i pracy wykonanej nad gazem (zapis CKE)." },
+      { "name": "Równanie Clapeyrona", "latex": "pV=nRT", "desc": "Równanie stanu gazu doskonałego, R ≈ 8,31 J/(mol·K)." },
+      { "name": "Praca przy stałym ciśnieniu", "latex": "W=-p\\Delta V", "desc": "Praca wykonana nad gazem; sam gaz wykonuje pracę pΔV (pole pod wykresem p(V))." },
+      { "name": "Ciepło ogrzewania", "latex": "Q=mc\\Delta T", "desc": "Ciepło potrzebne do zmiany temperatury ciała o masie m." },
+      { "name": "Ciepło molowe", "latex": "Q=nC\\Delta T", "desc": "Ciepło dla n moli gazu; C to Cv albo Cp, zależnie od przemiany." },
+      { "name": "Sprawność silnika", "latex": "\\eta=\\frac{W}{Q_p}=1-\\frac{Q_o}{Q_p}", "desc": "Stosunek pracy silnika do ciepła pobranego z grzejnicy." },
+      { "name": "Sprawność Carnota", "latex": "\\eta_{max}=1-\\frac{T_{ch}}{T_g}", "desc": "Maksymalna sprawność silnika cieplnego, temperatury w kelwinach." },
+      { "name": "Związek ciepeł molowych", "latex": "C_p=C_V+R", "desc": "Dla gazu jednoatomowego Cv = 3/2 R, Cp = 5/2 R." },
       { "name": "Ciepło topnienia", "latex": "Q=mL_t", "desc": "Ciepło potrzebne do stopienia ciała w stałej temperaturze." },
       { "name": "Ciepło parowania", "latex": "Q=mL_p", "desc": "Ciepło potrzebne do odparowania cieczy." },
-      { "name": "I zasada termodynamiki", "latex": "\\Delta U=Q+W", "desc": "Zmiana energii wewnętrznej równa sumie ciepła i pracy." },
-      { "name": "Skala Kelvina", "latex": "T=t+273{,}15", "desc": "Przeliczenie temperatury z Celsjusza na Kelviny." },
-      { "name": "Sprawność silnika", "latex": "\\eta=1-\\frac{Q_o}{Q_p}", "desc": "Stosunek pracy do ciepła pobranego." },
-      { "name": "Sprawność Carnota", "latex": "\\eta_{max}=1-\\frac{T_{ch}}{T_g}", "desc": "Maksymalna sprawność silnika cieplnego." }
+      { "name": "Bilans cieplny", "latex": "Q_{oddane}=Q_{pobrane}", "desc": "Zasada zachowania energii dla wymiany ciepła." },
+      { "name": "Skala Kelvina", "latex": "T=t+273{,}15", "desc": "Przeliczenie temperatury z Celsjusza na Kelviny." }
     ],
     "definitions": [
       { "term": "Temperatura", "def": "Wielkość fizyczna będąca miarą średniej energii kinetycznej ruchu cieplnego cząsteczek." },
@@ -259,7 +282,9 @@
       { "term": "Energia wewnętrzna", "def": "Suma energii kinetycznej i potencjalnej wszystkich cząsteczek tworzących ciało." },
       { "term": "Bilans cieplny", "def": "Równość ciepła oddanego przez ciała cieplejsze i pobranego przez chłodniejsze w izolowanym układzie." },
       { "term": "Ciepło topnienia", "def": "Ilość ciepła potrzebna do stopienia 1 kg substancji w stałej temperaturze topnienia." },
-      { "term": "Entropia", "def": "Wielkość termodynamiczna będąca miarą nieuporządkowania układu; w układzie izolowanym nie maleje." }
+      { "term": "Entropia", "def": "Wielkość termodynamiczna będąca miarą nieuporządkowania układu; w układzie izolowanym nie maleje." },
+      { "term": "Ciepło molowe", "def": "Ilość ciepła potrzebna do ogrzania 1 mola substancji o 1 K. Dla gazów rozróżniamy Cv (stała objętość) i Cp (stałe ciśnienie)." },
+      { "term": "Przemiana adiabatyczna", "def": "Przemiana bez wymiany ciepła z otoczeniem (Q = 0). Cała zmiana energii wewnętrznej gazu pochodzi z pracy." }
     ],
     "maturaInfo": {
       "poziom": "rozszerzony",
@@ -279,10 +304,14 @@
       ]
     },
     "faqTeoria": [
-      { "q": "Czym różni się ciepło od temperatury?", "a": "Temperatura to miara średniej energii cząsteczek, a ciepło to energia przekazywana między ciałami o różnych temperaturach. Ciepło jest formą przekazu energii, a nie stanem ciała." },
-      { "q": "Dlaczego podczas topnienia temperatura się nie zmienia?", "a": "Bo dostarczane ciepło jest zużywane na zerwanie wiązań między cząsteczkami (zmianę stanu skupienia), a nie na zwiększenie ich energii kinetycznej." },
-      { "q": "Co mówi pierwsza zasada termodynamiki?", "a": "Zmiana energii wewnętrznej układu równa się sumie dostarczonego ciepła i pracy wykonanej nad układem. To zasada zachowania energii dla zjawisk cieplnych." },
-      { "q": "Dlaczego woda tak długo się nagrzewa?", "a": "Bo ma bardzo wysokie ciepło właściwe (około 4200 J/(kg K)). Do ogrzania wody trzeba dostarczyć dużo energii w porównaniu z innymi substancjami." }
+      { "q": "Co to jest termodynamika w prostych słowach?", "a": "Termodynamika to dział fizyki o cieple, pracy i energii wewnętrznej. Opisuje, jak energia przepływa między ciałami i jak zmienia się stan gazu (ciśnienie, objętość, temperatura), np. w silniku, w lodówce albo podczas gotowania wody." },
+      { "q": "Jakie są zasady termodynamiki?", "a": "Są cztery. Zerowa: ciała w kontakcie cieplnym dążą do tej samej temperatury. Pierwsza: ΔU = Q + W, czyli zasada zachowania energii. Druga: ciepło nie przepływa samorzutnie od ciała zimniejszego do cieplejszego, więc sprawność silnika cieplnego jest zawsze mniejsza od 1. Trzecia: temperatury 0 K nie da się osiągnąć." },
+      { "q": "Jaki jest wzór I zasady termodynamiki: ΔU = Q + W czy ΔU = Q − W?", "a": "Oba są poprawne, różnią się znaczeniem W. W zapisie ΔU = Q + W (karta wzorów CKE) W to praca wykonana nad gazem, więc przy rozprężaniu jest ujemna. W zapisie ΔU = Q − W W to praca wykonana przez gaz. Na maturze używaj zapisu z karty." },
+      { "q": "Jak obliczyć pracę gazu w przemianie izobarycznej?", "a": "Pomnóż ciśnienie przez zmianę objętości: praca gazu = pΔV = nRΔT. Na przykład 2 mole gazu ogrzane przy stałym ciśnieniu o 50 K wykonują pracę 2 · 8,31 · 50 = 831 J. W zapisie ΔU = Q + W praca nad gazem wynosi wtedy W = −831 J." },
+      { "q": "Co to jest Cv i Cp i jaki jest związek między nimi?", "a": "To ciepła molowe gazu: Cv przy stałej objętości, Cp przy stałym ciśnieniu. Dla gazu doskonałego Cp = Cv + R, gdzie R ≈ 8,31 J/(mol·K). Dla gazu jednoatomowego Cv = 3/2 R, a Cp = 5/2 R. Cp jest większe, bo przy stałym ciśnieniu część ciepła idzie na pracę rozprężania gazu." },
+      { "q": "Jaki jest wzór na sprawność silnika cieplnego?", "a": "η = W / Qp = 1 − Qo / Qp, gdzie W to praca silnika w jednym cyklu, Qp to ciepło pobrane z grzejnicy, a Qo to ciepło oddane chłodnicy. Największą możliwą sprawność ma silnik Carnota: η = 1 − Tch / Tg, z temperaturami w kelwinach." },
+      { "q": "Jakie wzory z termodynamiki są w karcie wzorów na maturze?", "a": "W broszurze CKE „Wybrane wzory i stałe fizykochemiczne” są m.in. I zasada termodynamiki ΔU = Q + W, równanie Clapeyrona pV = nRT i związek Cp = Cv + R. Karta nie mówi jednak, kiedy którego wzoru użyć ani jaki znak mają Q i W w danej przemianie. Tego trzeba się nauczyć na zadaniach." },
+      { "q": "Czym różni się ciepło od temperatury?", "a": "Temperatura to miara średniej energii cząsteczek, a ciepło to energia przekazywana między ciałami o różnych temperaturach. Ciepło jest formą przekazu energii, a nie stanem ciała." }
     ],
     "faqMatura": [
       { "q": "Kiedy temperaturę trzeba przeliczać na kelwiny?", "a": "Zawsze przy wzorach na sprawność Carnota i w zadaniach z gazami. W bilansie cieplnym można liczyć różnice w stopniach Celsjusza, bo różnica temperatur jest taka sama." },
@@ -425,6 +454,7 @@
     "slug": "gazy-przemiany",
     "name": "Gazy doskonałe i przemiany gazowe",
     "dopelniacz": "gazów i przemian gazowych",
+    "updated": "2026-12-01",
     "metaTeoria": "Gazy doskonałe i przemiany gazowe - równanie Clapeyrona, przemiana izotermiczna, izobaryczna i izochoryczna. Wzory i wyjaśnienia krok po kroku do matury.",
     "metaMatura": "Zadania maturalne z gazów doskonałych: równanie Clapeyrona, przemiany gazowe i praca gazu. Rozwiązania krok po kroku, typowe zadania CKE i strategia.",
     "intro": "Model gazu doskonałego pozwala opisać zachowanie gazów za pomocą równania Clapeyrona. Poznasz tu przemiany gazowe: izotermiczną, izobaryczną i izochoryczną, a także pracę gazu. To częsty i punktowany dział matury z fizyki na poziomie rozszerzonym.",
@@ -443,7 +473,7 @@
       },
       {
         "heading": "Przemiana izobaryczna",
-        "html": "<p>Przemiana izobaryczna zachodzi przy stałym ciśnieniu (\\( p=\\text{const} \\)). Obowiązuje prawo Gay-Lussaca: $$ \\frac{V}{T}=\\text{const} $$ czyli \\( \\frac{V_1}{T_1}=\\frac{V_2}{T_2} \\).</p><ul><li>Objętość rośnie proporcjonalnie do temperatury bezwzględnej.</li><li>Praca gazu przy stałym ciśnieniu: \\( W=p\\Delta V \\).</li></ul><p>Na wykresie p-V przemiana izobaryczna to odcinek poziomy, a pole pod nim to praca gazu.</p>"
+        "html": "<p>Przemiana izobaryczna zachodzi przy stałym ciśnieniu (\\( p=\\text{const} \\)). Obowiązuje prawo Gay-Lussaca: $$ \\frac{V}{T}=\\text{const} $$ czyli \\( \\frac{V_1}{T_1}=\\frac{V_2}{T_2} \\).</p><ul><li>Objętość rośnie proporcjonalnie do temperatury bezwzględnej.</li><li>Praca wykonana przez gaz przy stałym ciśnieniu: \\( W_{gazu}=p\\Delta V \\). W I zasadzie \\( \\Delta U=Q+W \\) praca nad gazem ma przeciwny znak: \\( W=-p\\Delta V \\).</li></ul><p>Na wykresie p-V przemiana izobaryczna to odcinek poziomy, a pole pod nim to praca gazu.</p>"
       },
       {
         "heading": "Przemiana izochoryczna",
@@ -451,7 +481,7 @@
       },
       {
         "heading": "Praca gazu i energia wewnętrzna",
-        "html": "<p>Praca wykonana przez gaz odpowiada polu pod wykresem w układzie p-V. Dla przemiany izobarycznej: \\( W=p\\Delta V \\). Energia wewnętrzna gazu doskonałego zależy tylko od temperatury.</p><ul><li>Dla gazu jednoatomowego: \\( U=\\frac{3}{2}nRT \\).</li><li>Zmiana energii wewnętrznej: \\( \\Delta U=\\frac{3}{2}nR\\Delta T \\).</li></ul><p>Łącząc to z pierwszą zasadą termodynamiki \\( \\Delta U=Q+W \\), można w pełni analizować dowolne przemiany gazowe.</p>"
+        "html": "<p>Praca wykonana przez gaz odpowiada polu pod wykresem w układzie p-V. Dla przemiany izobarycznej: \\( W_{gazu}=p\\Delta V \\). Energia wewnętrzna gazu doskonałego zależy tylko od temperatury.</p><ul><li>Dla gazu jednoatomowego: \\( U=\\frac{3}{2}nRT \\).</li><li>Zmiana energii wewnętrznej: \\( \\Delta U=\\frac{3}{2}nR\\Delta T \\).</li></ul><p>Łącząc to z pierwszą zasadą termodynamiki \\( \\Delta U=Q+W \\), można w pełni analizować dowolne przemiany gazowe. Uwaga na znak: w tym zapisie (jak na karcie wzorów CKE) \\( W \\) to praca wykonana <em>nad</em> gazem, czyli \\( W=-W_{gazu} \\), a przy stałym ciśnieniu \\( W=-p\\Delta V \\). Gdy gaz się rozpręża, \\( W \\lt 0 \\). Pełną tabelę wzorów i znaków znajdziesz na stronie <a href=\"/fizyka/termodynamika/\">termodynamika - wzory i zasady</a>.</p>"
       }
     ],
     "formulas": [
@@ -460,7 +490,7 @@
       { "name": "Przemiana izotermiczna", "latex": "p_1 V_1=p_2 V_2", "desc": "Prawo Boyle'a i Mariotte'a (T = const)." },
       { "name": "Przemiana izobaryczna", "latex": "\\frac{V_1}{T_1}=\\frac{V_2}{T_2}", "desc": "Prawo Gay-Lussaca (p = const)." },
       { "name": "Przemiana izochoryczna", "latex": "\\frac{p_1}{T_1}=\\frac{p_2}{T_2}", "desc": "Prawo Charlesa (V = const)." },
-      { "name": "Praca izobaryczna", "latex": "W=p\\Delta V", "desc": "Praca gazu przy stałym ciśnieniu." },
+      { "name": "Praca izobaryczna", "latex": "W_{gazu}=p\\Delta V", "desc": "Praca wykonana przez gaz przy stałym ciśnieniu. W I zasadzie ΔU = Q + W praca nad gazem to W = −pΔV." },
       { "name": "Liczba moli", "latex": "n=\\frac{m}{M}", "desc": "Stosunek masy gazu do masy molowej." },
       { "name": "Energia wewnętrzna gazu jednoatomowego", "latex": "U=\\frac{3}{2}nRT", "desc": "Energia wewnętrzna gazu doskonałego zależna od temperatury." }
     ],
@@ -585,12 +615,12 @@
             "title": "Praca gazu w izobarze",
             "tresc": "Gaz przy stałym ciśnieniu 200 000 Pa rozszerzył się od 0,002 m3 do 0,005 m3. Oblicz pracę wykonaną przez gaz.",
             "steps": [
-              "Stosujemy wzór: \\( W=p\\Delta V \\).",
+              "Stosujemy wzór na pracę wykonaną przez gaz: \\( W_{gazu}=p\\Delta V \\).",
               "Obliczamy zmianę objętości: \\( \\Delta V=0{,}005-0{,}002=0{,}003\\,\\text{m}^3 \\).",
-              "Podstawiamy: \\( W=200000\\cdot 0{,}003 \\).",
-              "Obliczamy: \\( W=600\\,\\text{J} \\)."
+              "Podstawiamy: \\( W_{gazu}=200000\\cdot 0{,}003 \\).",
+              "Obliczamy: \\( W_{gazu}=600\\,\\text{J} \\). W zapisie I zasady \\( \\Delta U=Q+W \\) praca nad gazem wynosi więc \\( W=-600\\,\\text{J} \\)."
             ],
-            "answer": "W = 600 J"
+            "answer": "Praca wykonana przez gaz: 600 J"
           }
         ],
         "faq": [

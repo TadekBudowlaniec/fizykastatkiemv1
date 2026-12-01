@@ -18,11 +18,13 @@ export const META_OVERRIDES: Record<string, MetaOverride> = {
     description:
       'Elektrostatyka w pigułce: prawo Coulomba, natężenie i potencjał pola, kondensatory. Wszystkie wzory w jednym miejscu + zadania z rozwiązaniami krok po kroku.',
   },
-  // 841 wyśw., poz. 8,5, CTR 0,1%.
+  // 965 wyśw., 4 klik., poz. 8,5 (90 dni do 2026-12-01). Fraza „termodynamika wzory” poz. 21.
+  // Snippet obiecuje to, co jest na górze strony: tabele zasad i przemian gazowych.
   '/fizyka/termodynamika/': {
-    title: 'Termodynamika - zasady, bilans cieplny i wzory do matury',
+    // Bez „przemiany gazowe” w title - na tę frazę odpowiada /fizyka/gazy-przemiany/.
+    title: 'Termodynamika - wzory i zasady w tabeli (matura z fizyki)',
     description:
-      'Zasady termodynamiki, ciepło właściwe, bilans cieplny i przemiany fazowe. Wzory z wyjaśnieniem i zadania z rozwiązaniami - wszystko, czego potrzebujesz do matury.',
+      'Termodynamika - wzory i zasady w tabelach: 4 zasady, praca, ciepło, energia wewnętrzna, przemiany gazu, sprawność. I zasada w zapisie CKE i zadania.',
   },
   // 326 wyśw., poz. 8,2. Pytania typu „przeciwdziała ruchowi pojęcie fizyczne” (tarcie).
   '/fizyka/dynamika/': {
