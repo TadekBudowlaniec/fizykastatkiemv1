@@ -28,6 +28,7 @@ import {
   breadcrumbLd,
 } from '@/components/seo/SeoBits';
 import { TopicOffer, MaturaPath, LeadBox, SeoSalesLayer } from '@/components/seo/SalesBits';
+import { CtaTracker } from '@/components/seo/SeoClient';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -83,7 +84,7 @@ export default async function TeoriaPage({ params }: Params) {
     mainEntityOfPage: SITE.url + canonical,
     image: `${SITE.url}/images/logo_magenta.png`,
     datePublished: SEO_PUBLISHED,
-    dateModified: seoModified(),
+    dateModified: t.updated || seoModified(),
   };
 
   return (
@@ -91,7 +92,7 @@ export default async function TeoriaPage({ params }: Params) {
       <JsonLd data={[breadcrumbLd(crumbs), article, faqLd(t.faqTeoria ?? [])].filter(Boolean) as object[]} />
       <SeoHero
         eyebrow="Teoria fizyki"
-        title={`${t.name} - teoria, wzory i definicje`}
+        title={t.h1 ?? `${t.name} - teoria, wzory i definicje`}
         intro={t.intro}
         crumbs={crumbs}
       >
@@ -120,14 +121,18 @@ export default async function TeoriaPage({ params }: Params) {
                   <MathContent html={s.html} />
                 </section>
                 {/* Oferta po 2. sekcji - czytelnik jest już „w temacie”, a większość nie doczytuje do końca */}
-                {i === Math.min(1, (t.theory?.length ?? 1) - 1) ? <TopicOffer slug={t.slug} /> : null}
+                {!t.singleCta && i === Math.min(1, (t.theory?.length ?? 1) - 1) ? (
+                  <TopicOffer slug={t.slug} />
+                ) : null}
               </div>
             ))}
           </div>
 
-          <div className="mt-10">
-            <MaturaPath slug={t.slug} name={t.name} />
-          </div>
+          {!t.singleCta ? (
+            <div className="mt-10">
+              <MaturaPath slug={t.slug} name={t.name} />
+            </div>
+          ) : null}
 
           {t.formulas?.length ? (
             <div id="wzory" className="mt-12 scroll-mt-24">
@@ -159,12 +164,19 @@ export default async function TeoriaPage({ params }: Params) {
             </div>
           ) : null}
 
-          <LeadBox source={`fizyka/${t.slug}`} />
+          {!t.singleCta ? <LeadBox source={`fizyka/${t.slug}`} /> : null}
         </div>
       </section>
 
-      <CtaBand course={course} />
-      <SeoSalesLayer slug={t.slug} pageType="teoria" />
+      {t.singleCta ? (
+        // Tylko śledzenie kliknięć [data-cta]; jedyne CTA jest w treści sekcji.
+        <CtaTracker pageType="teoria" topic={t.slug} />
+      ) : (
+        <>
+          <CtaBand course={course} />
+          <SeoSalesLayer slug={t.slug} pageType="teoria" />
+        </>
+      )}
 
       <section className="bg-white py-14">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">

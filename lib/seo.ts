@@ -38,6 +38,16 @@ export type Topic = {
   slug: string;
   name: string;
   dopelniacz: string;
+  /** Własny H1 strony /fizyka/<slug>/ (domyślnie „<name> - teoria, wzory i definicje”). */
+  h1?: string;
+  /**
+   * Jedno wezwanie do działania na stronie /fizyka/<slug>/: chowa bloki sprzedażowe
+   * (TopicOffer, MaturaPath, LeadBox, CtaBand, pasek mobilny), a jedynym CTA zostaje
+   * link do oferty wpisany w treść sekcji. Domyślnie wyłączone.
+   */
+  singleCta?: boolean;
+  /** Data ostatniej merytorycznej zmiany strony /fizyka/<slug>/ (dateModified, sitemap). Domyślnie SEO_CONTENT_UPDATED. */
+  updated?: string;
   metaTeoria?: string;
   metaMatura?: string;
   intro: string;

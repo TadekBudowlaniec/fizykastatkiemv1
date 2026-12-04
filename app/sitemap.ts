@@ -41,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const topics = getTopics();
   for (const t of topics) {
-    add(`/fizyka/${t.slug}/`, 0.8, 'monthly');
+    add(`/fizyka/${t.slug}/`, 0.8, 'monthly', t.updated ? new Date(t.updated) : content);
     add(`/matura-z-fizyki/${t.slug}/`, 0.8, 'monthly');
     add(`/zadania-z-fizyki/${t.slug}/`, 0.8, 'monthly');
     for (const s of t.subtopics ?? []) {
