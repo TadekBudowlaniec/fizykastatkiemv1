@@ -48,15 +48,21 @@ export type Topic = {
   singleCta?: boolean;
   /** Data ostatniej merytorycznej zmiany strony /fizyka/<slug>/ (dateModified, sitemap). Domyślnie SEO_CONTENT_UPDATED. */
   updated?: string;
+  /** Notka pod treścią strony /fizyka/<slug>/: kto sprawdził tekst i jak powstał (z datą `updated`). */
+  reviewNote?: string;
   metaTeoria?: string;
   metaMatura?: string;
   intro: string;
+  /** Własny lead strony /zadania-z-fizyki/<slug>/ (domyślnie `intro`), żeby nie powielać odpowiedzi ze strony teorii. */
+  introZadania?: string;
   theory?: Section[];
   formulas?: Formula[];
   definitions?: Definition[];
   maturaInfo?: MaturaInfo;
   faqTeoria?: Faq[];
   faqMatura?: Faq[];
+  /** FAQ strony /zadania-z-fizyki/<slug>/ (domyślnie `faqTeoria`); pytania definicyjne zostają tylko na stronie teorii. */
+  faqZadania?: Faq[];
   subtopics?: Subtopic[];
   related?: string[];
 };

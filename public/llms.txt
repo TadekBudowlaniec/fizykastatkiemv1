@@ -72,7 +72,7 @@
 - [Regulamin (w tym §9 Gwarancja Dobrego Wyniku)](https://fizykastatkiem.pl/regulamin/)
 
 ## Przykładowe strony bazy wiedzy
-- [Kinematyka — teoria i wzory](https://fizykastatkiem.pl/fizyka/kinematyka/)
+- [Kinematyka — dział mechaniki opisujący ruch ciał (wzory, rodzaje ruchu)](https://fizykastatkiem.pl/fizyka/kinematyka/)
 - [Matura z fizyki: Dynamika](https://fizykastatkiem.pl/matura-z-fizyki/dynamika/)
 - [Zadania z termodynamiki z rozwiązaniami](https://fizykastatkiem.pl/zadania-z-fizyki/termodynamika/)
 - [Blog: Jak nauczyć się fizyki do matury](https://fizykastatkiem.pl/blog/jak-nauczyc-sie-fizyki-do-matury/)

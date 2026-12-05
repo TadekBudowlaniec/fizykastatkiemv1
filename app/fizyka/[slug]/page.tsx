@@ -60,6 +60,9 @@ export default async function TeoriaPage({ params }: Params) {
   const course = courseForTopic(t.slug);
 
   const canonical = `/fizyka/${t.slug}/`;
+  // Notka bez nazwiska właściciela = tekst nie ma potwierdzonego autora-osoby,
+  // więc w danych strukturalnych i w podpisie występuje marka, nie Cezary Prusak.
+  const brandAuthored = Boolean(t.reviewNote) && !t.reviewNote!.includes(SITE.owner);
   const crumbs = [
     { name: 'Strona główna', url: '/' },
     { name: 'Baza wiedzy', url: '/baza-wiedzy/' },
@@ -72,7 +75,9 @@ export default async function TeoriaPage({ params }: Params) {
     headline: `${t.name} - teoria i wzory`,
     inLanguage: 'pl',
     description: plain(t.metaTeoria || t.intro),
-    author: { '@type': 'Person', '@id': `${SITE.url}/#czarek`, name: SITE.owner },
+    author: brandAuthored
+      ? { '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, url: SITE.url }
+      : { '@type': 'Person', '@id': `${SITE.url}/#czarek`, name: SITE.owner },
     publisher: {
       '@type': 'Organization',
       name: SITE.name,
@@ -162,6 +167,30 @@ export default async function TeoriaPage({ params }: Params) {
             <div className="mt-12">
               <SeoFaq faqs={t.faqTeoria} />
             </div>
+          ) : null}
+
+          {t.reviewNote ? (
+            <p className="mt-10 border-t border-line pt-6 text-sm text-slate">
+              {t.reviewNote}
+              {t.updated ? (
+                <>
+                  {' '}
+                  Aktualizacja:{' '}
+                  <time dateTime={t.updated}>
+                    {new Intl.DateTimeFormat('pl-PL', {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                      timeZone: 'UTC',
+                    }).format(new Date(t.updated))}
+                  </time>
+                  .
+                </>
+              ) : null}{' '}
+              <Link href="/o-mnie/" className="font-semibold text-brand-600 hover:underline">
+                {brandAuthored ? 'O nas' : 'O autorze'}
+              </Link>
+            </p>
           ) : null}
 
           {!t.singleCta ? <LeadBox source={`fizyka/${t.slug}`} /> : null}

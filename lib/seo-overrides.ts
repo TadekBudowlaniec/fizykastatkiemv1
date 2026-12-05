@@ -6,11 +6,12 @@
 export type MetaOverride = { title?: string; description?: string };
 
 export const META_OVERRIDES: Record<string, MetaOverride> = {
-  // 718 wyśw., poz. 7,8, CTR 0,8%. Fraza „dział mechaniki opisujący ruch” = 87 wyśw.
+  // 804 wyśw., poz. 8,1 (90 dni do 2026-12-01). Fraza „dział mechaniki opisujący ruch” = 682 wyśw., poz. 8,0.
+  // Title zaczyna się od frazy i od razu daje odpowiedź (hasło do krzyżówki).
   '/fizyka/kinematyka/': {
-    title: 'Kinematyka - dział mechaniki opisujący ruch: wzory i zadania',
+    title: 'Dział mechaniki opisujący ruch ciał to kinematyka: wzory',
     description:
-      'Kinematyka to dział mechaniki opisujący ruch ciał bez badania jego przyczyn. Prędkość, przyspieszenie, rzuty i wykresy - wzory i zadania z rozwiązaniami do matury.',
+      'Kinematyka to dział mechaniki opisujący ruch ciał bez jego przyczyn, które bada dynamika. Wielkości, wzory, rodzaje ruchu i hasło do krzyżówki: KINEMATYKA.',
   },
   // 979 wyśw., poz. 8, CTR 0,5%. W Bingu wygrywa „prawo coulomba zadania”.
   '/fizyka/elektrostatyka/': {

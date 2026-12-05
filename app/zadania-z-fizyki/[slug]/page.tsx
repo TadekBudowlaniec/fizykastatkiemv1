@@ -39,6 +39,7 @@ export default async function ZadaniaHub({ params }: Params) {
   const t = getTopic(slug);
   if (!t) notFound();
   const subs = t.subtopics ?? [];
+  const faqs = t.faqZadania ?? t.faqTeoria ?? [];
   const crumbs = [
     { name: 'Strona główna', url: '/' },
     { name: 'Baza wiedzy', url: '/baza-wiedzy/' },
@@ -47,11 +48,11 @@ export default async function ZadaniaHub({ params }: Params) {
 
   return (
     <>
-      <JsonLd data={[breadcrumbLd(crumbs), faqLd(t.faqTeoria ?? [])]} />
+      <JsonLd data={[breadcrumbLd(crumbs), faqLd(faqs)]} />
       <SeoHero
         eyebrow="Zadania z rozwiązaniami"
         title={`Zadania z ${t.dopelniacz} - rozwiązania krok po kroku`}
-        intro={t.intro}
+        intro={t.introZadania ?? t.intro}
         crumbs={crumbs}
       >
         <Link
@@ -113,9 +114,9 @@ export default async function ZadaniaHub({ params }: Params) {
             )}
           </div>
 
-          {t.faqTeoria?.length ? (
+          {faqs.length ? (
             <div className="mt-12">
-              <SeoFaq faqs={t.faqTeoria} />
+              <SeoFaq faqs={faqs} />
             </div>
           ) : null}
 
