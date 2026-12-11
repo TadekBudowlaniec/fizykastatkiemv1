@@ -3,13 +3,26 @@
     "slug": "kinematyka",
     "name": "Kinematyka",
     "dopelniacz": "kinematyki",
-    "metaTeoria": "Kinematyka - teoria, wzory i definicje. Ruch jednostajny, jednostajnie przyspieszony, rzuty. Prędkość, przyspieszenie i droga krok po kroku.",
+    "h1": "Kinematyka - dział mechaniki opisujący ruch ciał",
+    "singleCta": true,
+    "updated": "2026-12-05",
+    "reviewNote": "Autor: Cezary Prusak.",
+    "metaTeoria": "Kinematyka to dział mechaniki opisujący ruch ciał bez jego przyczyn, które bada dynamika. Wielkości, wzory, rodzaje ruchu i hasło do krzyżówki: KINEMATYKA.",
     "metaMatura": "Kinematyka na maturze z fizyki - typowe zadania, wykresy ruchu, rzuty i strategia rozwiązywania. Poziom rozszerzony CKE.",
-    "intro": "Kinematyka to dział mechaniki opisujący ruch ciał bez wnikania w jego przyczyny. Poznasz tu pojęcia toru, drogi, przemieszczenia, prędkości i przyspieszenia oraz najważniejsze rodzaje ruchu: jednostajny prostoliniowy, jednostajnie przyspieszony i rzuty. To fundament całej mechaniki i podstawa wielu zadań maturalnych.",
+    "intro": "Kinematyka to dział mechaniki opisujący ruch ciał (bez przyczyn ruchu); przyczyny bada dynamika. Kinematyka odpowiada na pytanie „jak ciało się porusza?” (tor, droga, prędkość, przyspieszenie), a dynamika na pytanie „dlaczego?”, czyli jakie siły zmieniają ruch. Dział mechaniki opisujący ruch - hasło do krzyżówki: KINEMATYKA (10 liter).",
+    "introZadania": "Zadania z kinematyki z rozwiązaniami krok po kroku: ruch jednostajny prostoliniowy, ruch jednostajnie przyspieszony, spadek swobodny i rzut poziomy. Każde zadanie ma treść, kolejne kroki obliczeń i odpowiedź z jednostką, na poziomie liceum i matury.",
     "theory": [
       {
-        "heading": "Układ odniesienia, tor, droga i przemieszczenie",
-        "html": "<p>Ruch jest zawsze względny, dlatego opisujemy go względem wybranego <strong>układu odniesienia</strong>. Linia, po której porusza się ciało, to <strong>tor</strong>. Długość toru przebyta w danym czasie to <strong>droga</strong> \\( s \\) - wielkość skalarna, zawsze dodatnia. <strong>Przemieszczenie</strong> \\( \\vec{r} \\) to wektor łączący położenie początkowe z końcowym.</p><ul><li>Droga zależy od kształtu toru, przemieszczenie tylko od punktów krańcowych.</li><li>W ruchu prostoliniowym w jedną stronę droga równa jest wartości przemieszczenia.</li><li>Punkt materialny to model ciała, którego rozmiary pomijamy.</li></ul>"
+        "heading": "Kinematyka a dynamika - czym się różnią",
+        "html": "<p>Przygotowujesz się do matury? Zobacz <a href=\"/matura-z-fizyki/kinematyka/\">kinematykę na maturze z fizyki</a>: typowe zadania CKE i strategię ich rozwiązywania.</p><p>Kinematyka i dynamika opisują ten sam ruch, ale zadają inne pytanie. Kinematyka pyta „jak?”, dynamika pyta „dlaczego?”.</p><table><thead><tr><th>Dział</th><th>Na jakie pytanie odpowiada</th><th>Czym się posługuje</th><th>Przykładowe wzory</th></tr></thead><tbody><tr><td>Kinematyka</td><td>Jak ciało się porusza: po jakim torze, jak szybko i jak zmienia prędkość?</td><td>położenie, tor, droga, prędkość, przyspieszenie, czas</td><td>\\( v=\\frac{s}{t} \\), \\( a=\\frac{\\Delta v}{\\Delta t} \\)</td></tr><tr><td>Dynamika</td><td>Dlaczego ciało porusza się właśnie tak: jakie siły zmieniają jego ruch?</td><td>siła, masa, tarcie, pęd</td><td>\\( F=m\\cdot a \\), \\( T=\\mu N \\)</td></tr></tbody></table><h3>Tarcie: kinematyka czy dynamika?</h3><p><strong>Tarcie</strong> to siła przeciwdziałająca ruchowi, więc bada je dynamika: \\( T=\\mu N \\), gdzie \\( \\mu \\) to współczynnik tarcia, a \\( N \\) to siła nacisku. Kinematyka opisuje tylko skutek tarcia, np. opóźnienie hamującego ciała.</p><p>Przykład: klocek sunie po podłodze z prędkością 4 m/s i zatrzymuje się po 2 s. Kinematyka podaje opóźnienie \\( a=\\frac{\\Delta v}{\\Delta t}=\\frac{0-4}{2}=-2\\,\\mathrm{\\frac{m}{s^2}} \\) i drogę hamowania \\( s=v_0t+\\frac{at^2}{2}=8-4=4\\,\\mathrm{m} \\). Pytanie, skąd to opóźnienie, należy już do dynamiki: na poziomej podłodze \\( \\mu mg=m|a| \\), więc \\( \\mu=\\frac{|a|}{g}=\\frac{2}{9{,}81}\\approx 0{,}2 \\).</p><p>Siły, zasady Newtona i tarcie omawiamy w dziale <a href=\"/fizyka/dynamika/\">dynamika - zasady Newtona</a>.</p>"
+      },
+      {
+        "heading": "Działy mechaniki klasycznej",
+        "html": "<p>Mechanika klasyczna to dział fizyki, który opisuje ruch i równowagę ciał dużo większych od atomów i poruszających się dużo wolniej od światła. Dzieli się na trzy działy:</p><ul><li><strong>kinematyka</strong> - opis ruchu: tor, droga, prędkość, przyspieszenie,</li><li><strong>dynamika</strong> - przyczyny ruchu, czyli siły i ich skutki (zasady dynamiki Newtona),</li><li><strong>statyka</strong> - równowaga ciał: kiedy siły i momenty sił się równoważą, a ciało pozostaje w spoczynku.</li></ul><p>Dlatego w encyklopediach kinematyka występuje jako dział fizyki z zakresu mechaniki klasycznej. Warunki równowagi bryły przećwiczysz w <a href=\"/zadania-z-fizyki/ruch-obrotowy/moment-sily-i-rownowaga/\">zadaniach z momentu siły i równowagi</a>. Pozostałe działy fizyki, od termodynamiki po fizykę jądrową, znajdziesz w <a href=\"/baza-wiedzy/\">bazie wiedzy</a>.</p>"
+      },
+      {
+        "heading": "Podstawowe wielkości w kinematyce",
+        "html": "<p>Ruch jest zawsze względny: to samo ciało może spoczywać względem jednego <strong>układu odniesienia</strong> i poruszać się względem innego. Pasażer siedzący w pociągu spoczywa względem wagonu, ale porusza się względem peronu. Dlatego opis ruchu zaczynamy od wyboru układu odniesienia. Ciało, którego rozmiary pomijamy, traktujemy jako <strong>punkt materialny</strong>.</p><table><thead><tr><th>Wielkość</th><th>Symbol</th><th>Jednostka SI</th><th>Skalar czy wektor</th></tr></thead><tbody><tr><td>Położenie</td><td>\\( \\vec{r} \\) (w ruchu prostoliniowym \\( x \\))</td><td>m</td><td>wektor</td></tr><tr><td>Tor</td><td>-</td><td>-</td><td>linia, po której porusza się ciało (nie liczba)</td></tr><tr><td>Droga</td><td>\\( s \\)</td><td>m</td><td>skalar, zawsze dodatnia</td></tr><tr><td>Przemieszczenie</td><td>\\( \\Delta\\vec{r} \\)</td><td>m</td><td>wektor od położenia początkowego do końcowego</td></tr><tr><td>Prędkość</td><td>\\( \\vec{v} \\)</td><td>m/s</td><td>wektor (jego wartość to szybkość)</td></tr><tr><td>Przyspieszenie</td><td>\\( \\vec{a} \\)</td><td>m/s²</td><td>wektor</td></tr><tr><td>Czas</td><td>\\( t \\)</td><td>s</td><td>skalar</td></tr></tbody></table><h3>Droga a przemieszczenie - przykład z bieżni</h3><p>Biegacz robi jedno okrążenie bieżni 400 m i kończy w punkcie startu. Jego droga to \\( s=400\\,\\mathrm{m} \\), a przemieszczenie \\( \\Delta\\vec{r}=0\\,\\mathrm{m} \\), bo położenie końcowe pokrywa się z początkowym. Jeśli okrążenie trwało 80 s, szybkość średnia wynosi \\( \\frac{400}{80}=5\\,\\mathrm{\\frac{m}{s}} \\), a prędkość średnia (wektor) jest równa zeru.</p><ul><li>Droga zależy od kształtu toru, przemieszczenie tylko od punktów krańcowych.</li><li>W ruchu prostoliniowym w jedną stronę droga równa jest wartości przemieszczenia.</li></ul>"
       },
       {
         "heading": "Prędkość średnia i chwilowa",
@@ -17,19 +30,27 @@
       },
       {
         "heading": "Ruch jednostajny prostoliniowy",
-        "html": "<p>W ruchu jednostajnym prostoliniowym prędkość jest stała, a ciało w równych odstępach czasu przebywa równe drogi. Droga rośnie liniowo z czasem:</p>$$ s = v \\cdot t $$<p>Na wykresie \\( v(t) \\) prędkość jest linią poziomą, a pole pod nią równa się przebytej drodze. Na wykresie \\( s(t) \\) otrzymujemy linię prostą, której nachylenie to prędkość.</p>"
+        "html": "<p>W ruchu jednostajnym prostoliniowym prędkość jest stała, a ciało w równych odstępach czasu przebywa równe drogi. Droga rośnie liniowo z czasem:</p>$$ s = v \\cdot t $$<p>Na wykresie \\( v(t) \\) prędkość jest linią poziomą, a pole pod nią równa się przebytej drodze. Na wykresie \\( s(t) \\) otrzymujemy linię prostą, której nachylenie to prędkość.</p><figure><svg viewBox=\"0 0 320 200\" width=\"100%\" style=\"max-width:320px\" role=\"img\" aria-label=\"Wykres v(t) ruchu jednostajnego: pozioma linia, a pole prostokąta pod nią to droga s = v·t\"><rect x=\"40\" y=\"80\" width=\"190\" height=\"90\" fill=\"#e9e4ff\"/><line x1=\"40\" y1=\"170\" x2=\"300\" y2=\"170\" stroke=\"#0b1224\" stroke-width=\"2\"/><line x1=\"40\" y1=\"170\" x2=\"40\" y2=\"20\" stroke=\"#0b1224\" stroke-width=\"2\"/><line x1=\"40\" y1=\"80\" x2=\"280\" y2=\"80\" stroke=\"#6b4df6\" stroke-width=\"3\"/><line x1=\"230\" y1=\"80\" x2=\"230\" y2=\"170\" stroke=\"#6b4df6\" stroke-dasharray=\"4 4\"/><text x=\"28\" y=\"24\" font-size=\"14\">v</text><text x=\"292\" y=\"190\" font-size=\"14\">t</text><text x=\"226\" y=\"188\" font-size=\"12\">t</text><text x=\"95\" y=\"130\" font-size=\"13\">pole = s = v·t</text></svg><figcaption>Ruch jednostajny prostoliniowy: prędkość jest stała, a pole pod wykresem v(t) do chwili t to przebyta droga.</figcaption></figure><p>Spotkanie dwóch samochodów i średnią szybkość na trasie liczymy krok po kroku w zadaniach z działu <a href=\"/zadania-z-fizyki/kinematyka/ruch-jednostajny-prostoliniowy/\">ruch jednostajny prostoliniowy</a>.</p>"
       },
       {
-        "heading": "Ruch jednostajnie przyspieszony i opóźniony",
-        "html": "<p><strong>Przyspieszenie</strong> \\( a \\) to tempo zmiany prędkości: \\( a = \\frac{\\Delta v}{\\Delta t} \\), jednostka \\( \\mathrm{\\frac{m}{s^2}} \\). W ruchu jednostajnie przyspieszonym prostoliniowym prędkość i droga wynoszą:</p>$$ v = v_0 + a\\,t \\qquad s = v_0 t + \\frac{a t^2}{2} $$<p>Gdy ruch jest opóźniony, przyspieszenie ma zwrot przeciwny do prędkości (\\( a < 0 \\)). Przydatny jest też wzór bez czasu: \\( v^2 = v_0^2 + 2 a s \\).</p>"
+        "heading": "Ruch jednostajnie zmienny: przyspieszony i opóźniony",
+        "html": "<p><strong>Przyspieszenie</strong> \\( a \\) to tempo zmiany prędkości: \\( a = \\frac{\\Delta v}{\\Delta t} \\), jednostka \\( \\mathrm{\\frac{m}{s^2}} \\). W ruchu jednostajnie przyspieszonym prostoliniowym prędkość i droga wynoszą:</p>$$ v = v_0 + a\\,t \\qquad s = v_0 t + \\frac{a t^2}{2} $$<p>Gdy ruch jest opóźniony, przyspieszenie ma zwrot przeciwny do prędkości (\\( a < 0 \\)). Przydatny jest też wzór bez czasu: \\( v^2 = v_0^2 + 2 a s \\).</p><p>Rozpędzanie samochodu i drogę hamowania przećwiczysz w <a href=\"/zadania-z-fizyki/kinematyka/ruch-jednostajnie-przyspieszony/\">zadaniach z ruchu jednostajnie przyspieszonego</a>.</p>"
       },
       {
         "heading": "Spadek swobodny i rzuty",
-        "html": "<p>Spadek swobodny to ruch jednostajnie przyspieszony z przyspieszeniem ziemskim \\( g \\approx 9{,}81\\,\\mathrm{\\frac{m}{s^2}} \\) (do obliczeń często \\( 10\\,\\mathrm{\\frac{m}{s^2}} \\)). <strong>Rzut poziomy</strong> to złożenie ruchu jednostajnego w poziomie i spadku swobodnego w pionie. <strong>Rzut ukośny</strong> rozkładamy na składowe \\( v_x = v_0 \\cos\\alpha \\) oraz \\( v_y = v_0 \\sin\\alpha \\).</p><ul><li>Ruchy w osiach x i y są niezależne.</li><li>Czas lotu zależy tylko od składowej pionowej prędkości.</li></ul>"
+        "html": "<p>Spadek swobodny to ruch jednostajnie przyspieszony z przyspieszeniem ziemskim \\( g \\approx 9{,}81\\,\\mathrm{\\frac{m}{s^2}} \\) (do obliczeń często \\( 10\\,\\mathrm{\\frac{m}{s^2}} \\)). <strong>Rzut poziomy</strong> to złożenie ruchu jednostajnego w poziomie i spadku swobodnego w pionie. <strong>Rzut ukośny</strong> rozkładamy na składowe \\( v_x = v_0 \\cos\\alpha \\) oraz \\( v_y = v_0 \\sin\\alpha \\).</p><ul><li>Ruchy w osiach x i y są niezależne.</li><li>Czas lotu zależy tylko od składowej pionowej prędkości.</li></ul><p>Zadania z rozwiązaniami: <a href=\"/zadania-z-fizyki/kinematyka/spadek-swobodny/\">spadek swobodny</a> i <a href=\"/zadania-z-fizyki/kinematyka/rzut-poziomy/\">rzut poziomy</a>.</p>"
+      },
+      {
+        "heading": "Ruch jednostajny po okręgu",
+        "html": "<p>W ruchu jednostajnym po okręgu wartość prędkości jest stała, ale jej kierunek zmienia się w każdej chwili. Dlatego ciało ma przyspieszenie, choć nie zwalnia ani nie przyspiesza. Jedno pełne okrążenie trwa <strong>okres</strong> \\( T \\), a liczba okrążeń na sekundę to <strong>częstotliwość</strong> \\( f=\\frac{1}{T} \\).</p>$$ v=\\frac{2\\pi r}{T} \\qquad \\omega=\\frac{2\\pi}{T} \\qquad a_d=\\frac{v^2}{r} $$<p>Przyspieszenie dośrodkowe \\( a_d \\) jest skierowane do środka okręgu. Przykład: karuzela o promieniu \\( r=4\\,\\mathrm{m} \\) robi jeden obrót w \\( T=8\\,\\mathrm{s} \\). Prędkość liniowa \\( v=\\frac{2\\pi\\cdot 4}{8}=\\pi\\approx 3{,}14\\,\\mathrm{\\frac{m}{s}} \\), a przyspieszenie dośrodkowe \\( a_d=\\frac{\\pi^2}{4}\\approx 2{,}47\\,\\mathrm{\\frac{m}{s^2}} \\).</p><p>Kinematyka podaje, jakie przyspieszenie ma ciało na okręgu. Jaka siła je wywołuje, wyjaśnia dynamika: zobacz <a href=\"/zadania-z-fizyki/dynamika/sila-dosrodkowa/\">zadania z siłą dośrodkową</a>.</p>"
       },
       {
         "heading": "Wykresy ruchu i ich interpretacja",
-        "html": "<p>Wykresy są kluczowe na maturze. Z wykresu \\( v(t) \\) odczytujemy: <strong>nachylenie</strong> równa się przyspieszeniu, a <strong>pole pod wykresem</strong> równa się drodze. Z wykresu \\( s(t) \\) nachylenie stycznej daje prędkość chwilową. Z wykresu \\( a(t) \\) pole pod wykresem to przyrost prędkości.</p><ul><li>Linia pozioma na \\( v(t) \\) - ruch jednostajny.</li><li>Linia ukośna na \\( v(t) \\) - ruch jednostajnie zmienny.</li></ul>"
+        "html": "<p>Wykresy są kluczowe na maturze. Z wykresu \\( v(t) \\) odczytujemy: <strong>nachylenie</strong> równa się przyspieszeniu, a <strong>pole pod wykresem</strong> równa się drodze. Z wykresu \\( s(t) \\) nachylenie stycznej daje prędkość chwilową. Z wykresu \\( a(t) \\) pole pod wykresem to przyrost prędkości.</p><ul><li>Linia pozioma na \\( v(t) \\) - ruch jednostajny.</li><li>Linia ukośna na \\( v(t) \\) - ruch jednostajnie zmienny.</li></ul><p>Wszystkie rodzaje ruchu z tej strony przećwiczysz w <a href=\"/zadania-z-fizyki/kinematyka/\">zadaniach z kinematyki z rozwiązaniami krok po kroku</a>.</p>"
+      },
+      {
+        "heading": "Kinematyka na maturze z fizyki",
+        "html": "<p>Kinematyka należy do wymagań z mechaniki w podstawie programowej fizyki, dlatego pojawia się w arkuszach CKE z fizyki na poziomie rozszerzonym. Najczęściej trafiają się trzy typy zadań:</p><ol><li>odczyt drogi, prędkości i przyspieszenia z wykresów \\( v(t) \\) i \\( s(t) \\),</li><li>rzuty: pionowy, poziomy i ukośny, z rozkładem ruchu na osie x i y,</li><li>ruch po okręgu: okres, częstotliwość, prędkość liniowa i przyspieszenie dośrodkowe, często razem z dynamiką.</li></ol><p>Przykłady i strategię rozwiązywania znajdziesz na stronie <a href=\"/matura-z-fizyki/kinematyka/\">zadania maturalne z kinematyki z rozwiązaniami</a>.</p><p><strong>Przygotowujesz się do matury z fizyki?</strong> Kinematykę i pozostałe działy zakresu rozszerzonego przerobisz według jednego planu, z lekcjami wideo i zadaniami typu CKE, w <a href=\"/kurs-maturalny-z-fizyki/\" data-cta=\"kurs_maturalny\">kursie maturalnym z fizyki online</a>. Kurs Pełny kosztuje 828 zł jednorazowo, a maturę zdało 28 z 28 jego absolwentów. Jeśli kłopot sprawia Ci tylko kinematyka, wystarczą darmowe zadania z rozwiązaniami podlinkowane wyżej. Kurs ma sens, gdy chcesz przerobić cały zakres.</p>"
       }
     ],
     "formulas": [
@@ -39,12 +60,15 @@
       { "name": "Prędkość w ruchu jednostajnie przyspieszonym", "latex": "v = v_0 + a\\,t", "desc": "Prędkość rośnie liniowo z czasem." },
       { "name": "Droga w ruchu jednostajnie przyspieszonym", "latex": "s = v_0 t + \\frac{a t^2}{2}", "desc": "Droga przy stałym przyspieszeniu." },
       { "name": "Wzór bez czasu", "latex": "v^2 = v_0^2 + 2 a s", "desc": "Łączy prędkość, przyspieszenie i drogę." },
-      { "name": "Spadek swobodny - prędkość", "latex": "v = g\\,t", "desc": "Prędkość ciała spadającego z gravitacją g." },
+      { "name": "Spadek swobodny - prędkość", "latex": "v = g\\,t", "desc": "Prędkość ciała spadającego swobodnie z przyspieszeniem g." },
       { "name": "Spadek swobodny - droga", "latex": "h = \\frac{g t^2}{2}", "desc": "Wysokość spadku w czasie t." },
       { "name": "Zasięg rzutu poziomego", "latex": "z = v_0 \\sqrt{\\frac{2h}{g}}", "desc": "Odległość pozioma w rzucie poziomym." },
-      { "name": "Zasięg rzutu ukośnego", "latex": "z = \\frac{v_0^2 \\sin(2\\alpha)}{g}", "desc": "Maksymalny dla kąta 45 stopni." }
+      { "name": "Zasięg rzutu ukośnego", "latex": "z = \\frac{v_0^2 \\sin(2\\alpha)}{g}", "desc": "Maksymalny dla kąta 45 stopni." },
+      { "name": "Prędkość w ruchu po okręgu", "latex": "v = \\frac{2\\pi r}{T}", "desc": "Obwód okręgu podzielony przez okres T." },
+      { "name": "Przyspieszenie dośrodkowe", "latex": "a_d = \\frac{v^2}{r}", "desc": "Skierowane do środka okręgu." }
     ],
     "definitions": [
+      { "term": "Kinematyka", "def": "Dział mechaniki opisujący ruch ciał bez badania jego przyczyn; przyczyny ruchu (siły) bada dynamika." },
       { "term": "Układ odniesienia", "def": "Ciało lub zbiór ciał, względem którego opisujemy położenie i ruch innych ciał." },
       { "term": "Tor", "def": "Linia, po której porusza się punkt materialny." },
       { "term": "Droga", "def": "Skalarna długość toru przebyta przez ciało w danym czasie." },
@@ -55,7 +79,7 @@
     "maturaInfo": {
       "poziom": "rozszerzony",
       "zakres": "Ruch jednostajny i jednostajnie zmienny, wykresy ruchu, spadek swobodny, rzut poziomy i ukośny, względność ruchu.",
-      "html": "<p>Kinematyka pojawia się niemal na każdej maturze z fizyki. W zakresie podstawowym dominują zadania z odczytem wykresów oraz proste obliczenia drogi, prędkości i przyspieszenia. W zakresie rozszerzonym częste są rzuty, składanie prędkości i analiza ruchu względnego. Kluczowe jest sprawne przeliczanie jednostek oraz rozumienie, że pole pod wykresem \\( v(t) \\) to droga.</p>",
+      "html": "<p>Kinematyka pojawia się niemal w każdym arkuszu CKE z fizyki (poziom rozszerzony). Typowe są zadania z odczytem wykresów \\( v(t) \\) i \\( s(t) \\), obliczenia drogi, prędkości i przyspieszenia, rzuty, składanie prędkości i ruch względny. Kluczowe jest sprawne przeliczanie jednostek oraz rozumienie, że pole pod wykresem \\( v(t) \\) to droga.</p><p>Definicje, wielkości i wszystkie wzory zebraliśmy na stronie <a href=\"/fizyka/kinematyka/\">kinematyka - dział mechaniki opisujący ruch ciał</a>.</p>",
       "typoweZadania": [
         "Odczyt drogi i przyspieszenia z wykresu prędkości od czasu.",
         "Obliczenie czasu lotu i zasięgu w rzucie poziomym z wysokości h.",
@@ -69,10 +93,22 @@
       ]
     },
     "faqTeoria": [
-      { "q": "Czym różni się droga od przemieszczenia?", "a": "Droga to skalar - całkowita długość toru, zawsze dodatnia. Przemieszczenie to wektor łączący punkt początkowy z końcowym. Po torze zamkniętym przemieszczenie wynosi zero, a droga nie." },
+      { "q": "Jaki dział mechaniki opisuje ruch ciał?", "a": "Ruch ciał opisuje kinematyka. Podaje tor, drogę, prędkość i przyspieszenie ciała w czasie, ale nie pyta, jakie siły wywołały ruch. Przyczynami ruchu zajmuje się dynamika." },
+      { "q": "Czym różni się kinematyka od dynamiki?", "a": "Kinematyka opisuje, jak ciało się porusza, a dynamika wyjaśnia, dlaczego porusza się właśnie tak. Kinematyka posługuje się drogą, prędkością i przyspieszeniem (np. v = s/t), a dynamika dokłada masę i siły (F = m·a)." },
+      { "q": "Jakie są działy mechaniki?", "a": "Mechanika klasyczna dzieli się na kinematykę (opis ruchu), dynamikę (przyczyny ruchu, czyli siły) i statykę (równowaga ciał). Sama mechanika klasyczna jest jednym z działów fizyki." },
+      { "q": "Dział mechaniki opisujący ruch - jakie to hasło do krzyżówki?", "a": "KINEMATYKA (10 liter). Jeśli hasło mówi o ruchu ciał pod działaniem sił, odpowiedzią jest DYNAMIKA (8 liter), a jeśli o równowadze ciał - STATYKA (7 liter)." },
+      { "q": "Jakie wielkości fizyczne opisuje kinematyka?", "a": "Położenie, tor, drogę, przemieszczenie, prędkość, przyspieszenie i czas. W ruchu po okręgu dochodzą okres, częstotliwość i przyspieszenie dośrodkowe." },
+      { "q": "Czy tarcie należy do kinematyki czy do dynamiki?", "a": "Do dynamiki, bo tarcie to siła przeciwdziałająca ruchowi (T = μ·N), a siły bada dynamika. Kinematyka opisuje tylko skutek tarcia, np. opóźnienie i drogę hamowania." },
+      { "q": "Czy kinematyka jest na maturze z fizyki?", "a": "Tak. Kinematyka należy do wymagań z mechaniki i pojawia się w arkuszach CKE z fizyki, najczęściej jako wykresy v(t) i s(t), rzuty oraz ruch po okręgu. Przykłady zadań znajdziesz na stronie <a href=\"/matura-z-fizyki/kinematyka/\">kinematyka na maturze</a>." },
       { "q": "Co oznacza pole pod wykresem prędkości od czasu?", "a": "Pole pod wykresem v(t) jest liczbowo równe drodze przebytej przez ciało w danym przedziale czasu, niezależnie od rodzaju ruchu." },
       { "q": "Czy przyspieszenie może być ujemne, gdy ciało przyspiesza?", "a": "Znak przyspieszenia zależy od przyjętego zwrotu osi. Jeśli prędkość rośnie co do wartości, ale ma zwrot ujemny względem osi, przyspieszenie też jest ujemne, choć ruch jest przyspieszony." },
       { "q": "Jak zamienić km/h na m/s?", "a": "Dzielimy wartość w km/h przez 3,6. Na przykład 72 km/h to 20 m/s. W drugą stronę mnożymy przez 3,6." }
+    ],
+    "faqZadania": [
+      { "q": "Od czego zacząć zadanie z kinematyki?", "a": "Od wypisania danych i przeliczenia jednostek na układ SI, np. km/h na m/s (dzielimy przez 3,6). Potem wybierz zwrot osi, rozpoznaj rodzaj ruchu i dopiero wtedy dobierz wzór." },
+      { "q": "Którego wzoru użyć: ruch jednostajny czy przyspieszony?", "a": "Gdy prędkość jest stała, wystarczy s = v·t. Gdy prędkość zmienia się równomiernie, użyj v = v₀ + a·t oraz s = v₀·t + a·t²/2." },
+      { "q": "Jak policzyć drogę z wykresu v(t)?", "a": "Policz pole figury pod wykresem. W ruchu jednostajnym to prostokąt (s = v·t), przy ruszaniu z miejsca trójkąt (s = v·t/2), a gdy prędkość początkowa nie jest zerowa, trapez (s = (v₀ + v)·t/2)." },
+      { "q": "Jak rozwiązać zadanie z rzutem poziomym?", "a": "Rozłóż ruch na dwie osie: w poziomie ruch jednostajny (x = v₀·t), w pionie spadek swobodny (h = g·t²/2). Czas lotu liczysz z ruchu pionowego, t = √(2h/g), a zasięg to z = v₀·t." }
     ],
     "faqMatura": [
       { "q": "Jak rozpoznać rodzaj ruchu z wykresu?", "a": "Linia pozioma na wykresie v(t) oznacza ruch jednostajny, linia ukośna - jednostajnie zmienny. Na wykresie s(t) prosta to ruch jednostajny, a parabola - jednostajnie przyspieszony." },
