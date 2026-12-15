@@ -21,7 +21,7 @@
       },
       {
         "heading": "Polaryzacja światła",
-        "html": "<p>Polaryzacja to porządkowanie drgań wektora pola elektrycznego do jednej płaszczyzny. Światło naturalne jest niespolaryzowane, ale po przejściu przez polaryzator drga już tylko w jednym kierunku. Polaryzacja potwierdza poprzeczny charakter fali świetlnej.</p><ul><li>natężenie po przejściu przez dwa polaryzatory (prawo Malusa): \\( I = I_0 \\cos^2\\alpha \\),</li><li>światło można spolaryzować przez odbicie pod kątem Brewstera: \\( \\tan\\alpha_B = n \\),</li><li>fale podłużne (np. dźwięk) nie ulegają polaryzacji.</li></ul>"
+        "html": "<p>Polaryzacja to porządkowanie drgań wektora pola elektrycznego do jednej płaszczyzny. Światło naturalne jest niespolaryzowane, ale po przejściu przez polaryzator drga już tylko w jednym kierunku. Polaryzacja potwierdza poprzeczny charakter fali świetlnej.</p><ul><li>natężenie po przejściu przez dwa polaryzatory (prawo Malusa): \\( I = I_0 \\cos^2\\alpha \\),</li><li>światło można spolaryzować przez odbicie pod kątem Brewstera: \\( \\tan\\alpha_B = n \\),</li><li>fale podłużne (np. dźwięk) nie ulegają polaryzacji.</li></ul><p>Prawo Malusa, układ trzech polaryzatorów i kąt Brewstera przećwiczysz na przykładach: <a href=\"/zadania-z-fizyki/optyka-falowa/polaryzacja-swiatla/\">zadania z polaryzacji światła</a> z rozwiązaniami krok po kroku.</p>"
       },
       {
         "heading": "Rozszczepienie i widma",
@@ -50,7 +50,7 @@
     "maturaInfo": {
       "poziom": "rozszerzony",
       "zakres": "Interferencja, dyfrakcja, siatka dyfrakcyjna, polaryzacja, rozszczepienie światła, wyznaczanie długości fali.",
-      "html": "<p>Optyka falowa pojawia się głównie na poziomie rozszerzonym. Najczęściej spotkasz zadania z siatki dyfrakcyjnej (równanie \\( d\\sin\\theta = m\\lambda \\)) oraz doświadczenia Younga. Wymagane jest rozumienie warunków wzmocnienia i wygaszenia oraz umiejętność wyznaczenia długości fali z danych eksperymentalnych. Polaryzacja i prawo Malusa pojawiają się w zadaniach jakościowych i prostych rachunkowych.</p>",
+      "html": "<p>Optyka falowa pojawia się głównie na poziomie rozszerzonym. Najczęściej spotkasz zadania z siatki dyfrakcyjnej (równanie \\( d\\sin\\theta = m\\lambda \\)) oraz doświadczenia Younga. Wymagane jest rozumienie warunków wzmocnienia i wygaszenia oraz umiejętność wyznaczenia długości fali z danych eksperymentalnych. Polaryzacja i prawo Malusa pojawiają się w zadaniach jakościowych i prostych rachunkowych - rozwiązane przykłady z dwoma i trzema polaryzatorami oraz kątem Brewstera znajdziesz w <a href=\"/zadania-z-fizyki/optyka-falowa/polaryzacja-swiatla/\">zadaniach z polaryzacji światła</a>.</p>",
       "typoweZadania": [
         "Wyznaczanie długości fali światła z równania siatki dyfrakcyjnej.",
         "Obliczanie liczby maksimów widocznych dla danej siatki.",
@@ -142,32 +142,102 @@
       {
         "slug": "polaryzacja-swiatla",
         "name": "Polaryzacja światła",
-        "intro": "Polaryzacja dowodzi poprzecznego charakteru światła. W zadaniach stosuje się prawo Malusa i kąt Brewstera.",
+        "h1": "Polaryzacja światła i prawo Malusa - zadania z rozwiązaniami",
+        "intro": "Sześć zadań z polaryzacji światła rozwiązanych krok po kroku: światło niespolaryzowane, prawo Malusa, dwa i trzy polaryzatory, kąt Brewstera oraz pytania prawda/fałsz w stylu CKE.",
+        "summary": {
+          "heading": "Prawo Malusa w jednym wzorze",
+          "html": "<p><strong>Natężenie światła spolaryzowanego po przejściu przez polaryzator wynosi \\( I = I_0\\cos^2\\alpha \\) (prawo Malusa).</strong></p><ul><li>\\( I_0 \\) - natężenie światła spolaryzowanego padającego na polaryzator, \\( I \\) - natężenie po przejściu, \\( \\alpha \\) - kąt między kierunkiem polaryzacji światła a osią polaryzatora.</li><li>Światło niespolaryzowane po pierwszym polaryzatorze: \\( I = \\tfrac{I_0}{2} \\), niezależnie od ustawienia polaryzatora.</li><li>Kąt Brewstera: \\( \\mathrm{tg}\\,\\alpha_B = \\tfrac{n_2}{n_1} \\) - światło odbite jest wtedy całkowicie spolaryzowane, a promień odbity i załamany tworzą kąt 90°. W karcie wzorów CKE ten warunek ma postać \\( \\alpha + \\beta = 90^\\circ \\) (kąt padania + kąt załamania), a postać z tangensem wynika z niego i z prawa załamania (zadanie 5).</li><li>Prawa Malusa nie ma w karcie wzorów CKE jako wzoru, jest tam tylko rysunek polaryzatora. Wzór \\( I = I_0\\cos^2\\alpha \\) trzeba znać na pamięć.</li></ul>"
+        },
         "problems": [
           {
-            "title": "Prawo Malusa",
-            "tresc": "Światło spolaryzowane o natężeniu I₀ pada na polaryzator, którego oś tworzy kąt 60° z kierunkiem polaryzacji. Jaka część natężenia przejdzie przez polaryzator?",
+            "title": "Światło niespolaryzowane i jeden polaryzator",
+            "tresc": "Na polaryzator pada światło niespolaryzowane o natężeniu I₀ = 800 W/m². Oblicz natężenie światła za polaryzatorem. Czy wynik zależy od tego, jak obrócimy polaryzator?",
             "steps": [
-              "Stosuję prawo Malusa: \\( I = I_0\\cos^2\\alpha \\).",
-              "Podstawiam \\( \\alpha = 60^\\circ \\), \\( \\cos 60^\\circ = 0{,}5 \\).",
-              "Obliczam: \\( I = I_0\\cdot (0{,}5)^2 = 0{,}25\\, I_0 \\)."
+              "W świetle niespolaryzowanym pole elektryczne drga we wszystkich kierunkach prostopadłych do promienia. Nie ma więc jednego kąta \\( \\alpha \\), który można by wstawić do prawa Malusa.",
+              "Średnia wartość \\( \\cos^2\\alpha \\) po wszystkich kierunkach drgań wynosi \\( \\tfrac{1}{2} \\), dlatego idealny polaryzator przepuszcza połowę natężenia: \\( I = \\tfrac{I_0}{2} \\).",
+              "Podstawiam: \\( I = \\tfrac{800\\,\\mathrm{W/m^2}}{2} = 400\\,\\mathrm{W/m^2} \\).",
+              "Obrót polaryzatora zmienia tylko kierunek polaryzacji światła wychodzącego, a nie jego natężenie - dla światła niespolaryzowanego wszystkie kierunki są równoważne.",
+              "Typowy błąd na maturze: wstawianie \\( \\cos^2\\alpha \\) dla światła niespolaryzowanego. Prawo Malusa stosuje się dopiero do światła, które już jest spolaryzowane, np. za pierwszym polaryzatorem."
             ],
-            "answer": "Przejdzie 25% natężenia (I = 0,25 I₀)"
+            "answer": "I = 400 W/m², niezależnie od ustawienia polaryzatora"
           },
           {
-            "title": "Kąt Brewstera",
-            "tresc": "Pod jakim kątem padania światło odbite od szkła o współczynniku załamania n = 1,5 będzie całkowicie spolaryzowane?",
+            "title": "Prawo Malusa dla jednego kąta",
+            "tresc": "Światło spolaryzowane liniowo o natężeniu I₀ = 400 W/m² pada na polaryzator, którego oś tworzy kąt α = 60° z kierunkiem polaryzacji światła. a) Oblicz natężenie światła za polaryzatorem. b) Przy jakim kącie natężenie spadnie o połowę?",
             "steps": [
-              "Korzystam z warunku Brewstera: \\( \\tan\\alpha_B = n \\).",
-              "Podstawiam: \\( \\tan\\alpha_B = 1{,}5 \\).",
-              "Wyznaczam kąt: \\( \\alpha_B = \\arctan 1{,}5 \\approx 56{,}3^\\circ \\)."
+              "a) Światło jest już spolaryzowane, więc stosuję prawo Malusa: \\( I = I_0\\cos^2\\alpha \\).",
+              "\\( \\cos 60^\\circ = \\tfrac{1}{2} \\), więc \\( \\cos^2 60^\\circ = \\tfrac{1}{4} \\) i \\( I = 400\\,\\mathrm{W/m^2}\\cdot\\tfrac{1}{4} = 100\\,\\mathrm{W/m^2} \\).",
+              "b) Szukam kąta, dla którego \\( I = \\tfrac{I_0}{2} \\): \\( \\cos^2\\alpha = \\tfrac{1}{2} \\Rightarrow \\cos\\alpha = \\tfrac{\\sqrt{2}}{2} \\Rightarrow \\alpha = 45^\\circ \\).",
+              "Wariant: natężenie ma spaść o 90%, czyli \\( I = 0{,}1\\,I_0 \\). Wtedy \\( \\cos\\alpha = \\sqrt{0{,}1} \\approx 0{,}316 \\), więc \\( \\alpha \\approx 71{,}6^\\circ \\).",
+              "Wartości \\( \\cos^2\\alpha \\), które warto znać bez kalkulatora:<table><thead><tr><th>α</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr></thead><tbody><tr><td>cos²α</td><td>1</td><td>3/4</td><td>1/2</td><td>1/4</td><td>0</td></tr></tbody></table>"
             ],
-            "answer": "α_B ≈ 56,3°"
+            "answer": "a) I = 100 W/m² (25% natężenia padającego); b) α = 45°"
+          },
+          {
+            "title": "Dwa polaryzatory: polaryzator i analizator",
+            "tresc": "Światło niespolaryzowane o natężeniu I₀ przechodzi przez dwa polaryzatory. Oś drugiego (analizatora) jest obrócona o 30° względem osi pierwszego. a) Jakie jest natężenie za analizatorem? b) Co zobaczymy na ekranie, gdy osie będą prostopadłe?",
+            "steps": [
+              "Krok 1 - pierwszy polaryzator, światło niespolaryzowane: \\( I_1 = \\tfrac{I_0}{2} \\). Za nim światło jest spolaryzowane wzdłuż osi pierwszego polaryzatora.",
+              "Krok 2 - analizator, prawo Malusa z kątem między osiami: \\( I_2 = I_1\\cos^2 30^\\circ = \\tfrac{I_0}{2}\\cdot\\tfrac{3}{4} = \\tfrac{3}{8}I_0 \\).",
+              "b) Dla osi prostopadłych \\( \\alpha = 90^\\circ \\) i \\( \\cos^2 90^\\circ = 0 \\), więc \\( I_2 = 0 \\).",
+              "Ekran jest ciemny, bo pierwszy polaryzator zostawia tylko drgania wzdłuż swojej osi, a analizator przepuszcza tylko drgania wzdłuż osi do nich prostopadłej. Światło za pierwszym filtrem nie ma składowej, która mogłaby przejść przez drugi."
+            ],
+            "answer": "a) I = 3I₀/8 = 0,375 I₀; b) I = 0 - skrzyżowane polaryzatory nie przepuszczają światła"
+          },
+          {
+            "title": "Trzy polaryzatory - klasyk maturalny",
+            "tresc": "Światło niespolaryzowane o natężeniu I₀ przechodzi kolejno przez trzy polaryzatory, których osie są ustawione pod kątami 0°, 45° i 90° względem tego samego kierunku. a) Oblicz natężenie za trzecim polaryzatorem. b) Wyjaśnij, dlaczego po wyjęciu środkowego polaryzatora światło w ogóle nie przechodzi. c) Środkowy polaryzator obracamy o dowolny kąt θ. Przy jakim θ natężenie za układem jest największe?",
+            "steps": [
+              "a) Po pierwszym polaryzatorze: \\( I_1 = \\tfrac{I_0}{2} \\).",
+              "Po drugim (kąt między osiami 45°): \\( I_2 = I_1\\cos^2 45^\\circ = \\tfrac{I_0}{2}\\cdot\\tfrac{1}{2} = \\tfrac{I_0}{4} \\).",
+              "Po trzecim (między osiami drugiego i trzeciego znów 45°): \\( I_3 = I_2\\cos^2 45^\\circ = \\tfrac{I_0}{8} \\).",
+              "b) Bez środkowego polaryzatora osie pierwszego i trzeciego tworzą kąt 90°: \\( I = \\tfrac{I_0}{2}\\cos^2 90^\\circ = 0 \\). Środkowy filtr nie „dodaje” światła - obraca kierunek polaryzacji o 45°, dzięki czemu światło ma składową wzdłuż osi trzeciego polaryzatora.",
+              "c) Oś środkowego tworzy kąt θ z osią pierwszego i kąt \\( 90^\\circ - \\theta \\) z osią trzeciego, a \\( \\cos(90^\\circ - \\theta) = \\sin\\theta \\). Stąd $$ I_3 = \\frac{I_0}{2}\\cos^2\\theta\\,\\sin^2\\theta = \\frac{I_0}{8}\\sin^2 2\\theta $$",
+              "Największa wartość \\( \\sin^2 2\\theta = 1 \\) jest dla \\( 2\\theta = 90^\\circ \\), czyli \\( \\theta = 45^\\circ \\). Wtedy \\( I_3 = \\tfrac{I_0}{8} \\) - to wynik z punktu a)."
+            ],
+            "answer": "a) I = I₀/8; b) bez środkowego filtra osie są skrzyżowane, więc I = 0; c) I = (I₀/8)·sin²2θ, maksimum dla θ = 45°"
+          },
+          {
+            "title": "Kąt Brewstera dla szkła i wody",
+            "tresc": "Światło pada z powietrza (n₁ = 1) na powierzchnię a) szkła o współczynniku załamania 1,5, b) wody o współczynniku załamania 1,33. Pod jakim kątem padania światło odbite będzie całkowicie spolaryzowane? Sprawdź dla szkła, że promień odbity i załamany tworzą wtedy kąt 90°.",
+            "steps": [
+              "W karcie wzorów CKE warunek polaryzacji przy odbiciu jest zapisany jako \\( \\alpha + \\beta = 90^\\circ \\), gdzie \\( \\alpha \\) to kąt padania, a \\( \\beta \\) kąt załamania. Stąd \\( \\sin\\beta = \\sin(90^\\circ - \\alpha_B) = \\cos\\alpha_B \\).",
+              "Wstawiam to do prawa załamania \\( n_1\\sin\\alpha_B = n_2\\sin\\beta \\): \\( n_1\\sin\\alpha_B = n_2\\cos\\alpha_B \\), czyli $$ \\mathrm{tg}\\,\\alpha_B = \\frac{n_2}{n_1} $$ Dla padania z powietrza \\( n_1 = 1 \\), więc \\( \\mathrm{tg}\\,\\alpha_B = n_2 \\).",
+              "a) Szkło: \\( \\mathrm{tg}\\,\\alpha_B = 1{,}5 \\Rightarrow \\alpha_B = \\mathrm{arctg}\\,1{,}5 \\approx 56{,}3^\\circ \\).",
+              "b) Woda: \\( \\mathrm{tg}\\,\\alpha_B = 1{,}33 \\Rightarrow \\alpha_B \\approx 53{,}1^\\circ \\).",
+              "Sprawdzenie dla szkła z prawa załamania: \\( \\sin\\beta = \\tfrac{\\sin 56{,}3^\\circ}{1{,}5} \\approx \\tfrac{0{,}832}{1{,}5} \\approx 0{,}555 \\Rightarrow \\beta \\approx 33{,}7^\\circ \\). Ponieważ \\( 56{,}3^\\circ + 33{,}7^\\circ = 90^\\circ \\), kąt załamania wynosi \\( \\beta = 90^\\circ - \\alpha_B \\), a promień odbity i załamany są do siebie prostopadłe.",
+              "Zastosowanie: światło odbite od wody i mokrej szosy jest w dużej części spolaryzowane poziomo, dlatego okulary polaryzacyjne wyraźnie osłabiają odblaski. Nie usuwają ich całkowicie, bo przy kącie innym niż \\( \\alpha_B \\) polaryzacja jest tylko częściowa."
+            ],
+            "answer": "a) α_B ≈ 56,3° (szkło); b) α_B ≈ 53,1° (woda); promień odbity i załamany tworzą kąt 90°"
+          },
+          {
+            "title": "Prawda czy fałsz? Pytania w stylu CKE",
+            "tresc": "Oceń prawdziwość zdań (P - prawda, F - fałsz). 1) Fala dźwiękowa w powietrzu nie ulega polaryzacji. 2) Światło odbite od szkła pod dowolnym kątem jest całkowicie spolaryzowane. 3) Idealny polaryzator przepuszcza połowę natężenia światła niespolaryzowanego. 4) Obracając jedyny polaryzator, na który pada światło niespolaryzowane, zmieniamy natężenie światła za nim. 5) Im większy współczynnik załamania szkła, tym większy kąt Brewstera dla granicy powietrze-szkło.",
+            "steps": [
+              "1) P - polaryzacji ulegają tylko fale poprzeczne. Dźwięk w powietrzu to fala podłużna: cząsteczki drgają wzdłuż kierunku rozchodzenia się fali, więc nie ma kierunku drgań, który filtr mógłby wybrać.",
+              "2) F - całkowicie spolaryzowane jest tylko światło odbite pod kątem Brewstera. Przy innych kątach polaryzacja jest częściowa.",
+              "3) P - za idealnym polaryzatorem \\( I = \\tfrac{I_0}{2} \\). Rzeczywiste filtry przepuszczają nieco mniej, bo część światła pochłaniają.",
+              "4) F - natężenie wynosi \\( \\tfrac{I_0}{2} \\) przy każdym ustawieniu, zmienia się tylko kierunek polaryzacji światła za filtrem (zadanie 1).",
+              "5) P - \\( \\mathrm{tg}\\,\\alpha_B = n \\), a tangens rośnie razem z kątem w przedziale od 0° do 90°."
+            ],
+            "answer": "1) P, 2) F, 3) P, 4) F, 5) P"
           }
         ],
+        "outro": {
+          "heading": "Teoria i zadania maturalne z optyki falowej",
+          "html": "<p>Ta strona to zbiór zadań. Definicje, opis zjawisk i pozostałe wzory działu znajdziesz na stronie <a href=\"/fizyka/optyka-falowa/\">optyka falowa - teoria i wzory</a>. To, jak polaryzacja, siatka dyfrakcyjna i doświadczenie Younga pojawiają się w arkuszu, pokazuje strona <a href=\"/matura-z-fizyki/optyka-falowa/\">zadania maturalne z optyki falowej</a>. Kąt Brewstera łączy polaryzację z załamaniem światła, więc przy zadaniu 5 przydadzą się też <a href=\"/zadania-z-fizyki/optyka-geometryczna/prawo-zalamania/\">zadania z prawa załamania</a>. Które wzory dostaniesz na egzaminie, a których musisz się nauczyć, opisuje wpis <a href=\"/blog/karta-wzorow-maturalnych-fizyka/\">karta wzorów maturalnych z fizyki</a>.</p>"
+        },
         "faq": [
-          { "q": "Co dzieje się ze światłem między dwoma skrzyżowanymi polaryzatorami?", "a": "Gdy osie polaryzatorów są prostopadłe (α = 90°), cos²90° = 0, więc światło zostaje całkowicie wygaszone - przez układ nic nie przechodzi." }
-        ]
+          { "q": "Jak brzmi prawo Malusa i co oznacza kąt α we wzorze?", "a": "Natężenie światła spolaryzowanego po przejściu przez polaryzator wynosi I = I₀·cos²α. I₀ to natężenie światła padającego na polaryzator, a α to kąt między kierunkiem polaryzacji tego światła a osią polaryzatora. W układzie dwóch polaryzatorów α to kąt między ich osiami." },
+          { "q": "Ile światła przechodzi przez polaryzator, jeśli światło padające jest niespolaryzowane?", "a": "Połowa: I = I₀/2, niezależnie od ustawienia polaryzatora. Prawa Malusa nie stosuje się tu wprost, bo światło niespolaryzowane nie ma jednego kierunku drgań, a średnia wartość cos²α po wszystkich kierunkach wynosi 1/2." },
+          { "q": "Dlaczego przez dwa skrzyżowane polaryzatory światło nie przechodzi, a po dodaniu trzeciego pośrodku już tak?", "a": "Przy skrzyżowanych osiach α = 90° i cos²90° = 0, więc I = 0. Środkowy polaryzator ustawiony pod kątem 45° obraca kierunek polaryzacji, dzięki czemu światło ma składową wzdłuż osi ostatniego filtra i przechodzi I₀/8 (zadanie 4)." },
+          { "q": "Jak obliczyć kąt Brewstera i kiedy światło odbite jest całkowicie spolaryzowane?", "a": "Z warunku tg α_B = n₂/n₁, a dla światła padającego z powietrza tg α_B = n. Światło odbite jest całkowicie spolaryzowane tylko przy kącie padania równym α_B; promień odbity i załamany tworzą wtedy kąt 90°. Dla szkła o n = 1,5 kąt Brewstera wynosi około 56,3°." },
+          { "q": "Czy prawo Malusa jest na karcie wzorów do matury z fizyki?", "a": "Nie. W broszurze CKE „Wybrane wzory i stałe fizykochemiczne na egzamin maturalny z biologii, chemii i fizyki” (formuła 2023) przy polaryzacji jest tylko rysunek polaryzatora (pozycja F-49), więc wzór I = I₀·cos²α trzeba znać na pamięć. Karta podaje natomiast warunek polaryzacji przy odbiciu (F-51): kąt padania + kąt załamania = 90°, z którego razem z prawem załamania wynika tg α_B = n₂/n₁." },
+          { "q": "Czy dźwięk można spolaryzować?", "a": "Nie, fali dźwiękowej w powietrzu nie można spolaryzować, bo jest falą podłużną. Polaryzacji ulegają tylko fale poprzeczne, takie jak światło, i dlatego polaryzacja jest dowodem poprzecznego charakteru fali świetlnej." },
+          { "q": "Czym różni się polaryzator od analizatora?", "a": "Budową niczym - to ten sam rodzaj filtra. Polaryzatorem nazywamy pierwszy filtr, który polaryzuje światło, a analizatorem drugi, którym sprawdzamy kierunek tej polaryzacji: przy obracaniu analizatora natężenie zmienia się zgodnie z prawem Malusa." }
+        ],
+        "updated": "2026-12-15",
+        "reviewNote": "Autor: Cezary Prusak."
       },
       {
         "slug": "interferencja-cienkich-warstw",

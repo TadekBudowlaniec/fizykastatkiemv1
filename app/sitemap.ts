@@ -45,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     add(`/matura-z-fizyki/${t.slug}/`, 0.8, 'monthly');
     add(`/zadania-z-fizyki/${t.slug}/`, 0.8, 'monthly');
     for (const s of t.subtopics ?? []) {
-      add(`/zadania-z-fizyki/${t.slug}/${s.slug}/`, 0.7, 'monthly');
+      add(`/zadania-z-fizyki/${t.slug}/${s.slug}/`, 0.7, 'monthly', s.updated ? new Date(s.updated) : content);
     }
   }
 

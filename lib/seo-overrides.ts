@@ -45,8 +45,11 @@ export const META_OVERRIDES: Record<string, MetaOverride> = {
   '/matura-z-fizyki/optyka-falowa/': {
     title: 'Optyka falowa na maturze z fizyki - wzory i typowe zadania',
   },
+  // Odświeżenie 2026-12-15 (strona traciła ruch): 6 zadań, ramka z prawem Malusa, FAQ.
   '/zadania-z-fizyki/optyka-falowa/polaryzacja-swiatla/': {
-    title: 'Prawo Malusa i polaryzacja światła - zadania z rozwiązaniami',
+    title: 'Polaryzacja światła i prawo Malusa: zadania z rozwiązaniami',
+    description:
+      'Polaryzacja światła: 6 zadań z rozwiązaniami krok po kroku - prawo Malusa, trzy polaryzatory, kąt Brewstera. Wzory z oznaczeniami i pytania P/F do matury.',
   },
   '/zadania-z-fizyki/optyka-geometryczna/prawo-zalamania/': {
     title: 'Prawo Snelliusa (prawo załamania) - zadania z rozwiązaniami',

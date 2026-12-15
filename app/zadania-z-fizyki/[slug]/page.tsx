@@ -14,7 +14,7 @@ import {
   JsonLd,
   breadcrumbLd,
 } from '@/components/seo/SeoBits';
-import { TopicOffer, LeadBox, SeoSalesLayer } from '@/components/seo/SalesBits';
+import { TopicOffer, LeadBox, SeoSalesLayer, ZadaniaKursCta } from '@/components/seo/SalesBits';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -113,6 +113,8 @@ export default async function ZadaniaHub({ params }: Params) {
               ) : null
             )}
           </div>
+
+          {subs.length ? <ZadaniaKursCta slug={t.slug} dopelniacz={t.dopelniacz} /> : null}
 
           {faqs.length ? (
             <div className="mt-12">
