@@ -23,9 +23,19 @@ export type Problem = {
 export type Subtopic = {
   slug: string;
   name: string;
+  /** Własny H1 strony /zadania-z-fizyki/<dzial>/<podtemat>/ (domyślnie „<name> - zadania z rozwiązaniami”). */
+  h1?: string;
   intro?: string;
+  /** Ramka „krótka odpowiedź” nad zadaniami (HTML + LaTeX): wzór z oznaczeniami, maks. 4-5 linijek. */
+  summary?: Section;
   problems?: Problem[];
+  /** Sekcja pod zadaniami (HTML) - np. linki do teorii i strony maturalnej działu. */
+  outro?: Section;
   faq?: Faq[];
+  /** Data ostatniej merytorycznej zmiany podstrony (dateModified, sitemap). Domyślnie SEO_CONTENT_UPDATED. */
+  updated?: string;
+  /** Podpis pod treścią (np. „Autor: Cezary Prusak.”), wyświetlany z datą `updated`. */
+  reviewNote?: string;
 };
 export type MaturaInfo = {
   poziom?: string;

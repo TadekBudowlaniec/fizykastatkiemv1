@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { PLANS, SINGLE_COURSE_PRICE, COURSES } from '@/lib/courses';
 import { courseForTopic } from '@/lib/seo';
+import { VIDEO_HOURS } from '@/lib/kurs';
 import { BuyButton } from '@/components/shop/BuyButton';
 import { SqueezeForm } from '@/components/landing/SqueezeForm';
 import { CtaTracker, SeoStickyCta } from '@/components/seo/SeoClient';
@@ -150,6 +151,56 @@ export function FullCourseOffer() {
       <p className="mt-2 text-xs text-muted">
         Ok. {perDzial} zł za dział · płatność jednorazowa · Gwarancja Dobrego Wyniku
       </p>
+    </aside>
+  );
+}
+
+/**
+ * Stały blok pod zadaniami (/zadania-z-fizyki/**): prowadzi czytelnika, który
+ * właśnie sprawdził, czy „umie”, na stronę kursu od podstaw. Fakty o kursie
+ * z lib/courses.ts i lib/kurs.ts - te same liczby co na stronach sprzedażowych.
+ */
+export function ZadaniaKursCta({ slug, dopelniacz }: { slug: string; dopelniacz: string }) {
+  const c = courseForTopic(slug);
+  const points = [
+    `${COURSES.length} działów w zakresie wymagań CKE dla matury rozszerzonej`,
+    `Ponad ${VIDEO_HOURS} godzin lekcji wideo - każdy dział zaczyna się od zera`,
+    'Na końcu działu zadania z prawdziwych arkuszy CKE i quiz',
+  ];
+  return (
+    <aside
+      id="kurs"
+      className="my-12 scroll-mt-24 rounded-3xl border border-brand-100 bg-[linear-gradient(135deg,#f6f3ff,#fff0f7)] p-6 shadow-soft sm:p-8"
+    >
+      <p className="text-xs font-bold uppercase tracking-wider text-brand-500">Kurs maturalny z fizyki</p>
+      {/* <p>, nie <h2>: bloki sprzedażowe nie wchodzą w strukturę nagłówków artykułu */}
+      <p className="mt-2 font-display text-2xl font-extrabold leading-tight text-ink">
+        {c
+          ? `Zadania z ${dopelniacz} przerabiasz w dziale „${c.title}” kursu maturalnego z fizyki`
+          : `Zadania z ${dopelniacz} to część kursu maturalnego z fizyki`}
+      </p>
+      <ul className="mt-4 grid gap-2 text-sm text-slate">
+        {points.map((f) => (
+          <li key={f} className="flex items-start gap-2">
+            <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-white text-xs font-bold text-brand-600 ring-1 ring-brand-100">
+              ✓
+            </span>
+            {f}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <Link
+          href="/kurs-fizyki-od-podstaw/"
+          data-cta="zadania_kurs_od_podstaw"
+          className="inline-flex items-center justify-center rounded-full bg-[linear-gradient(120deg,#6b4df6,#a855f7,#f43f8f)] px-7 py-3 font-semibold text-white shadow-glow transition hover:-translate-y-0.5"
+        >
+          Zobacz program kursu
+        </Link>
+        <p className="text-xs text-muted">
+          {fullPlan.name}: {fullPlan.price} zł jednorazowo · sam dział: {SINGLE_COURSE_PRICE} zł
+        </p>
+      </div>
     </aside>
   );
 }

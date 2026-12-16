@@ -1,8 +1,18 @@
 import type { Metadata } from 'next';
 import { metaOverride } from '@/lib/seo-overrides';
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 import { SITE } from '@/lib/site';
-import { getTopics, getTopic, seoTitle, clipDesc, courseForTopic } from '@/lib/seo';
+import {
+  getTopics,
+  getTopic,
+  seoTitle,
+  clipDesc,
+  courseForTopic,
+  plain,
+  SEO_PUBLISHED,
+} from '@/lib/seo';
+import { MathContent } from '@/components/seo/MathContent';
 import {
   SeoHero,
   RelatedCard,
@@ -14,7 +24,13 @@ import {
   JsonLd,
   breadcrumbLd,
 } from '@/components/seo/SeoBits';
-import { TopicOffer, MaturaPath, LeadBox, SeoSalesLayer } from '@/components/seo/SalesBits';
+import {
+  TopicOffer,
+  MaturaPath,
+  LeadBox,
+  SeoSalesLayer,
+  ZadaniaKursCta,
+} from '@/components/seo/SalesBits';
 
 type Params = { params: Promise<{ slug: string; sub: string }> };
 
@@ -59,18 +75,49 @@ export default async function ZadaniaSub({ params }: Params) {
     { name: s.name },
   ];
 
+  const canonical = `/zadania-z-fizyki/${t.slug}/${s.slug}/`;
+  const h1 = s.h1 ?? `${s.name} - zadania z rozwiązaniami`;
+  // Article tylko dla podstron z potwierdzonym autorem i datą zmiany.
+  const article =
+    s.updated && s.reviewNote?.includes(SITE.owner)
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: h1,
+          inLanguage: 'pl',
+          description: plain(s.intro),
+          author: { '@type': 'Person', '@id': `${SITE.url}/#czarek`, name: SITE.owner },
+          publisher: { '@id': `${SITE.url}/#org` },
+          mainEntityOfPage: SITE.url + canonical,
+          image: `${SITE.url}/images/logo_magenta.png`,
+          datePublished: SEO_PUBLISHED,
+          dateModified: s.updated,
+        }
+      : null;
+
   return (
     <>
-      <JsonLd data={[breadcrumbLd(crumbs), faqLd(s.faq ?? [])].filter(Boolean) as object[]} />
+      <JsonLd data={[breadcrumbLd(crumbs), article, faqLd(s.faq ?? [])].filter(Boolean) as object[]} />
       <SeoHero
         eyebrow={`${t.name} · zadania`}
-        title={`${s.name} - zadania z rozwiązaniami`}
+        title={h1}
         intro={s.intro}
         crumbs={crumbs}
       />
 
       <section className="bg-cloud py-14 sm:py-16">
         <div className="mx-auto max-w-3xl px-5 sm:px-8">
+          {s.summary ? (
+            <section
+              aria-label={s.summary.heading}
+              className="mb-10 rounded-3xl border-l-4 border-brand-500 bg-white p-6 shadow-soft ring-1 ring-line sm:p-7"
+            >
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-500">
+                {s.summary.heading}
+              </p>
+              <MathContent html={s.summary.html} className="mt-2" />
+            </section>
+          ) : null}
           <MaturaPath slug={t.slug} name={t.name} />
           <div className="space-y-6">
             {(s.problems ?? []).map((p, i) => (
@@ -88,10 +135,43 @@ export default async function ZadaniaSub({ params }: Params) {
             ))}
           </div>
 
+          {s.problems?.length ? <ZadaniaKursCta slug={t.slug} dopelniacz={t.dopelniacz} /> : null}
+
+          {s.outro ? (
+            <section className="mt-12">
+              <h2 className="mb-3 font-display text-2xl font-extrabold text-ink">{s.outro.heading}</h2>
+              <MathContent html={s.outro.html} />
+            </section>
+          ) : null}
+
           {s.faq?.length ? (
             <div className="mt-12">
               <SeoFaq faqs={s.faq} />
             </div>
+          ) : null}
+
+          {s.reviewNote ? (
+            <p className="mt-10 border-t border-line pt-6 text-sm text-slate">
+              {s.reviewNote}
+              {s.updated ? (
+                <>
+                  {' '}
+                  Aktualizacja:{' '}
+                  <time dateTime={s.updated}>
+                    {new Intl.DateTimeFormat('pl-PL', {
+                      day: 'numeric',
+                      month: 'long',
+                      year: 'numeric',
+                      timeZone: 'UTC',
+                    }).format(new Date(s.updated))}
+                  </time>
+                  .
+                </>
+              ) : null}{' '}
+              <Link href="/o-mnie/" className="font-semibold text-brand-600 hover:underline">
+                O autorze
+              </Link>
+            </p>
           ) : null}
 
           {s.problems?.length ? null : <TopicOffer slug={t.slug} />}
