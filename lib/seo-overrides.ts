@@ -51,6 +51,13 @@ export const META_OVERRIDES: Record<string, MetaOverride> = {
     description:
       'Polaryzacja światła: 6 zadań z rozwiązaniami krok po kroku - prawo Malusa, trzy polaryzatory, kąt Brewstera. Wzory z oznaczeniami i pytania P/F do matury.',
   },
+  // Odświeżenie 2026-12-22 (strona traciła ruch): lead z definicją, tabela wzorów, wykresy,
+  // 5 zadań, blok kursu z ceną po zadaniu 1, FAQ.
+  '/zadania-z-fizyki/kinematyka/ruch-jednostajny-prostoliniowy/': {
+    title: 'Ruch jednostajny prostoliniowy - zadania, wzory, rozwiązania',
+    description:
+      'Ruch jednostajny prostoliniowy: wzory (s = v·t, x = x₀ + v·t), wykresy i 5 zadań z rozwiązaniami krok po kroku - spotkanie, pościg, prędkość średnia.',
+  },
   '/zadania-z-fizyki/optyka-geometryczna/prawo-zalamania/': {
     title: 'Prawo Snelliusa (prawo załamania) - zadania z rozwiązaniami',
   },

@@ -28,7 +28,18 @@ export type Subtopic = {
   intro?: string;
   /** Ramka „krótka odpowiedź” nad zadaniami (HTML + LaTeX): wzór z oznaczeniami, maks. 4-5 linijek. */
   summary?: Section;
+  /** Sekcje z nagłówkiem H2 nad zadaniami (np. tabela wzorów, wykresy). */
+  sections?: Section[];
+  /** Nagłówek H2 nad listą zadań - używany razem z `sections`. */
+  problemsHeading?: string;
   problems?: Problem[];
+  /**
+   * Blok kursu z ceną (KursCenaBox) wstawiany po zadaniu o tym numerze (1 = po pierwszym).
+   * Gdy ustawiony, oferta działu (TopicOffer) przechodzi pod ostatnie zadanie.
+   */
+  kursAfter?: number;
+  /** Dodatkowe zdanie w bloku kursu (np. dane z zamówień). */
+  kursNote?: string;
   /** Sekcja pod zadaniami (HTML) - np. linki do teorii i strony maturalnej działu. */
   outro?: Section;
   faq?: Faq[];

@@ -4,7 +4,7 @@ import { courseForTopic } from '@/lib/seo';
 import { VIDEO_HOURS } from '@/lib/kurs';
 import { BuyButton } from '@/components/shop/BuyButton';
 import { SqueezeForm } from '@/components/landing/SqueezeForm';
-import { CtaTracker, SeoStickyCta } from '@/components/seo/SeoClient';
+import { CtaTracker, PriceViewTracker, SeoStickyCta } from '@/components/seo/SeoClient';
 
 // Elementy sprzedażowe stron bazy wiedzy (/fizyka, /zadania-z-fizyki, /matura-z-fizyki, /blog).
 // Ruch na tych stronach jest informacyjny (głównie z wyszukiwarek i cytowań AI),
@@ -199,6 +199,70 @@ export function ZadaniaKursCta({ slug, dopelniacz }: { slug: string; dopelniacz:
         </Link>
         <p className="text-xs text-muted">
           {fullPlan.name}: {fullPlan.price} zł jednorazowo · sam dział: {SINGLE_COURSE_PRICE} zł
+        </p>
+      </div>
+    </aside>
+  );
+}
+
+/**
+ * Blok kursu z ceną widoczną bez klikania - wstawiany w treść zadań (pole `kursAfter`
+ * podstrony), żeby maturzysta zobaczył cenę zaraz po pierwszym rozwiązanym zadaniu.
+ * Ceny z lib/courses.ts, te same co w cenniku. Wyświetlenie bloku raportuje do GA4
+ * zdarzenie `price_view` (PriceViewTracker) ze stroną wejścia sesji.
+ */
+export function KursCenaBox({ slug, note }: { slug: string; note?: string }) {
+  const c = courseForTopic(slug);
+  return (
+    <aside
+      id="kurs"
+      className="my-10 scroll-mt-24 rounded-3xl border-2 border-brand-200 bg-[linear-gradient(135deg,#f6f3ff,#fff0f7)] p-6 shadow-soft sm:p-8"
+    >
+      <PriceViewTracker targetId="kurs" topic={slug} placement="kurs_cena_box" />
+      <p className="text-xs font-bold uppercase tracking-wider text-brand-500">
+        Przygotowanie do matury z fizyki online
+      </p>
+      {/* <p>, nie <h2>: bloki sprzedażowe nie wchodzą w strukturę nagłówków artykułu */}
+      <p className="mt-2 font-display text-2xl font-extrabold leading-tight text-ink">
+        {c
+          ? `${c.title} to dział ${c.id} kursu: od podstaw do zadań z arkuszy CKE`
+          : 'Cały zakres matury rozszerzonej z fizyki według jednego planu'}
+      </p>
+      <p className="mt-3 text-slate">
+        Jeśli chcesz przerobić cały materiał poziomu rozszerzonego, a nie tylko ten temat, zobacz{' '}
+        <Link
+          href="/kurs-fizyki-od-podstaw/"
+          data-cta="kurs_cena_anchor"
+          className="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-2 hover:text-magenta-600"
+        >
+          przygotowanie do matury z fizyki online
+        </Link>{' '}
+        od podstaw: {COURSES.length} działów, ponad {VIDEO_HOURS} godzin lekcji wideo, a na końcu
+        każdego działu zadania z prawdziwych arkuszy CKE.
+      </p>
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <div className="rounded-2xl bg-white p-4 ring-1 ring-brand-100">
+          <p className="text-sm text-muted">{fullPlan.name} · wszystkie działy</p>
+          <p className="font-display text-3xl font-extrabold text-ink">{fullPlan.price} zł</p>
+          <p className="text-xs text-muted">jednorazowo, bez abonamentu</p>
+        </div>
+        <div className="rounded-2xl bg-white p-4 ring-1 ring-brand-100">
+          <p className="text-sm text-muted">Sam dział{c ? ` ${c.title}` : ''}</p>
+          <p className="font-display text-3xl font-extrabold text-ink">{SINGLE_COURSE_PRICE} zł</p>
+          <p className="text-xs text-muted">jednorazowo, dostęp od razu po zakupie</p>
+        </div>
+      </div>
+      {note ? <p className="mt-4 text-sm text-slate">{note}</p> : null}
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <Link
+          href="/kurs-fizyki-od-podstaw/"
+          data-cta="kurs_cena_button"
+          className="inline-flex items-center justify-center rounded-full bg-[linear-gradient(120deg,#6b4df6,#a855f7,#f43f8f)] px-7 py-3 font-semibold text-white shadow-glow transition hover:-translate-y-0.5"
+        >
+          Zobacz kurs i cenę
+        </Link>
+        <p className="text-xs text-muted">
+          Masz kłopot tylko z tym tematem? Wystarczą darmowe zadania z tej strony.
         </p>
       </div>
     </aside>
