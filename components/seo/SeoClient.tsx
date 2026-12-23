@@ -11,6 +11,70 @@ export function track(event: string, params: Record<string, unknown> = {}) {
   if (typeof g === 'function') g('event', event, params);
 }
 
+const LANDING_KEY = 'fs_landing_page';
+
+/**
+ * Zapisuje stronę wejścia (pierwsza odsłona w sesji karty) w sessionStorage.
+ * Kolejne odsłony jej nie nadpisują. Wywoływane z AttributionCapture (root layout).
+ */
+export function rememberLandingPage() {
+  try {
+    if (!sessionStorage.getItem(LANDING_KEY)) {
+      sessionStorage.setItem(LANDING_KEY, window.location.pathname);
+    }
+  } catch {
+    /* sessionStorage zablokowany - bez znaczenia dla działania strony */
+  }
+}
+
+/** Strona wejścia z sessionStorage; gdy brak zapisu - bieżąca ścieżka. */
+export function getLandingPage(): string {
+  rememberLandingPage();
+  try {
+    return sessionStorage.getItem(LANDING_KEY) ?? window.location.pathname;
+  } catch {
+    return window.location.pathname;
+  }
+}
+
+/**
+ * Zdarzenie GA4 `price_view`: raz na odsłonę, gdy blok z ceną (domyślnie #kurs)
+ * wejdzie w widok co najmniej w 1/4 wysokości. `landing_page` to strona wejścia sesji,
+ * więc w GA4 widać, z których stron wejścia ludzie docierają do ceny.
+ */
+export function PriceViewTracker({
+  targetId = 'kurs',
+  topic,
+  placement,
+}: {
+  targetId?: string;
+  topic?: string;
+  placement: string;
+}) {
+  useEffect(() => {
+    const el = document.getElementById(targetId);
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    let sent = false;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (sent || !entries.some((en) => en.isIntersecting)) return;
+        sent = true;
+        track('price_view', {
+          landing_page: getLandingPage(),
+          page_path: window.location.pathname,
+          topic,
+          placement,
+        });
+        obs.disconnect();
+      },
+      { threshold: 0.25 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [targetId, topic, placement]);
+  return null;
+}
+
 /**
  * Jedno delegowane nasłuchiwanie kliknięć w elementy z `data-cta`.
  * Dzięki temu serwerowe komponenty (Link, BuyButton) raportują kliknięcia

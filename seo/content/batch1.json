@@ -50,7 +50,7 @@
       },
       {
         "heading": "Kinematyka na maturze z fizyki",
-        "html": "<p>Kinematyka należy do wymagań z mechaniki w podstawie programowej fizyki, dlatego pojawia się w arkuszach CKE z fizyki na poziomie rozszerzonym. Najczęściej trafiają się trzy typy zadań:</p><ol><li>odczyt drogi, prędkości i przyspieszenia z wykresów \\( v(t) \\) i \\( s(t) \\),</li><li>rzuty: pionowy, poziomy i ukośny, z rozkładem ruchu na osie x i y,</li><li>ruch po okręgu: okres, częstotliwość, prędkość liniowa i przyspieszenie dośrodkowe, często razem z dynamiką.</li></ol><p>Przykłady i strategię rozwiązywania znajdziesz na stronie <a href=\"/matura-z-fizyki/kinematyka/\">zadania maturalne z kinematyki z rozwiązaniami</a>.</p><p><strong>Przygotowujesz się do matury z fizyki?</strong> Kinematykę i pozostałe działy zakresu rozszerzonego przerobisz według jednego planu, z lekcjami wideo i zadaniami typu CKE, w <a href=\"/kurs-maturalny-z-fizyki/\" data-cta=\"kurs_maturalny\">kursie maturalnym z fizyki online</a>. Kurs Pełny kosztuje 828 zł jednorazowo, a maturę zdało 28 z 28 jego absolwentów. Jeśli kłopot sprawia Ci tylko kinematyka, wystarczą darmowe zadania z rozwiązaniami podlinkowane wyżej. Kurs ma sens, gdy chcesz przerobić cały zakres.</p>"
+        "html": "<p>Kinematyka należy do wymagań z mechaniki w podstawie programowej fizyki, dlatego pojawia się w arkuszach CKE z fizyki na poziomie rozszerzonym. Najczęściej trafiają się trzy typy zadań:</p><ol><li>odczyt drogi, prędkości i przyspieszenia z wykresów \\( v(t) \\) i \\( s(t) \\),</li><li>rzuty: pionowy, poziomy i ukośny, z rozkładem ruchu na osie x i y,</li><li>ruch po okręgu: okres, częstotliwość, prędkość liniowa i przyspieszenie dośrodkowe, często razem z dynamiką.</li></ol><p>Przykłady i strategię rozwiązywania znajdziesz na stronie <a href=\"/matura-z-fizyki/kinematyka/\">zadania maturalne z kinematyki z rozwiązaniami</a>.</p><p><strong>Przygotowujesz się do matury z fizyki?</strong> Kinematykę i pozostałe działy zakresu rozszerzonego przerobisz według jednego planu, z lekcjami wideo i zadaniami typu CKE, w <a href=\"/kurs-maturalny-z-fizyki/\" data-cta=\"kurs_maturalny\">kursie maturalnym z fizyki online</a>. Kurs Pełny kosztuje 828 zł jednorazowo, a maturę zdało 28 z 28 absolwentów kursu. Jeśli kłopot sprawia Ci tylko kinematyka, wystarczą darmowe zadania z rozwiązaniami podlinkowane wyżej. Kurs ma sens, gdy chcesz przerobić cały zakres.</p>"
       }
     ],
     "formulas": [
@@ -120,33 +120,102 @@
       {
         "slug": "ruch-jednostajny-prostoliniowy",
         "name": "Ruch jednostajny prostoliniowy",
-        "intro": "Najprostszy rodzaj ruchu, w którym prędkość jest stała, a droga rośnie liniowo z czasem.",
-        "problems": [
+        "h1": "Ruch jednostajny prostoliniowy - zadania z rozwiązaniami i wzory",
+        "intro": "Ruch jednostajny prostoliniowy to ruch po linii prostej ze stałą prędkością (v = const): w równych odstępach czasu ciało przebywa równe odcinki drogi. Drogę liczymy ze wzoru s = v·t, a położenie na osi x ze wzoru x(t) = x₀ + v·t. Przyspieszenie w tym ruchu wynosi zero (a = 0).",
+        "sections": [
           {
-            "title": "Spotkanie dwóch samochodów",
-            "tresc": "Dwa miasta dzieli 240 km. Z miasta A wyjeżdża samochód z prędkością 80 km/h, a w tej samej chwili z miasta B naprzeciw niemu drugi z prędkością 100 km/h. Po jakim czasie i w jakiej odległości od A się spotkają?",
-            "steps": [
-              "Prędkość zbliżania to suma prędkości: \\( v = 80 + 100 = 180\\,\\mathrm{\\frac{km}{h}} \\).",
-              "Czas spotkania: \\( t = \\frac{s}{v} = \\frac{240}{180} = \\frac{4}{3}\\,\\mathrm{h} \\approx 1{,}33\\,\\mathrm{h} \\).",
-              "Odległość od A: \\( s_A = v_A \\cdot t = 80 \\cdot \\frac{4}{3} \\approx 106{,}7\\,\\mathrm{km} \\)."
-            ],
-            "answer": "Spotkają się po około 1 h 20 min, w odległości około 106,7 km od miasta A."
+            "heading": "Wzory w ruchu jednostajnym prostoliniowym: droga, prędkość, czas, położenie",
+            "html": "<p>Wszystkie wzory wynikają z jednej zależności: prędkość jest stała, więc droga rośnie proporcjonalnie do czasu.</p><table><thead><tr><th>Wielkość</th><th>Wzór</th><th>Jednostka SI</th></tr></thead><tbody><tr><td>Prędkość</td><td>\\( v = \\frac{s}{t} \\)</td><td>m/s</td></tr><tr><td>Droga</td><td>\\( s = v \\cdot t \\)</td><td>m</td></tr><tr><td>Czas</td><td>\\( t = \\frac{s}{v} \\)</td><td>s</td></tr><tr><td>Położenie (równanie ruchu)</td><td>\\( x(t) = x_0 + v \\cdot t \\)</td><td>m</td></tr><tr><td>Szybkość średnia (cała droga przez cały czas; przy ruchu w jedną stronę równa wartości prędkości średniej)</td><td>\\( v_{sr} = \\frac{s_c}{t_c} \\)</td><td>m/s</td></tr><tr><td>Przyspieszenie</td><td>\\( a = 0 \\)</td><td>m/s²</td></tr></tbody></table><p>Oznaczenia: \\( x_0 \\) - położenie w chwili \\( t = 0 \\), \\( v \\) - prędkość ze znakiem (dodatnia, gdy ciało jedzie zgodnie z osią x, ujemna, gdy jedzie przeciwnie), \\( s \\) - droga, \\( t \\) - czas ruchu.</p><h3>Zamiana jednostek: km/h na m/s</h3><p>\\( 1\\,\\mathrm{\\frac{m}{s}} = 3{,}6\\,\\mathrm{\\frac{km}{h}} \\), bo \\( 1\\,\\mathrm{\\frac{km}{h}} = \\frac{1000\\,\\mathrm{m}}{3600\\,\\mathrm{s}} = \\frac{1}{3{,}6}\\,\\mathrm{\\frac{m}{s}} \\). Z km/h na m/s dzielimy przez 3,6, z m/s na km/h mnożymy przez 3,6. Przykład: \\( 72\\,\\mathrm{\\frac{km}{h}} = \\frac{72}{3{,}6}\\,\\mathrm{\\frac{m}{s}} = 20\\,\\mathrm{\\frac{m}{s}} \\). Czas: 1 min = 60 s, 1 h = 3600 s.</p><h3>Droga a przemieszczenie, szybkość a prędkość</h3><p><strong>Przemieszczenie</strong> \\( \\Delta x = x - x_0 = v \\cdot t \\) ma znak: jest ujemne, gdy ciało jedzie przeciwnie do osi x. <strong>Droga</strong> to długość toru i zawsze jest dodatnia: \\( s = |v| \\cdot t \\). <strong>Szybkość</strong> to wartość prędkości \\( |v| \\), a <strong>prędkość</strong> to wektor, który w ruchu po prostej zapisujemy liczbą ze znakiem.</p><p>Przykład: wózek jedzie w lewo, przeciwnie do osi x, z prędkością \\( v = -4\\,\\mathrm{\\frac{m}{s}} \\) przez 5 s. Przemieszczenie \\( \\Delta x = -4 \\cdot 5 = -20\\,\\mathrm{m} \\), a droga \\( s = 20\\,\\mathrm{m} \\). W ruchu jednostajnym prostoliniowym ciało nie zawraca, więc droga zawsze równa się wartości przemieszczenia.</p>"
           },
           {
-            "title": "Średnia szybkość na trasie",
-            "tresc": "Rowerzysta przejechał pierwsze 30 km z prędkością 15 km/h, a kolejne 30 km z prędkością 10 km/h. Oblicz średnią szybkość na całej trasie.",
-            "steps": [
-              "Czas pierwszego odcinka: \\( t_1 = \\frac{30}{15} = 2\\,\\mathrm{h} \\).",
-              "Czas drugiego odcinka: \\( t_2 = \\frac{30}{10} = 3\\,\\mathrm{h} \\).",
-              "Całkowita droga \\( s = 60\\,\\mathrm{km} \\), całkowity czas \\( t = 5\\,\\mathrm{h} \\).",
-              "Średnia szybkość: \\( v_{sr} = \\frac{60}{5} = 12\\,\\mathrm{\\frac{km}{h}} \\)."
-            ],
-            "answer": "Średnia szybkość wynosi 12 km/h (nie 12,5 km/h - to nie średnia arytmetyczna prędkości)."
+            "heading": "Wykresy x(t), v(t) i a(t) w ruchu jednostajnym prostoliniowym",
+            "html": "<figure><svg viewBox=\"0 0 600 190\" width=\"100%\" style=\"max-width:600px\" role=\"img\" aria-label=\"Wykresy ruchu jednostajnego prostoliniowego: x(t) to prosta zaczynająca się w x0, v(t) to linia pozioma, a pole pod nią to droga, a(t) leży na osi czasu\"><text x=\"80\" y=\"16\" font-size=\"13\" font-weight=\"bold\">x(t)</text><line x1=\"30\" y1=\"160\" x2=\"185\" y2=\"160\" stroke=\"#0b1224\" stroke-width=\"2\"/><line x1=\"30\" y1=\"160\" x2=\"30\" y2=\"24\" stroke=\"#0b1224\" stroke-width=\"2\"/><line x1=\"30\" y1=\"120\" x2=\"175\" y2=\"40\" stroke=\"#6b4df6\" stroke-width=\"3\"/><text x=\"18\" y=\"30\" font-size=\"14\">x</text><text x=\"176\" y=\"178\" font-size=\"14\">t</text><text x=\"6\" y=\"124\" font-size=\"12\">x₀</text><text x=\"280\" y=\"16\" font-size=\"13\" font-weight=\"bold\">v(t)</text><rect x=\"230\" y=\"80\" width=\"110\" height=\"80\" fill=\"#e9e4ff\"/><line x1=\"230\" y1=\"160\" x2=\"385\" y2=\"160\" stroke=\"#0b1224\" stroke-width=\"2\"/><line x1=\"230\" y1=\"160\" x2=\"230\" y2=\"24\" stroke=\"#0b1224\" stroke-width=\"2\"/><line x1=\"230\" y1=\"80\" x2=\"375\" y2=\"80\" stroke=\"#6b4df6\" stroke-width=\"3\"/><line x1=\"340\" y1=\"80\" x2=\"340\" y2=\"160\" stroke=\"#6b4df6\" stroke-dasharray=\"4 4\"/><text x=\"218\" y=\"30\" font-size=\"14\">v</text><text x=\"376\" y=\"178\" font-size=\"14\">t</text><text x=\"255\" y=\"125\" font-size=\"13\">s = v·t</text><text x=\"480\" y=\"16\" font-size=\"13\" font-weight=\"bold\">a(t)</text><line x1=\"430\" y1=\"160\" x2=\"430\" y2=\"24\" stroke=\"#0b1224\" stroke-width=\"2\"/><line x1=\"430\" y1=\"160\" x2=\"585\" y2=\"160\" stroke=\"#6b4df6\" stroke-width=\"4\"/><text x=\"418\" y=\"30\" font-size=\"14\">a</text><text x=\"576\" y=\"178\" font-size=\"14\">t</text><text x=\"480\" y=\"140\" font-size=\"13\">a = 0</text></svg><figcaption>Ruch jednostajny prostoliniowy: wykres x(t) to prosta, v(t) to linia pozioma (pole pod nią to droga), a wykres a(t) pokrywa się z osią czasu.</figcaption></figure><ul><li><strong>x(t)</strong> - prosta. Punkt przecięcia z osią x to położenie początkowe \\( x_0 \\), a nachylenie prostej to prędkość. Prosta rosnąca oznacza ruch zgodny z osią, malejąca - ruch przeciwny do osi.</li><li><strong>v(t)</strong> - linia pozioma. Pole prostokąta pod wykresem to droga: \\( s = v \\cdot t \\).</li><li><strong>a(t)</strong> - wykres leży na osi czasu, bo \\( a = 0 \\).</li></ul><h3>Jak odczytać prędkość z wykresu x(t)</h3><p>Weź dwa punkty prostej, najlepiej w węzłach kratki. Przykład: prosta przechodzi przez punkty (2 s; 14 m) i (6 s; 34 m). Wtedy $$ v = \\frac{\\Delta x}{\\Delta t} = \\frac{34\\,\\mathrm{m} - 14\\,\\mathrm{m}}{6\\,\\mathrm{s} - 2\\,\\mathrm{s}} = 5\\,\\mathrm{\\frac{m}{s}} $$ a położenie początkowe \\( x_0 = 14\\,\\mathrm{m} - 5\\,\\mathrm{\\frac{m}{s}} \\cdot 2\\,\\mathrm{s} = 4\\,\\mathrm{m} \\). Równanie ruchu: \\( x(t) = 4 + 5t \\) (x w metrach, t w sekundach).</p><h3>Droga z pola pod wykresem v(t) - typowe pytanie maturalne</h3><p>Ciało porusza się przez 4 s z prędkością 15 m/s. Pole prostokąta pod wykresem v(t) wynosi \\( 15\\,\\mathrm{\\frac{m}{s}} \\cdot 4\\,\\mathrm{s} = 60\\,\\mathrm{m} \\) i jest to przebyta droga. Jeśli wykres leży pod osią czasu (prędkość ujemna), pole nadal daje drogę, a przemieszczenie ma znak minus. Gdy wykres v(t) składa się z kilku poziomych odcinków, sumujesz pola prostokątów - tak liczysz drogę w ruchu z kilku etapów.</p>"
           }
         ],
+        "problemsHeading": "Zadania z ruchu jednostajnego prostoliniowego z rozwiązaniami",
+        "kursAfter": 1,
+        "kursNote": "Maturę zdało 28 z 28 absolwentów kursu (28/28 pozytywnych opinii).",
+        "problems": [
+          {
+            "title": "Droga samochodu z zamianą jednostek",
+            "tresc": "Samochód jedzie ruchem jednostajnym prostoliniowym z prędkością 90 km/h. Jaką drogę przejedzie w ciągu 12 minut? Podaj wynik w metrach i w kilometrach.",
+            "steps": [
+              "Dane: \\( v = 90\\,\\mathrm{\\frac{km}{h}} \\), \\( t = 12\\,\\mathrm{min} \\). Szukane: droga \\( s \\).",
+              "Zamiana na jednostki SI: \\( v = \\frac{90}{3{,}6} = 25\\,\\mathrm{\\frac{m}{s}} \\), \\( t = 12 \\cdot 60 = 720\\,\\mathrm{s} \\).",
+              "Prędkość jest stała, więc korzystam ze wzoru \\( s = v \\cdot t \\).",
+              "Podstawienie: \\( s = 25\\,\\mathrm{\\frac{m}{s}} \\cdot 720\\,\\mathrm{s} = 18\\,000\\,\\mathrm{m} = 18\\,\\mathrm{km} \\).",
+              "Sprawdzenie innym sposobem: \\( 12\\,\\mathrm{min} = 0{,}2\\,\\mathrm{h} \\), więc \\( s = 90\\,\\mathrm{\\frac{km}{h}} \\cdot 0{,}2\\,\\mathrm{h} = 18\\,\\mathrm{km} \\). Wynik ma sens: w godzinę samochód przejechałby 90 km, a 12 minut to jedna piąta godziny."
+            ],
+            "answer": "s = 18 000 m = 18 km"
+          },
+          {
+            "title": "Dwa samochody jadą naprzeciw siebie - kiedy i gdzie się spotkają",
+            "tresc": "Miasta A i B dzieli 240 km. Z miasta A wyjeżdża samochód z prędkością 80 km/h, a w tej samej chwili z miasta B naprzeciw niemu drugi samochód z prędkością 100 km/h. Po jakim czasie i w jakiej odległości od A się spotkają?",
+            "steps": [
+              "Metoda 1 - równania ruchu. Oś x zaczyna się w A i jest skierowana do B. Pierwszy samochód jedzie zgodnie z osią, drugi przeciwnie, więc w jego równaniu prędkość ma znak minus (x w km, t w h): $$ x_1(t) = 80t \\qquad x_2(t) = 240 - 100t $$",
+              "Spotkanie oznacza to samo położenie: \\( x_1 = x_2 \\Rightarrow 80t = 240 - 100t \\Rightarrow 180t = 240 \\Rightarrow t = \\frac{4}{3}\\,\\mathrm{h} \\), czyli 1 h 20 min.",
+              "Miejsce spotkania: \\( x_1 = 80 \\cdot \\frac{4}{3} = \\frac{320}{3} \\approx 106{,}7\\,\\mathrm{km} \\) od A.",
+              "Metoda 2 - prędkość względna. Odległość między samochodami maleje o \\( v_1 + v_2 = 80 + 100 = 180\\,\\mathrm{\\frac{km}{h}} \\), więc \\( t = \\frac{240}{180} = \\frac{4}{3}\\,\\mathrm{h} \\). Obie metody dają ten sam wynik.",
+              "Sprawdzenie: drugi samochód przejechał \\( 100 \\cdot \\frac{4}{3} \\approx 133{,}3\\,\\mathrm{km} \\), a \\( 106{,}7 + 133{,}3 = 240\\,\\mathrm{km} \\), czyli cała odległość między miastami."
+            ],
+            "answer": "Spotkają się po 4/3 h (1 h 20 min), około 106,7 km od miasta A."
+          },
+          {
+            "title": "Pościg: skuter dogania rowerzystę",
+            "tresc": "Rowerzysta wyjeżdża z miejscowości A z prędkością 18 km/h. Pół godziny później z tego samego miejsca i w tę samą stronę rusza skuter z prędkością 45 km/h. Po jakim czasie od wyjazdu skutera i w jakiej odległości od A skuter dogoni rowerzystę?",
+            "steps": [
+              "Czas \\( t \\) liczę od startu rowerzysty (x w km, t w h). Skuter jedzie dopiero od \\( t = 0{,}5\\,\\mathrm{h} \\), więc w jego równaniu czas ruchu to \\( t - 0{,}5 \\): $$ x_r(t) = 18t \\qquad x_s(t) = 45\\,(t - 0{,}5) $$",
+              "Warunek dogonienia: \\( 18t = 45t - 22{,}5 \\Rightarrow 27t = 22{,}5 \\Rightarrow t = \\frac{5}{6}\\,\\mathrm{h} = 50\\,\\mathrm{min} \\) od startu rowerzysty, czyli 20 min po starcie skutera.",
+              "Miejsce: \\( x = 18 \\cdot \\frac{5}{6} = 15\\,\\mathrm{km} \\) od A. Sprawdzenie dla skutera: jechał \\( \\frac{1}{3}\\,\\mathrm{h} \\), więc \\( 45 \\cdot \\frac{1}{3} = 15\\,\\mathrm{km} \\).",
+              "Druga metoda - prędkość względna: w chwili startu skutera rowerzysta ma \\( 18 \\cdot 0{,}5 = 9\\,\\mathrm{km} \\) przewagi. Skuter zmniejsza ją o \\( v_s - v_r = 45 - 18 = 27\\,\\mathrm{\\frac{km}{h}} \\), więc dogoni rowerzystę po \\( \\frac{9}{27} = \\frac{1}{3}\\,\\mathrm{h} = 20\\,\\mathrm{min} \\).",
+              "Na wykresie x(t) dogonienie to punkt przecięcia dwóch prostych. Prosta skutera zaczyna się później (w \\( t = 0{,}5\\,\\mathrm{h} \\)), ale jest bardziej stroma, bo skuter ma większą prędkość.<figure><svg viewBox=\"0 0 320 200\" width=\"100%\" style=\"max-width:320px\" role=\"img\" aria-label=\"Wykres x(t) pościgu: prosta rowerzysty zaczyna się w zerze, prosta skutera zaczyna się w 0,5 h i przecina prostą rowerzysty w punkcie 5/6 h, 15 km\"><line x1=\"40\" y1=\"170\" x2=\"300\" y2=\"170\" stroke=\"#0b1224\" stroke-width=\"2\"/><line x1=\"40\" y1=\"170\" x2=\"40\" y2=\"18\" stroke=\"#0b1224\" stroke-width=\"2\"/><line x1=\"40\" y1=\"170\" x2=\"260\" y2=\"31\" stroke=\"#6b4df6\" stroke-width=\"3\"/><line x1=\"140\" y1=\"170\" x2=\"230\" y2=\"28\" stroke=\"#f43f8f\" stroke-width=\"3\"/><line x1=\"207\" y1=\"65\" x2=\"207\" y2=\"170\" stroke=\"#64748b\" stroke-dasharray=\"4 4\"/><line x1=\"40\" y1=\"65\" x2=\"207\" y2=\"65\" stroke=\"#64748b\" stroke-dasharray=\"4 4\"/><circle cx=\"207\" cy=\"65\" r=\"4\" fill=\"#0b1224\"/><text x=\"46\" y=\"16\" font-size=\"12\">x [km]</text><text x=\"280\" y=\"190\" font-size=\"12\">t [h]</text><text x=\"16\" y=\"69\" font-size=\"12\">15</text><text x=\"130\" y=\"186\" font-size=\"12\">0,5</text><text x=\"198\" y=\"186\" font-size=\"12\">5/6</text><text x=\"215\" y=\"130\" font-size=\"12\" fill=\"#6b4df6\">rowerzysta</text><text x=\"215\" y=\"148\" font-size=\"12\" fill=\"#f43f8f\">skuter</text></svg><figcaption>Pościg na wykresie x(t): proste przecinają się w chwili t = 5/6 h (50 min), w położeniu x = 15 km.</figcaption></figure>",
+              "Typowy błąd: zapis \\( x_s = 45t \\) bez uwzględnienia późniejszego startu. Wtedy z równania \\( 18t = 45t \\) wychodzi \\( t = 0 \\), czyli „spotkanie na starcie”, co nie ma sensu."
+            ],
+            "answer": "Skuter dogoni rowerzystę 20 min po swoim starcie (50 min po starcie rowerzysty), 15 km od A."
+          },
+          {
+            "title": "Prędkość średnia na trasie z dwóch odcinków",
+            "tresc": "Samochód przejechał pierwszą połowę trasy o długości 240 km z prędkością 60 km/h, a drugą połowę z prędkością 40 km/h. Oblicz prędkość średnią na całej trasie. Czy wynik byłby inny, gdyby samochód jechał z tymi prędkościami przez równe odcinki czasu?",
+            "steps": [
+              "Każda połowa trasy ma 120 km. Czas pierwszej: \\( t_1 = \\frac{120}{60} = 2\\,\\mathrm{h} \\), czas drugiej: \\( t_2 = \\frac{120}{40} = 3\\,\\mathrm{h} \\).",
+              "Samochód jedzie cały czas w jedną stronę, więc przemieszczenie równa się drodze, a wartość prędkości średniej to cała droga przez cały czas: \\( v_{sr} = \\frac{240\\,\\mathrm{km}}{5\\,\\mathrm{h}} = 48\\,\\mathrm{\\frac{km}{h}} \\).",
+              "Pułapka: średnia arytmetyczna \\( \\frac{60 + 40}{2} = 50\\,\\mathrm{\\frac{km}{h}} \\) jest błędna, bo wolniejszy odcinek trwał dłużej (3 h zamiast 2 h) i ma większą wagę.",
+              "Wzór ogólny dla dwóch równych odcinków drogi \\( d \\): $$ v_{sr} = \\frac{2d}{\\frac{d}{v_1} + \\frac{d}{v_2}} = \\frac{2 v_1 v_2}{v_1 + v_2} = \\frac{2 \\cdot 60 \\cdot 40}{60 + 40} = 48\\,\\mathrm{\\frac{km}{h}} $$ Ten sam wzór daje 12 km/h dla rowerzysty, który jedzie 30 km z prędkością 15 km/h i 30 km z prędkością 10 km/h.",
+              "Równe odcinki czasu: gdy samochód jedzie 1 h z prędkością 60 km/h i 1 h z prędkością 40 km/h, przejeżdża 100 km w 2 h, więc \\( v_{sr} = 50\\,\\mathrm{\\frac{km}{h}} \\). Średnia arytmetyczna prędkości jest poprawna tylko wtedy, gdy czasy odcinków są równe."
+            ],
+            "answer": "v_śr = 48 km/h (nie 50 km/h). Przy równych odcinkach czasu wyszłoby 50 km/h."
+          },
+          {
+            "title": "Odczyt z wykresu x(t) i równanie ruchu (poziom rozszerzony)",
+            "tresc": "Wykres zależności położenia x wózka od czasu t jest prostą, która przechodzi przez punkty (0 s; 40 m) i (10 s; −10 m) - rysunek jest w pierwszym kroku rozwiązania. a) Odczytaj położenie początkowe, oblicz prędkość wózka i określ zwrot jego ruchu. b) Zapisz równanie ruchu x(t). c) Oblicz, w której chwili wózek mija początek osi x. d) Oblicz drogę i przemieszczenie wózka w ciągu pierwszych 10 s.",
+            "steps": [
+              "Odczyt z wykresu: dla \\( t = 0 \\) prosta przecina oś x w punkcie 40 m, więc \\( x_0 = 40\\,\\mathrm{m} \\).<figure><svg viewBox=\"0 0 320 190\" width=\"100%\" style=\"max-width:320px\" role=\"img\" aria-label=\"Wykres x(t) wózka: malejąca prosta od 40 m w chwili 0 s do minus 10 m w chwili 10 s, przecina oś czasu w 8 s\"><line x1=\"40\" y1=\"120\" x2=\"295\" y2=\"120\" stroke=\"#0b1224\" stroke-width=\"2\"/><line x1=\"40\" y1=\"175\" x2=\"40\" y2=\"14\" stroke=\"#0b1224\" stroke-width=\"2\"/><line x1=\"40\" y1=\"40\" x2=\"280\" y2=\"160\" stroke=\"#6b4df6\" stroke-width=\"3\"/><line x1=\"240\" y1=\"120\" x2=\"240\" y2=\"140\" stroke=\"#64748b\" stroke-dasharray=\"4 4\"/><line x1=\"40\" y1=\"140\" x2=\"240\" y2=\"140\" stroke=\"#64748b\" stroke-dasharray=\"4 4\"/><circle cx=\"40\" cy=\"40\" r=\"4\" fill=\"#0b1224\"/><circle cx=\"240\" cy=\"140\" r=\"4\" fill=\"#0b1224\"/><text x=\"46\" y=\"14\" font-size=\"12\">x [m]</text><text x=\"280\" y=\"112\" font-size=\"12\">t [s]</text><text x=\"16\" y=\"44\" font-size=\"12\">40</text><text x=\"8\" y=\"144\" font-size=\"12\">−10</text><text x=\"204\" y=\"112\" font-size=\"12\">8</text><text x=\"232\" y=\"112\" font-size=\"12\">10</text></svg><figcaption>Położenie wózka od czasu: prosta malejąca, x₀ = 40 m, x(10 s) = −10 m.</figcaption></figure>",
+              "a) Prędkość z dwóch punktów prostej: $$ v = \\frac{\\Delta x}{\\Delta t} = \\frac{-10\\,\\mathrm{m} - 40\\,\\mathrm{m}}{10\\,\\mathrm{s} - 0\\,\\mathrm{s}} = -5\\,\\mathrm{\\frac{m}{s}} $$ Prosta maleje, więc wózek jedzie przeciwnie do zwrotu osi x z szybkością 5 m/s.",
+              "b) Równanie ruchu: \\( x(t) = x_0 + v t = 40 - 5t \\) (x w metrach, t w sekundach).",
+              "c) Wózek mija początek osi, gdy \\( x = 0 \\): \\( 40 - 5t = 0 \\Rightarrow t = 8\\,\\mathrm{s} \\). Na wykresie to punkt przecięcia prostej z osią t.",
+              "d) Przemieszczenie: \\( \\Delta x = x(10) - x_0 = -10 - 40 = -50\\,\\mathrm{m} \\). Droga: \\( s = |v| \\cdot t = 5 \\cdot 10 = 50\\,\\mathrm{m} \\). Wózek nie zawraca, więc droga równa się wartości przemieszczenia.",
+              "Jeśli polecenie każe dorysować wykres v(t), rysujesz poziomą linię na wysokości −5 m/s, pod osią czasu. Więcej zadań z wykresami ruchu i rzutami w stylu arkuszy: <a href=\"/matura-z-fizyki/kinematyka/\">kinematyka na maturze z fizyki - poziom rozszerzony</a>."
+            ],
+            "answer": "a) x₀ = 40 m, v = −5 m/s (ruch przeciwnie do osi x); b) x(t) = 40 − 5t; c) t = 8 s; d) s = 50 m, Δx = −50 m"
+          }
+        ],
+        "outro": {
+          "heading": "Najczęstsze błędy w zadaniach z ruchu jednostajnego prostoliniowego",
+          "html": "<ul><li><strong>Brak zamiany jednostek.</strong> Prędkość w km/h i czas w sekundach albo minutach dają wynik bez sensu. Zamień wszystko na m/s i s albo na km/h i h, zanim podstawisz do wzoru (zadanie 1).</li><li><strong>Mylenie drogi z przemieszczeniem.</strong> Przy ruchu przeciwnie do osi x prędkość i przemieszczenie mają znak minus, a droga zawsze jest dodatnia (zadanie 5).</li><li><strong>Zły znak prędkości w równaniach spotkania.</strong> Ciało jadące naprzeciw porusza się przeciwnie do osi: \\( x_2 = x_{02} - v_2 t \\) (zadanie 2).</li><li><strong>Pominięcie różnicy czasu startu.</strong> W pościgu ciało, które rusza później, porusza się przez czas \\( t - t_0 \\), a nie \\( t \\) (zadanie 3).</li><li><strong>Średnia arytmetyczna zamiast prędkości średniej.</strong> Przy ruchu w jedną stronę wartość prędkości średniej to cała droga przez cały czas. Średnia arytmetyczna prędkości jest poprawna tylko przy równych odcinkach czasu (zadanie 4).</li></ul><p>Kolejny krok to ruch ze zmienną prędkością: <a href=\"/zadania-z-fizyki/kinematyka/ruch-jednostajnie-przyspieszony/\">zadania z ruchu jednostajnie przyspieszonego</a>. Spadek swobodny, rzut poziomy i pozostałe typy znajdziesz w zestawie <a href=\"/zadania-z-fizyki/kinematyka/\">zadania z kinematyki</a>, a definicje i wszystkie wzory działu na stronie <a href=\"/fizyka/kinematyka/\">kinematyka - teoria i wzory</a>.</p>"
+        },
         "faq": [
-          { "q": "Dlaczego średnia szybkość to nie średnia arytmetyczna prędkości?", "a": "Bo ciało spędza różny czas na różnych odcinkach. Średnią szybkość liczymy zawsze jako całkowitą drogę przez całkowity czas." }
-        ]
+          { "q": "Co to jest ruch jednostajny prostoliniowy?", "a": "To ruch po linii prostej ze stałą prędkością: w równych odstępach czasu ciało przebywa równe odcinki drogi. Kierunek, zwrot i wartość prędkości się nie zmieniają, więc przyspieszenie wynosi zero." },
+          { "q": "Jaki jest wzór na drogę w ruchu jednostajnym prostoliniowym?", "a": "s = v·t, czyli droga to iloczyn prędkości i czasu. Położenie na osi opisuje równanie x(t) = x₀ + v·t. Przed podstawieniem uzgodnij jednostki: m/s z sekundami albo km/h z godzinami." },
+          { "q": "Jak wygląda wykres prędkości od czasu w ruchu jednostajnym?", "a": "Wykres v(t) to linia pozioma, a pole prostokąta pod nią jest równe przebytej drodze. Wykres położenia x(t) jest prostą, której nachylenie to prędkość." },
+          { "q": "Ile wynosi przyspieszenie w ruchu jednostajnym prostoliniowym?", "a": "Zero (a = 0), bo prędkość się nie zmienia. Wykres a(t) pokrywa się z osią czasu." },
+          { "q": "Jak zamienić km/h na m/s?", "a": "Podziel wartość w km/h przez 3,6, bo 1 km/h = 1000 m / 3600 s. Na przykład 72 km/h = 20 m/s, a 90 km/h = 25 m/s. Z m/s na km/h mnożysz przez 3,6." },
+          { "q": "Czym różni się ruch jednostajny od jednostajnie przyspieszonego?", "a": "W ruchu jednostajnym prędkość jest stała, a = 0, s = v·t, a wykres x(t) to prosta. W ruchu jednostajnie przyspieszonym przyspieszenie jest stałe i różne od zera, v = v₀ + a·t, s = v₀·t + a·t²/2, a wykres x(t) to parabola. Zadania znajdziesz w dziale <a href=\"/zadania-z-fizyki/kinematyka/ruch-jednostajnie-przyspieszony/\">ruch jednostajnie przyspieszony</a>." },
+          { "q": "Czy ruch jednostajny prostoliniowy jest na maturze z fizyki rozszerzonej?", "a": "Tak. Podstawa programowa fizyki w zakresie rozszerzonym (dział II. Mechanika) wymaga opisu ruchów prostoliniowych jednostajnych za pomocą zależności położenia, prędkości i drogi od czasu, sporządzania i interpretowania wykresów oraz wyznaczania tych wielkości z tabel i wykresów. Ruch jednostajny wraca też jako składowa pozioma w rzucie poziomym." },
+          { "q": "Dlaczego prędkość średnia to nie średnia arytmetyczna prędkości?", "a": "Bo ciało spędza różny czas na różnych odcinkach. Szybkość średnią liczymy zawsze jako całą drogę przez cały czas. Gdy ciało jedzie w jedną stronę (jak w zadaniu 4), jest ona równa wartości prędkości średniej: 60 i 40 km/h na połowach trasy dają 48 km/h, a nie 50 km/h. Ściśle prędkość średnia to przemieszczenie przez czas, więc po powrocie do punktu startu wynosi zero." },
+          { "q": "Jak wygląda wykres drogi od czasu w ruchu jednostajnym?", "a": "Wykres drogi s(t) to prosta wychodząca z początku układu, bo s = v·t. Im większa szybkość, tym bardziej stroma prosta. Wykres położenia x(t) też jest prostą, ale zaczyna się w x₀ i przy ruchu przeciwnie do osi opada." }
+        ],
+        "updated": "2026-12-22",
+        "reviewNote": "Autor: Cezary Prusak."
       },
       {
         "slug": "ruch-jednostajnie-przyspieszony",

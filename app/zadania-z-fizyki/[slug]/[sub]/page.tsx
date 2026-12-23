@@ -30,7 +30,16 @@ import {
   LeadBox,
   SeoSalesLayer,
   ZadaniaKursCta,
+  KursCenaBox,
 } from '@/components/seo/SalesBits';
+
+const fmtDate = (d: string) =>
+  new Intl.DateTimeFormat('pl-PL', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(d));
 
 type Params = { params: Promise<{ slug: string; sub: string }> };
 
@@ -103,7 +112,13 @@ export default async function ZadaniaSub({ params }: Params) {
         title={h1}
         intro={s.intro}
         crumbs={crumbs}
-      />
+      >
+        {s.updated ? (
+          <p className="text-sm text-slate-300/85">
+            Zaktualizowano: <time dateTime={s.updated}>{fmtDate(s.updated)}</time>
+          </p>
+        ) : null}
+      </SeoHero>
 
       <section className="bg-cloud py-14 sm:py-16">
         <div className="mx-auto max-w-3xl px-5 sm:px-8">
@@ -119,12 +134,29 @@ export default async function ZadaniaSub({ params }: Params) {
             </section>
           ) : null}
           <MaturaPath slug={t.slug} name={t.name} />
+          {(s.sections ?? []).map((sec) => (
+            <section key={sec.heading} className="mb-12">
+              <h2 className="mb-3 font-display text-2xl font-extrabold text-ink">{sec.heading}</h2>
+              <MathContent html={sec.html} />
+            </section>
+          ))}
+          {s.problemsHeading ? (
+            <h2 className="mb-6 font-display text-2xl font-extrabold text-ink">{s.problemsHeading}</h2>
+          ) : null}
           <div className="space-y-6">
             {(s.problems ?? []).map((p, i) => (
               <div key={i}>
                 <ProblemCard p={p} n={i + 1} />
-                {/* Oferta po 2. zadaniu - moment, w którym czytelnik sprawdza, czy „umie” */}
-                {i === Math.min(1, (s.problems?.length ?? 1) - 1) ? (
+                {/* Blok kursu z ceną po wskazanym zadaniu (pole `kursAfter`) */}
+                {s.kursAfter && i === s.kursAfter - 1 ? (
+                  <KursCenaBox slug={t.slug} note={s.kursNote} />
+                ) : null}
+                {/* Oferta po 2. zadaniu - moment, w którym czytelnik sprawdza, czy „umie”.
+                    Przy `kursAfter` oferta działu idzie pod ostatnie zadanie. */}
+                {i ===
+                (s.kursAfter
+                  ? (s.problems?.length ?? 1) - 1
+                  : Math.min(1, (s.problems?.length ?? 1) - 1)) ? (
                   <TopicOffer
                     slug={t.slug}
                     heading={`Utknąłeś na zadaniu? Zobacz ${t.dopelniacz} wytłumaczone na wideo`}
@@ -135,7 +167,9 @@ export default async function ZadaniaSub({ params }: Params) {
             ))}
           </div>
 
-          {s.problems?.length ? <ZadaniaKursCta slug={t.slug} dopelniacz={t.dopelniacz} /> : null}
+          {s.problems?.length && !s.kursAfter ? (
+            <ZadaniaKursCta slug={t.slug} dopelniacz={t.dopelniacz} />
+          ) : null}
 
           {s.outro ? (
             <section className="mt-12">
@@ -157,14 +191,7 @@ export default async function ZadaniaSub({ params }: Params) {
                 <>
                   {' '}
                   Aktualizacja:{' '}
-                  <time dateTime={s.updated}>
-                    {new Intl.DateTimeFormat('pl-PL', {
-                      day: 'numeric',
-                      month: 'long',
-                      year: 'numeric',
-                      timeZone: 'UTC',
-                    }).format(new Date(s.updated))}
-                  </time>
+                  <time dateTime={s.updated}>{fmtDate(s.updated)}</time>
                   .
                 </>
               ) : null}{' '}
