@@ -6,34 +6,33 @@ import { useAuth } from '@/components/auth/AuthProvider';
 import {
   getStudyPlan,
   deleteStudyPlan,
-  insertStudyPlan,
+  replaceOpenPlan,
   setPlanItemCompleted,
-  listMaterialy,
-  getAllUserLevels,
-  getAllUserMaterialy,
+  getCourseProgress,
 } from '@/lib/db';
 import {
-  STUDY_TOPICS,
   generatePlanRows,
+  workFromPlan,
+  settingsFromPlan,
   activityMeta,
   activityKind,
   courseIdForTopic,
   isDoneInCourse,
+  isExamDayPaper,
   nextExamDate,
-  planLoad,
+  stepHref,
   todayYmd,
-  PLAN_MODES,
-  LOAD_WARN_PER_DAY,
   type CourseProgress,
-  type PlanMode,
+  type PlanWork,
 } from '@/lib/planner';
 import type { StudyPlan } from '@/lib/types';
 import { AppHero } from '@/components/app/AppHero';
+import { PlanSetup } from '@/components/app/PlanSetup';
 import { Container } from '@/components/ui/Container';
-import { Button } from '@/components/ui/Button';
 import { SqueezeForm } from '@/components/landing/SqueezeForm';
 import { IconArrow, IconCheck } from '@/components/app/CourseIcons';
 import { cn } from '@/lib/cn';
+import { plural } from '@/lib/plural';
 
 function formatDate(iso: string): string {
   const d = new Date(iso + 'T00:00:00');
@@ -44,128 +43,82 @@ function formatDate(iso: string): string {
   });
 }
 
-// Struktura każdego działu w planie (spójna z panelem kursu).
-const PATH_STEPS = [
-  { icon: '🎬', label: 'Lekcja wideo' },
-  { icon: '📘', label: 'Poziom 1 · teoria (plik po pliku)' },
-  { icon: '📗', label: 'Poziom 2 · zadania dogrzewające' },
-  { icon: '📙', label: 'Poziom 3 · autorskie zadania maturalne' },
-  { icon: '📕', label: 'Poziom 4 · arkusz CKE' },
-  { icon: '🧩', label: 'Quiz sprawdzający' },
-];
+const NO_PROGRESS: CourseProgress = { levels: [], materialy: [], quizzes: [] };
 
 export default function PlanerPage() {
-  const { user, loading } = useAuth();
+  const { user, loading, hasAccessToCourse, accessLoading } = useAuth();
+  const uid = user?.id;
   const [plan, setPlan] = useState<StudyPlan[]>([]);
-  const [phase, setPhase] = useState<'loading' | 'config' | 'plan'>('loading');
-  const [known, setKnown] = useState<Set<number>>(new Set());
+  const [phase, setPhase] = useState<'loading' | 'error' | 'config' | 'plan'>('loading');
+  const [progress, setProgress] = useState<CourseProgress>(NO_PROGRESS);
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
   const [synced, setSynced] = useState(0); // ile kroków odhaczył postęp z kursu
-  const [mode, setMode] = useState<PlanMode>('full');
-  // Pliki Poziomu 1 per dział - do podglądu obciążenia i generowania.
-  const [p1Files, setP1Files] = useState<Record<number, string[]>>({});
-  const [p1Loading, setP1Loading] = useState(false);
 
-  // Synchronizacja kurs -> planer: kroki zaliczone w panelu działu odhaczamy tu.
-  const syncWithCourse = useCallback(
-    async (rows: StudyPlan[], uid: string): Promise<StudyPlan[]> => {
-      let progress: CourseProgress;
-      try {
-        const [levels, materialy] = await Promise.all([
-          getAllUserLevels(uid).catch(() => []),
-          getAllUserMaterialy(uid).catch(() => []),
-        ]);
-        progress = { levels, materialy };
-      } catch {
-        return rows;
-      }
-      const toMark = rows.filter(
-        (r) => !r.is_completed && isDoneInCourse(r, progress)
-      );
-      if (!toMark.length) return rows;
-      await Promise.all(
-        toMark.map((r) => setPlanItemCompleted(r.id, true).catch(() => {}))
-      );
-      setSynced(toMark.length);
-      const ids = new Set(toMark.map((r) => r.id));
-      return rows.map((r) => (ids.has(r.id) ? { ...r, is_completed: true } : r));
-    },
-    []
-  );
+  // Plan z bazy + synchronizacja kurs -> planer (kroki zaliczone w panelu działu).
+  const fetchPlan = useCallback(async (id: string) => {
+    const [rows, done] = await Promise.all([getStudyPlan(id), getCourseProgress(id)]);
+    const toMark = rows.filter((r) => !r.is_completed && isDoneInCourse(r, done));
+    await Promise.all(
+      toMark.map((r) => setPlanItemCompleted(r.id, true).catch(() => {}))
+    );
+    const ids = new Set(toMark.map((r) => r.id));
+    return {
+      done,
+      marked: toMark.length,
+      rows: rows.map((r) => (ids.has(r.id) ? { ...r, is_completed: true } : r)),
+    };
+  }, []);
 
   const load = useCallback(async () => {
-    if (!user) return;
+    if (!uid) return;
     setPhase('loading');
-    const rows = await getStudyPlan(user.id);
-    if (rows.length) {
-      setPlan(await syncWithCourse(rows, user.id));
-      setPhase('plan');
-    } else {
-      setPhase('config');
-    }
-  }, [user, syncWithCourse]);
-
-  useEffect(() => {
-    if (user) load();
-  }, [user, load]);
-
-  // Listowanie nazw plików P1 jest dostępne dla każdego zalogowanego (treść
-  // PDF nadal wymaga dostępu do działu). Pobieramy raz, gdy widać konfigurację.
-  useEffect(() => {
-    if (phase !== 'config' || !user) return;
-    let cancelled = false;
-    setP1Loading(true);
-    const files: Record<number, string[]> = {};
-    Promise.all(
-      STUDY_TOPICS.map(async (t) => {
-        try {
-          const list = await listMaterialy(t.id, 1);
-          if (list.length) files[t.id] = list.map((f) => f.name);
-        } catch {
-          /* materiały działu jeszcze nie wgrane - Poziom 1 jako jeden krok */
-        }
-      })
-    ).then(() => {
-      if (cancelled) return;
-      setP1Files(files);
-      setP1Loading(false);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [phase, user]);
-
-  const toggleKnown = (id: number) => {
-    setKnown((prev) => {
-      const n = new Set(prev);
-      if (n.has(id)) n.delete(id);
-      else n.add(id);
-      return n;
-    });
-  };
-
-  const generate = async () => {
-    if (!user) return;
-    setBusy(true);
     try {
-      const rows = generatePlanRows(user.id, [...known], p1Files, mode);
-      await deleteStudyPlan(user.id);
-      await insertStudyPlan(rows);
+      const { rows, done, marked } = await fetchPlan(uid);
+      setPlan(rows);
+      setProgress(done);
+      setSynced(marked);
+      setPhase(rows.length ? 'plan' : 'config');
+    } catch {
+      setPhase('error');
+    }
+  }, [uid, fetchPlan]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  /** Zapis nowego rozkładu. Odhaczone kroki zostają, wymieniamy tylko resztę. */
+  const savePlan = async (
+    makeWork: (fresh: StudyPlan[]) => PlanWork,
+    daysPerWeek?: number
+  ) => {
+    if (!uid) return;
+    setBusy(true);
+    setError('');
+    try {
+      // Świeży stan z bazy: coś mogło zostać odhaczone w innej karcie.
+      const { rows: fresh } = await fetchPlan(uid);
+      const days = daysPerWeek ?? settingsFromPlan(fresh).daysPerWeek;
+      await replaceOpenPlan(uid, fresh, generatePlanRows(uid, makeWork(fresh), days));
       await load();
+      window.scrollTo({ top: 0 });
+    } catch {
+      setError('Nie udało się zapisać planu. Twój postęp jest bezpieczny, spróbuj jeszcze raz.');
     } finally {
       setBusy(false);
     }
   };
 
-  const reset = async () => {
-    if (!user) return;
+  const removePlan = async () => {
+    if (!uid) return;
     setBusy(true);
+    setError('');
     try {
-      await deleteStudyPlan(user.id);
-      setPlan([]);
-      setKnown(new Set());
-      setSynced(0);
-      setPhase('config');
+      await deleteStudyPlan(uid);
+      await load();
+    } catch {
+      setError('Nie udało się usunąć planu. Spróbuj jeszcze raz.');
     } finally {
       setBusy(false);
     }
@@ -186,8 +139,6 @@ export default function PlanerPage() {
   };
 
   const today = todayYmd();
-  const load_ = planLoad([...known], p1Files, mode);
-  const overloaded = load_.perDay > LOAD_WARN_PER_DAY;
   const exam = nextExamDate();
   const examStr = exam.toLocaleDateString('pl-PL', {
     day: 'numeric',
@@ -203,6 +154,7 @@ export default function PlanerPage() {
   const byDate = useMemo(() => {
     const m = new Map<string, StudyPlan[]>();
     for (const item of plan) {
+      if (isExamDayPaper(item)) continue;
       const arr = m.get(item.scheduled_date) ?? [];
       arr.push(item);
       m.set(item.scheduled_date, arr);
@@ -210,7 +162,14 @@ export default function PlanerPage() {
     return m;
   }, [plan]);
 
-  const steps = plan.filter((p) => p.activity_type !== 'rest');
+  const steps = plan.filter((p) => p.activity_type !== 'rest' && !isExamDayPaper(p));
+  const overdue = steps.filter((p) => !p.is_completed && p.scheduled_date < today).length;
+  const missingAccess =
+    !accessLoading &&
+    plan.some((p) => {
+      const cid = courseIdForTopic(p.topic_name);
+      return cid !== null && !hasAccessToCourse(cid);
+    });
   const doneCount = steps.filter((p) => p.is_completed).length;
   const pct = steps.length ? Math.round((doneCount / steps.length) * 100) : 0;
   // Średnie obciążenie od dziś: niezrobione kroki / dni nauki (bez arkuszy,
@@ -287,12 +246,13 @@ export default function PlanerPage() {
               />
             </div>
             <p className="mt-2.5 text-sm text-slate-300/85">
-              {doneCount} z {steps.length} kroków · {topicsInPlan}{' '}
+              {doneCount} z {steps.length} {plural(steps.length, 'kroku', 'kroków', 'kroków')} · {topicsInPlan}{' '}
               {topicsInPlan === 1 ? 'dział' : 'działów'} · {daysLeft} dni do matury
               {studyDaysAhead > 0 && remaining > 0 && (
                 <>
                   {' '}
-                  · ≈ {(remaining / studyDaysAhead).toFixed(1)} kroku/dzień
+                  · ok. {(remaining / studyDaysAhead).toFixed(1).replace('.', ',')} kroku na
+                  dzień nauki
                 </>
               )}
             </p>
@@ -304,198 +264,33 @@ export default function PlanerPage() {
         <Container size="narrow">
           {phase === 'loading' && <p className="text-muted">Ładowanie planera…</p>}
 
-          {/* Konfiguracja */}
-          {phase === 'config' && (
-            <div className="space-y-6">
-              <div className="rounded-3xl border border-line bg-white p-6 shadow-soft sm:p-8">
-                <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-brand-500">
-                  Krok 1
-                </p>
-                <h2 className="mt-2 font-display text-2xl font-extrabold text-ink">
-                  Zaznacz, co już umiesz
-                </h2>
-                <p className="mt-2 text-muted">
-                  Opanowane działy pominiemy. Resztę rozpiszemy dzień po dniu
-                  według ścieżki z kursu.
-                </p>
-                <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
-                  {STUDY_TOPICS.map((t) => {
-                    const on = known.has(t.id);
-                    return (
-                      <button
-                        key={t.id}
-                        onClick={() => toggleKnown(t.id)}
-                        aria-pressed={on}
-                        className={cn(
-                          'flex items-center gap-3 rounded-2xl px-4 py-3 text-left text-sm font-semibold ring-1 transition-all duration-300',
-                          on
-                            ? 'bg-brand-50 text-brand-700 ring-brand-200'
-                            : 'bg-white text-slate ring-line hover:text-ink hover:ring-brand-300'
-                        )}
-                      >
-                        <span
-                          className={cn(
-                            'flex h-6 w-6 flex-none items-center justify-center rounded-full transition-all duration-300',
-                            on
-                              ? 'bg-[linear-gradient(135deg,#6b4df6,#f43f8f)] text-white'
-                              : 'bg-cloud text-transparent ring-1 ring-line'
-                          )}
-                        >
-                          <IconCheck className="h-3.5 w-3.5" strokeWidth={2.5} />
-                        </span>
-                        {t.name}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="rounded-3xl border border-line bg-white p-6 shadow-soft sm:p-8">
-                <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-brand-500">
-                  Jak wygląda plan
-                </p>
-                <h2 className="mt-2 font-display text-xl font-extrabold text-ink">
-                  Każdy dział = ta sama ścieżka co w kursie
-                </h2>
-                <ol className="mt-4 grid gap-2 sm:grid-cols-2">
-                  {PATH_STEPS.map((s, i) => (
-                    <li
-                      key={s.label}
-                      className="flex items-center gap-3 rounded-2xl bg-cloud px-4 py-2.5 text-sm text-slate"
-                    >
-                      <span className="flex h-7 w-7 flex-none items-center justify-center rounded-lg bg-white text-base ring-1 ring-line">
-                        {s.icon}
-                      </span>
-                      <span>
-                        <span className="mr-1.5 font-bold text-brand-600">{i + 1}.</span>
-                        {s.label}
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-                <p className="mt-4 text-sm text-muted">
-                  Niedziele są wolne, a ostatnie 3 tygodnie przed maturą to pełne
-                  arkusze na czas. Kroki odhaczone w panelu działu zaliczają się w
-                  planie automatycznie.
-                </p>
-              </div>
-
-              {/* Krok 2: zakres ścieżki + realizm */}
-              <div className="rounded-3xl border border-line bg-white p-6 shadow-soft sm:p-8">
-                <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-brand-500">
-                  Krok 2
-                </p>
-                <h2 className="mt-2 font-display text-2xl font-extrabold text-ink">
-                  Ile ścieżki wchodzi do planu
-                </h2>
-                <p className="mt-2 text-muted">
-                  Im mniej czasu do matury, tym węższa ścieżka ma sens. Tempo
-                  dobieramy automatycznie — a dni bez nowego materiału wypełniamy
-                  powtórkami, żeby nie było pustych okien.
-                </p>
-
-                <div className="mt-5 grid gap-2.5 sm:grid-cols-3">
-                  {PLAN_MODES.map((m) => {
-                    const on = mode === m.key;
-                    const l = planLoad([...known], p1Files, m.key);
-                    const heavy = l.perDay > LOAD_WARN_PER_DAY;
-                    return (
-                      <button
-                        key={m.key}
-                        onClick={() => setMode(m.key)}
-                        aria-pressed={on}
-                        className={cn(
-                          'flex flex-col gap-1.5 rounded-2xl p-4 text-left ring-1 transition-all duration-300',
-                          on
-                            ? 'bg-brand-50 ring-brand-300'
-                            : 'bg-white ring-line hover:ring-brand-300'
-                        )}
-                      >
-                        <span className="flex items-center justify-between gap-2">
-                          <span className="font-bold text-ink">{m.label}</span>
-                          <span
-                            className={cn(
-                              'rounded-full px-2 py-0.5 text-[0.7rem] font-bold',
-                              heavy
-                                ? 'bg-magenta-500/10 text-magenta-600'
-                                : 'bg-brand-100 text-brand-700'
-                            )}
-                          >
-                            {p1Loading
-                              ? '…'
-                              : !Number.isFinite(l.perDay)
-                                ? '-'
-                                : l.perDay >= 1
-                                  ? `≈ ${l.perDay.toFixed(1)}/dzień`
-                                  : 'spokojne'}
-                          </span>
-                        </span>
-                        <span className="text-xs font-semibold text-brand-600">{m.steps}</span>
-                        <span className="text-sm leading-snug text-muted">{m.desc}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Podsumowanie obciążenia wybranego trybu */}
-                <div
-                  className={cn(
-                    'mt-5 rounded-2xl px-4 py-3 text-sm ring-1',
-                    overloaded
-                      ? 'bg-magenta-500/5 text-ink ring-magenta-500/20'
-                      : 'bg-cloud text-slate ring-line'
-                  )}
-                >
-                  {p1Loading ? (
-                    'Liczę kroki…'
-                  ) : load_.topics === 0 ? (
-                    'Zaznaczyłeś wszystkie działy jako opanowane - plan będzie zawierał tylko arkusze maturalne.'
-                  ) : load_.studyDays === 0 ? (
-                    'Do matury nie zostały już dni nauki - plan będzie zawierał tylko arkusze.'
-                  ) : (
-                    <>
-                      <strong>{load_.topics}</strong> działów ·{' '}
-                      <strong>{load_.steps}</strong> kroków ·{' '}
-                      <strong>{load_.studyDays}</strong> dni nauki
-                      {overloaded ? (
-                        <span className="mt-1.5 block text-magenta-600">
-                          → ≈ {load_.perDay.toFixed(1)} kroku dziennie. To sporo -
-                          powyżej {LOAD_WARN_PER_DAY} kroków dziennie plan rzadko
-                          się udaje. Odznacz działy, które już umiesz, albo wybierz
-                          węższy tryb.
-                        </span>
-                      ) : load_.reviewDays > 0 ? (
-                        <span className="mt-1.5 block text-muted">
-                          Materiał rozłożę na <strong>{load_.materialDays}</strong>{' '}
-                          dni, a pozostałe <strong>{load_.reviewDays}</strong> dni
-                          wypełnią <strong>powtórki</strong> — bez pustych okien.
-                        </span>
-                      ) : (
-                        <span className="mt-1.5 block text-slate">
-                          → ≈ {load_.perDay.toFixed(1)} kroku dziennie.
-                        </span>
-                      )}
-                    </>
-                  )}
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <Button
-                    variant="gradient"
-                    size="lg"
-                    onClick={generate}
-                    disabled={busy || p1Loading}
-                  >
-                    {busy ? 'Generuję plan…' : 'Wygeneruj mój plan'}
-                  </Button>
-                  {overloaded && !busy && !p1Loading && (
-                    <span className="text-sm text-muted">
-                      Możesz wygenerować mimo to.
-                    </span>
-                  )}
-                </div>
-              </div>
+          {phase === 'error' && (
+            <div className="rounded-2xl border border-magenta-500/30 bg-white px-5 py-4 text-sm text-ink">
+              Nie udało się wczytać planu. Twój postęp jest zapisany.{' '}
+              <button onClick={load} className="font-semibold text-brand-700 underline">
+                Spróbuj ponownie
+              </button>
             </div>
+          )}
+
+          {error && (
+            <p
+              role="alert"
+              className="mb-5 rounded-2xl border border-magenta-500/30 bg-white px-5 py-4 text-sm text-magenta-600"
+            >
+              {error}
+            </p>
+          )}
+
+          {phase === 'config' && (
+            <PlanSetup
+              plan={plan}
+              progress={progress}
+              busy={busy}
+              onSave={savePlan}
+              onCancel={plan.length ? () => setPhase('plan') : undefined}
+              onDelete={plan.length ? removePlan : undefined}
+            />
           )}
 
           {/* Plan */}
@@ -515,11 +310,14 @@ export default function PlanerPage() {
                     </a>
                   )}
                   <button
-                    onClick={reset}
+                    onClick={() => {
+                      setError('');
+                      setPhase('config');
+                    }}
                     disabled={busy}
-                    className="rounded-full px-4 py-2 text-sm font-semibold text-muted transition hover:text-magenta-600"
+                    className="rounded-full px-4 py-2 text-sm font-semibold text-muted transition hover:text-brand-700"
                   >
-                    Zresetuj plan
+                    Zmień tempo lub zakres
                   </button>
                 </div>
               </div>
@@ -527,8 +325,37 @@ export default function PlanerPage() {
               {synced > 0 && (
                 <p className="mb-5 rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-sm text-brand-800">
                   Odhaczyliśmy {synced}{' '}
-                  {synced === 1 ? 'krok' : synced < 5 ? 'kroki' : 'kroków'} na
+                  {plural(synced, 'krok', 'kroki', 'kroków')} na
                   podstawie Twojego postępu w kursie.
+                </p>
+              )}
+
+              {overdue > 0 && (
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-magenta-500/30 bg-white px-5 py-4">
+                  <p className="text-sm text-ink">
+                    <strong>
+                      Masz {overdue}{' '}
+                      {plural(overdue, 'zaległy krok', 'zaległe kroki', 'zaległych kroków')}.
+                    </strong>{' '}
+                    Rozłożymy je na kolejne dni, a to, co zrobione, zostanie.
+                  </p>
+                  <button
+                    onClick={() => savePlan(workFromPlan)}
+                    disabled={busy}
+                    className="rounded-full bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600 disabled:opacity-60"
+                  >
+                    {busy ? 'Rozkładam…' : 'Rozłóż na nowo'}
+                  </button>
+                </div>
+              )}
+
+              {missingAccess && (
+                <p className="mb-5 rounded-2xl bg-white px-5 py-4 text-sm text-muted ring-1 ring-line">
+                  Lekcje wideo i PDF-y z planu są w kursie. Przy działach, których nie masz,
+                  strzałka prowadzi do darmowej teorii i zadań.{' '}
+                  <Link href="/cennik" className="font-semibold text-brand-700 underline">
+                    Zobacz kurs
+                  </Link>
                 </p>
               )}
 
@@ -579,6 +406,8 @@ export default function PlanerPage() {
                           const meta = activityMeta[kind];
                           const rest = kind === 'rest';
                           const courseId = courseIdForTopic(item.topic_name);
+                          const access =
+                            courseId !== null && (accessLoading || hasAccessToCourse(courseId));
                           return (
                             <li
                               key={item.id}
@@ -631,11 +460,13 @@ export default function PlanerPage() {
                               </div>
                               {courseId && !item.is_completed && (
                                 <Link
-                                  href={`/kurs/${courseId}`}
-                                  aria-label={`Otwórz dział: ${item.topic_name}`}
+                                  href={stepHref(courseId, item.activity_type, access)}
+                                  aria-label={`${access ? 'Otwórz dział' : 'Darmowe materiały'}: ${item.topic_name}`}
                                   className="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-cloud text-brand-700 transition hover:bg-brand-50 sm:h-auto sm:w-auto sm:gap-1 sm:bg-transparent sm:px-3 sm:py-1.5 sm:text-xs sm:font-semibold"
                                 >
-                                  <span className="hidden sm:inline">Otwórz dział</span>
+                                  <span className="hidden sm:inline">
+                                    {access ? 'Otwórz dział' : 'Darmowe materiały'}
+                                  </span>
                                   <IconArrow className="h-3.5 w-3.5" />
                                 </Link>
                               )}

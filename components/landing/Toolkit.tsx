@@ -55,7 +55,7 @@ export function Toolkit() {
                 </h3>
                 <p className="mt-2 flex-1 text-muted">
                   Zaznacz, co już umiesz, a planer rozpisze naukę dzień po dniu -
-                  aż do 21 dni arkuszy maturalnych na finiszu. Bez zgadywania, co
+                  aż do 3 tygodni arkuszy maturalnych na finiszu. Bez zgadywania, co
                   robić dalej.
                 </p>
                 <Link

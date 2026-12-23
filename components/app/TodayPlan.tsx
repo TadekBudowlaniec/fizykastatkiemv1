@@ -6,14 +6,15 @@ import { useAuth } from '@/components/auth/AuthProvider';
 import {
   getDuePlanItems,
   setPlanItemCompleted,
-  getAllUserLevels,
-  getAllUserMaterialy,
+  getCourseProgress,
 } from '@/lib/db';
 import {
   activityKind,
   activityMeta,
   courseIdForTopic,
   isDoneInCourse,
+  isExamDayPaper,
+  stepHref,
   todayYmd,
 } from '@/lib/planner';
 import type { StudyPlan } from '@/lib/types';
@@ -47,7 +48,7 @@ export function TodayPlan({
     const uid = user.id;
     let rows: StudyPlan[] = [];
     try {
-      rows = await getDuePlanItems(uid, today);
+      rows = (await getDuePlanItems(uid, today)).filter((r) => !isExamDayPaper(r));
     } catch {
       setItems([]);
       return;
@@ -55,11 +56,7 @@ export function TodayPlan({
     setHasPlan(rows.length > 0);
     // Sync kurs -> planer (tylko dla kroków, które tu pokazujemy).
     try {
-      const [levels, materialy] = await Promise.all([
-        getAllUserLevels(uid).catch(() => []),
-        getAllUserMaterialy(uid).catch(() => []),
-      ]);
-      const progress = { levels, materialy };
+      const progress = await getCourseProgress(uid);
       const toMark = rows.filter(
         (r) => !r.is_completed && isDoneInCourse(r, progress)
       );
@@ -187,6 +184,15 @@ export function TodayPlan({
               ))}
             </ul>
           )}
+          {showOverdue && !scoped && (
+            <p className="border-t border-line px-5 py-3 text-sm text-muted sm:px-6">
+              Za dużo zaległości?{' '}
+              <Link href="/planer" className="font-semibold text-brand-700 underline">
+                Rozłóż je na nowo w planerze
+              </Link>
+              . Odhaczone kroki zostaną.
+            </p>
+          )}
         </div>
       )}
 
@@ -217,6 +223,7 @@ function Row({
   overdue?: boolean;
   onToggle: (item: StudyPlan) => void;
 }) {
+  const { hasAccessToCourse, accessLoading } = useAuth();
   const kind = activityKind(item.activity_type);
   const meta = activityMeta[kind];
   const cid = courseIdForTopic(item.topic_name);
@@ -263,7 +270,11 @@ function Row({
       </div>
       {!scoped && cid && !item.is_completed && (
         <Link
-          href={`/kurs/${cid}`}
+          href={stepHref(
+            cid,
+            item.activity_type,
+            accessLoading || hasAccessToCourse(cid)
+          )}
           aria-label={`Otwórz dział: ${item.topic_name}`}
           className="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-cloud text-brand-700 transition hover:bg-brand-50 sm:h-auto sm:w-auto sm:gap-1 sm:bg-transparent sm:px-3 sm:py-1.5 sm:text-xs sm:font-semibold"
         >

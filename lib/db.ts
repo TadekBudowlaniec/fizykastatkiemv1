@@ -13,6 +13,7 @@ import type {
   UserMaterial,
   MaterialFile,
 } from '@/lib/types';
+import type { CourseProgress } from '@/lib/planner';
 
 // ---------------- Lekcje (tabela `video`) ----------------
 
@@ -142,7 +143,8 @@ export async function getStudyPlan(userId: string): Promise<StudyPlan[]> {
     .from('study_plans')
     .select('*')
     .eq('user_id', userId)
-    .order('scheduled_date', { ascending: true });
+    .order('scheduled_date', { ascending: true })
+    .order('id', { ascending: true });
   if (error) throw error;
   return (data as StudyPlan[]) ?? [];
 }
@@ -158,7 +160,8 @@ export async function getDuePlanItems(
     .select('*')
     .eq('user_id', userId)
     .lte('scheduled_date', today)
-    .order('scheduled_date', { ascending: true });
+    .order('scheduled_date', { ascending: true })
+    .order('id', { ascending: true });
   if (error) throw error;
   return (data as StudyPlan[]) ?? [];
 }
@@ -172,13 +175,79 @@ export async function deleteStudyPlan(userId: string): Promise<void> {
   if (error) throw error;
 }
 
-export async function insertStudyPlan(
+/**
+ * Podmienia NIEZROBIONE kroki planu na nowe. Odhaczonych wierszy nie rusza.
+ * Najpierw zapisuje nowe, dopiero potem kasuje stare - błąd w połowie nie może
+ * zostawić ucznia bez planu.
+ */
+export async function replaceOpenPlan(
+  userId: string,
+  existing: StudyPlan[],
   rows: Omit<StudyPlan, 'id'>[]
 ): Promise<void> {
-  if (!rows.length) return;
   const supabase = getSupabaseBrowser();
-  const { error } = await supabase.from('study_plans').insert(rows);
+  let newIds: number[] = [];
+  if (rows.length) {
+    const { data, error } = await supabase.from('study_plans').insert(rows).select('id');
+    if (error) throw error;
+    newIds = ((data as { id: number }[]) ?? []).map((r) => r.id);
+  }
+  const oldIds = existing.filter((r) => !r.is_completed).map((r) => r.id);
+  if (!oldIds.length) return;
+  const { error } = await supabase
+    .from('study_plans')
+    .delete()
+    .eq('user_id', userId)
+    .eq('is_completed', false)
+    .in('id', oldIds);
+  if (error) {
+    // Stary plan nadal jest kompletny - wycofujemy nowe wiersze.
+    if (newIds.length) {
+      await supabase.from('study_plans').delete().eq('user_id', userId).in('id', newIds);
+    }
+    throw error;
+  }
+}
+
+/** Działy, w których uczeń przeszedł wszystkie zadania quizu. */
+async function getFinishedQuizzes(userId: string): Promise<number[]> {
+  const supabase = getSupabaseBrowser();
+  const { data: answers, error } = await supabase
+    .from('user_tasks')
+    .select('task_id')
+    .eq('user_id', userId);
   if (error) throw error;
+  const answered = new Set(((answers as { task_id: number }[]) ?? []).map((a) => a.task_id));
+  if (!answered.size) return [];
+
+  const PAGE = 1000; // limit wierszy PostgREST
+  const left = new Map<number, number>();
+  for (let from = 0; ; from += PAGE) {
+    const { data, error: e2 } = await supabase
+      .from('tasks')
+      .select('id, course_id')
+      .eq('is_active', true)
+      .order('id', { ascending: true })
+      .range(from, from + PAGE - 1);
+    if (e2) throw e2;
+    const page = (data as { id: number; course_id: number }[]) ?? [];
+    for (const t of page) {
+      const cid = Number(t.course_id);
+      left.set(cid, (left.get(cid) ?? 0) + (answered.has(t.id) ? 0 : 1));
+    }
+    if (page.length < PAGE) break;
+  }
+  return [...left].filter(([, n]) => n === 0).map(([cid]) => cid);
+}
+
+/** Cały postęp z kursu, z którym synchronizuje się planer. */
+export async function getCourseProgress(userId: string): Promise<CourseProgress> {
+  const [levels, materialy, quizzes] = await Promise.all([
+    getAllUserLevels(userId).catch(() => []),
+    getAllUserMaterialy(userId).catch(() => []),
+    getFinishedQuizzes(userId).catch(() => []),
+  ]);
+  return { levels, materialy, quizzes };
 }
 
 export async function setPlanItemCompleted(

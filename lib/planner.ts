@@ -6,7 +6,8 @@ export const STUDY_TOPICS = COURSES.map((c) => ({
   name: c.title,
 }));
 
-const ARKUSZ_DAYS = 21;
+/** Finisz: tyle ostatnich dni kalendarzowych przed maturą to pełne arkusze. */
+const FINISH_DAYS = 21;
 
 // ---------------------------------------------------------------------------
 // Typy aktywności = kroki ścieżki działu (spójne z panelem kursu):
@@ -113,51 +114,57 @@ export function todayYmd(): string {
 }
 
 // ---------------------------------------------------------------------------
-// Tryby planu - ile ścieżki działu wchodzi do planu. Gdy do matury jest mało
-// czasu, pełna ścieżka daje nierealną liczbę kroków dziennie.
+// Warianty planu - ile ścieżki działu wchodzi do planu. Gdy do matury jest mało
+// czasu, cały materiał daje nierealną liczbę kroków dziennie.
 // ---------------------------------------------------------------------------
 
 export type PlanMode = 'full' | 'short' | 'rescue';
 
-export const PLAN_MODES: {
-  key: PlanMode;
-  label: string;
-  desc: string;
-  steps: string;
-}[] = [
+export const PLAN_MODES: { key: PlanMode; label: string; desc: string }[] = [
   {
     key: 'full',
-    label: 'Pełna ścieżka',
-    desc: 'Wszystko jak w panelu działu: wideo, każdy plik teorii, poziomy 2-4 i quiz.',
-    steps: 'wideo · P1 · P2 · P3 · P4 · quiz',
+    label: 'Cały materiał',
+    desc: 'Wideo, teoria, wszystkie zadania, zadania CKE i quizy.',
   },
   {
     key: 'short',
-    label: 'Tryb skrócony',
-    desc: 'Bez arkuszy CKE (Poziom 4) i quizów. Zostaje rdzeń: wideo, teoria i zadania.',
-    steps: 'wideo · P1 · P2 · P3',
+    label: 'Najważniejsze',
+    desc: 'Wideo, teoria i zadania. Bez zadań CKE z działów (Poziom 4) i bez quizów.',
   },
   {
     key: 'rescue',
-    label: 'Tryb ratunkowy',
-    desc: 'Tylko wideo i autorskie zadania maturalne. Gdy zostały tygodnie, nie miesiące.',
-    steps: 'wideo · P3',
+    label: 'Na ostatnią chwilę',
+    desc: 'Tylko wideo i autorskie zadania maturalne.',
   },
 ];
 
-/** Powyżej tylu kroków dziennie plan uznajemy za nierealny i ostrzegamy. */
+/** Powyżej tylu kroków na dzień nauki plan uznajemy za nierealny i ostrzegamy. */
 export const LOAD_WARN_PER_DAY = 3;
 
-type Act = { topic: string; type: string; desc: string };
+// Dni nauki w tygodniu (getDay(): 0 = niedziela).
+export const WEEK_OPTIONS: { days: number; label: string; weekdays: number[] }[] = [
+  { days: 3, label: 'pon., śr., pt.', weekdays: [1, 3, 5] },
+  { days: 4, label: 'pon., wt., czw., sob.', weekdays: [1, 2, 4, 6] },
+  { days: 5, label: 'od poniedziałku do piątku', weekdays: [1, 2, 3, 4, 5] },
+  { days: 6, label: 'od poniedziałku do soboty', weekdays: [1, 2, 3, 4, 5, 6] },
+];
+export const DEFAULT_DAYS_PER_WEEK = 5;
+
+function weekdaysFor(daysPerWeek: number): Set<number> {
+  const opt = WEEK_OPTIONS.find((o) => o.days === daysPerWeek);
+  return new Set((opt ?? WEEK_OPTIONS[2]).weekdays);
+}
+
+export type PlanStep = { topic: string; type: string; desc: string };
 
 /** Kolejka kroków w kolejności ścieżki działu (jak w panelu kursu). */
 function buildQueue(
   knownTopicIds: number[],
   p1Files: Record<number, string[]>,
   mode: PlanMode
-): Act[] {
+): PlanStep[] {
   const known = new Set(knownTopicIds);
-  const queue: Act[] = [];
+  const queue: PlanStep[] = [];
   for (const t of STUDY_TOPICS) {
     if (known.has(t.id)) continue;
     queue.push({ topic: t.name, type: 'video', desc: 'Obejrzyj lekcję wideo działu' });
@@ -201,172 +208,322 @@ function buildQueue(
   return queue;
 }
 
-/**
- * Podział dni od jutra do matury: niedziele = wolne, ostatnie ~21 dni
- * roboczych = arkusze, reszta = dni nauki.
- */
-function partitionDays(from = new Date()) {
-  const today = new Date(from);
-  today.setHours(0, 0, 0, 0);
-  const exam = nextExamDate(today);
+// ---------------------------------------------------------------------------
+// Zapisany postęp. Odhaczone wiersze planu są nietykalne: zmiana tempa zastępuje
+// wyłącznie kroki niezrobione.
+// ---------------------------------------------------------------------------
 
-  const days: Date[] = [];
-  const cursor = new Date(today);
-  cursor.setDate(cursor.getDate() + 1);
-  while (cursor <= exam) {
-    days.push(new Date(cursor));
-    cursor.setDate(cursor.getDate() + 1);
-  }
+const MATERIAL: ActivityKind[] = ['video', 'p1', 'p2', 'p3', 'p4', 'quiz'];
 
-  const isSunday = (d: Date) => d.getDay() === 0;
-  const workingDays = days.filter((d) => !isSunday(d));
-  const restDays = days.filter((d) => isSunday(d));
-  const arkuszCount = Math.min(ARKUSZ_DAYS, Math.max(0, workingDays.length - 1));
-  const arkuszDays = workingDays.slice(workingDays.length - arkuszCount);
-  const studyDays = workingDays.slice(0, workingDays.length - arkuszCount);
-  return { exam, studyDays, arkuszDays, restDays };
+/** Krok materiału działu (nie powtórka, arkusz ani dzień wolny). */
+function isMaterial(type: string): boolean {
+  return MATERIAL.includes(activityKind(type));
 }
 
-/** Obciążenie planu przed wygenerowaniem: kroki, dni nauki, kroki/dzień. */
-export function planLoad(
-  knownTopicIds: number[],
-  p1Files: Record<number, string[]>,
-  mode: PlanMode
-): {
-  steps: number;
-  studyDays: number;
-  perDay: number;
-  topics: number;
-  materialDays: number;
-  reviewDays: number;
-} {
-  const queue = buildQueue(knownTopicIds, p1Files, mode);
-  const { studyDays } = partitionDays();
-  const topics = STUDY_TOPICS.length - new Set(knownTopicIds).size;
-  const perDay = studyDays.length ? queue.length / studyDays.length : Infinity;
-  // Auto-tempo: materiał zajmuje tyle dni, ile kroków (max = dni nauki);
-  // nadmiar dni wypełniają powtórki (zamiast pustych luk).
-  const materialDays = Math.min(queue.length, studyDays.length);
-  const reviewDays = Math.max(0, studyDays.length - materialDays);
+function stepKey(topic: string, type: string): string {
+  const course = courseIdForTopic(topic) ?? topic;
+  return `${course}|${activityKind(type)}|${activityFile(type) ?? ''}`;
+}
+
+/** Czy krok jest już zaliczony w odhaczonych wierszach planu. */
+function isDoneInPlan(step: PlanStep, doneKeys: Set<string>): boolean {
+  if (doneKeys.has(stepKey(step.topic, step.type))) return true;
+  // Starszy plan: „cały Poziom 1" jako jeden odhaczony krok = każdy jego plik.
+  return activityKind(step.type) === 'p1' && doneKeys.has(stepKey(step.topic, 'p1'));
+}
+
+export type PlanWork = {
+  /** kroki do rozłożenia na dni */
+  todo: PlanStep[];
+  /** kroki zaliczone w kursie, których nie ma jeszcze w planie */
+  doneInCourse: PlanStep[];
+  /** działy już zaczęte (do powtórek) */
+  startedTopics: string[];
+  papersDone: number;
+  /** dziś już coś odhaczono - nowe kroki zaczynają się od jutra */
+  startTomorrow: boolean;
+};
+
+function workContext(existing: StudyPlan[]) {
+  const done = existing.filter((r) => r.is_completed);
+  const doneMaterial = done.filter((r) => isMaterial(r.activity_type));
   return {
-    steps: queue.length,
-    studyDays: studyDays.length,
-    perDay,
-    topics,
-    materialDays,
-    reviewDays,
+    doneKeys: new Set(doneMaterial.map((r) => stepKey(r.topic_name, r.activity_type))),
+    startedTopics: [...new Set(doneMaterial.map((r) => r.topic_name))],
+    papersDone: done.filter((r) => activityKind(r.activity_type) === 'arkusz').length,
+    startTomorrow: done.some(
+      (r) => r.scheduled_date === todayYmd() && r.activity_type !== 'rest'
+    ),
   };
 }
 
-/**
- * Generuje plan nauki: kroki ścieżki każdego nieopanowanego działu (w tej
- * samej kolejności co w panelu kursu) rozłożone równomiernie na dni robocze,
- * niedziele = wolne, ostatnie ~21 dni = pełne arkusze maturalne.
- *
- * @param p1Files lista plików Poziomu 1 per dział - każdy plik to osobny
- *   krok; dział bez wgranych materiałów dostaje jeden krok „cały Poziom 1".
- * @param mode zakres ścieżki (patrz PLAN_MODES).
- */
-export function generatePlanRows(
-  userId: string,
-  knownTopicIds: number[],
-  p1Files: Record<number, string[]> = {},
-  mode: PlanMode = 'full'
-): PlanRow[] {
-  const { exam, studyDays, arkuszDays, restDays } = partitionDays();
-  if (!studyDays.length && !arkuszDays.length && !restDays.length) return [];
+/** Praca dla nowych ustawień, z pominięciem tego, co uczeń już zrobił. */
+export function workFromSettings(opts: {
+  knownTopicIds: number[];
+  p1Files: Record<number, string[]>;
+  mode: PlanMode;
+  existing: StudyPlan[];
+  progress: CourseProgress;
+}): PlanWork {
+  const { doneKeys, startedTopics, ...rest } = workContext(opts.existing);
 
-  const queue = buildQueue(knownTopicIds, p1Files, mode);
-  const rows: PlanRow[] = [];
+  // Gdy lista plików działu się nie wczytała, bierzemy pliki z obecnego planu.
+  const files: Record<number, string[]> = { ...opts.p1Files };
+  for (const t of STUDY_TOPICS) {
+    if (files[t.id]?.length) continue;
+    const known = opts.existing
+      .filter((r) => courseIdForTopic(r.topic_name) === t.id)
+      .map((r) => activityFile(r.activity_type))
+      .filter((f): f is string => Boolean(f));
+    if (known.length) files[t.id] = [...new Set(known)].sort();
+  }
 
-  const studyRange = studyDays.length ? studyDays[studyDays.length - 1] : exam;
-  for (const d of restDays) {
-    if (d <= studyRange) {
-      rows.push({
-        user_id: userId,
-        scheduled_date: ymd(d),
-        topic_name: 'Odpoczynek',
-        activity_type: 'rest',
-        description: 'Dzień wolny 🌴 - naładuj baterie.',
-        is_completed: false,
-      });
+  const todo: PlanStep[] = [];
+  const doneInCourse: PlanStep[] = [];
+  for (const step of buildQueue(opts.knownTopicIds, files, opts.mode)) {
+    if (isDoneInPlan(step, doneKeys)) continue;
+    if (
+      isDoneInCourse({ topic_name: step.topic, activity_type: step.type }, opts.progress)
+    ) {
+      doneInCourse.push(step);
+    } else {
+      todo.push(step);
     }
   }
+  return {
+    todo,
+    doneInCourse,
+    startedTopics: [...new Set([...startedTopics, ...doneInCourse.map((s) => s.topic)])],
+    ...rest,
+  };
+}
 
-  // Auto-tempo: kroki materiału rozłożone równo na dni nauki, a KAŻDY dzień bez
-  // nowego materiału dostaje powtórkę już poznanego działu (spaced repetition).
-  // Dzięki temu nie ma pustych dni, nawet gdy kroków jest mniej niż dni.
-  if (queue.length && studyDays.length) {
-    // 1) Przypisz kroki materiału do dni (równomiernie, jak w panelu kursu).
-    const byDay: Act[][] = studyDays.map(() => []);
-    queue.forEach((a, i) => {
-      const dayIdx = Math.min(
-        Math.floor((i * studyDays.length) / queue.length),
-        studyDays.length - 1
-      );
-      byDay[dayIdx].push(a);
-    });
-
-    // 2) Przejdź dni po kolei: dzień z materiałem → kroki; dzień pusty → powtórka
-    //    działu wprowadzonego już wcześniej (round-robin).
-    const introduced: string[] = [];
-    let reviewPtr = 0;
-    studyDays.forEach((d, idx) => {
-      const items = byDay[idx];
-      if (items.length) {
-        for (const a of items) {
-          if (a.topic && !introduced.includes(a.topic)) introduced.push(a.topic);
-          rows.push({
-            user_id: userId,
-            scheduled_date: ymd(d),
-            topic_name: a.topic,
-            activity_type: a.type,
-            description: a.desc,
-            is_completed: false,
-          });
-        }
-      } else if (introduced.length) {
-        const topic = introduced[reviewPtr % introduced.length];
-        reviewPtr += 1;
-        rows.push({
-          user_id: userId,
-          scheduled_date: ymd(d),
-          topic_name: topic,
-          activity_type: 'powtorka',
-          description: `Powtórka: ${topic} — wróć do zadań (Poziom 3) i sprawdź, ile pamiętasz.`,
-          is_completed: false,
-        });
-      }
-      // dzień pusty, zanim cokolwiek wprowadzono: pomijamy (dzień 0 zawsze ma materiał).
-    });
+/** Praca dla „rozłóż na nowo": te same niezrobione kroki, w tej samej kolejności. */
+export function workFromPlan(existing: StudyPlan[]): PlanWork {
+  const { doneKeys, startedTopics, ...rest } = workContext(existing);
+  const seen = new Set<string>();
+  const todo: PlanStep[] = [];
+  const open = existing
+    .filter((r) => !r.is_completed && isMaterial(r.activity_type))
+    .sort((a, b) =>
+      a.scheduled_date === b.scheduled_date
+        ? a.id - b.id
+        : a.scheduled_date < b.scheduled_date
+          ? -1
+          : 1
+    );
+  for (const r of open) {
+    const step = { topic: r.topic_name, type: r.activity_type, desc: r.description };
+    const key = stepKey(step.topic, step.type);
+    if (seen.has(key) || isDoneInPlan(step, doneKeys)) continue;
+    seen.add(key);
+    todo.push(step);
   }
+  return { todo, doneInCourse: [], startedTopics, ...rest };
+}
 
-  arkuszDays.forEach((d, i) => {
-    rows.push({
-      user_id: userId,
-      scheduled_date: ymd(d),
-      topic_name: 'Arkusz maturalny',
-      activity_type: 'arkusz',
-      description: `Rozwiąż arkusz maturalny #${i + 1} na czas.`,
-      is_completed: false,
-    });
-  });
+/** Ustawienia odczytane z istniejącego planu (nie trzymamy ich osobno w bazie). */
+export function settingsFromPlan(existing: StudyPlan[]): {
+  knownTopicIds: number[];
+  mode: PlanMode;
+  daysPerWeek: number;
+} {
+  const material = existing.filter((r) => isMaterial(r.activity_type));
+  const topics = new Set(material.map((r) => courseIdForTopic(r.topic_name)));
+  const kinds = new Set(material.map((r) => activityKind(r.activity_type)));
+  const mode: PlanMode =
+    !material.length || kinds.has('p4') || kinds.has('quiz')
+      ? 'full'
+      : kinds.has('p1') || kinds.has('p2')
+        ? 'short'
+        : 'rescue';
 
-  return rows;
+  // Dzień tygodnia liczy się, gdy plan korzysta z niego regularnie (pojedynczy
+  // start w niedzielę nie robi z planu siedmiodniowego).
+  const perWeekday = new Array(7).fill(0) as number[];
+  const dates = new Set(
+    existing
+      .filter((r) => r.activity_type !== 'rest')
+      .map((r) => r.scheduled_date)
+  );
+  for (const d of dates) perWeekday[new Date(d + 'T00:00:00').getDay()] += 1;
+  const max = Math.max(...perWeekday);
+  const used = perWeekday.filter((n) => n > 0 && n >= max * 0.25).length;
+  return {
+    knownTopicIds: STUDY_TOPICS.filter((t) => !topics.has(t.id)).map((t) => t.id),
+    mode,
+    daysPerWeek: dates.size >= 7 ? Math.min(6, Math.max(3, used)) : DEFAULT_DAYS_PER_WEEK,
+  };
 }
 
 // ---------------------------------------------------------------------------
-// Synchronizacja z postępem w kursie (user_levels + user_materialy).
+// Rozkład na dni
+// ---------------------------------------------------------------------------
+
+/**
+ * Dni od dziś (albo jutra) do dnia PRZED maturą. Finisz na arkusze to ostatnie
+ * 3 tygodnie, a przy krótszym starcie najwyżej 1/3 pozostałego czasu - dzięki
+ * temu materiał nigdy nie ląduje w jednym dniu.
+ */
+function partitionDays(daysPerWeek: number, startTomorrow: boolean) {
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  const exam = nextExamDate(start);
+  if (startTomorrow) start.setDate(start.getDate() + 1);
+
+  const days: Date[] = [];
+  for (const d = new Date(start); d < exam; d.setDate(d.getDate() + 1)) {
+    days.push(new Date(d));
+  }
+  const finish = Math.min(FINISH_DAYS, Math.floor(days.length / 3));
+  const before = days.slice(0, days.length - finish);
+  const weekdays = weekdaysFor(daysPerWeek);
+  return {
+    // Pierwszy dzień zawsze ma zadanie, nawet gdy wypada poza dniami nauki.
+    studyDays: before.filter((d, i) => i === 0 || weekdays.has(d.getDay())),
+    restDays: before.filter((d, i) => i > 0 && d.getDay() === 0),
+    paperDays: days
+      .slice(days.length - finish)
+      .filter((d) => weekdays.has(d.getDay())),
+  };
+}
+
+export type PlanLoad = {
+  steps: number;
+  studyDays: number;
+  perDay: number;
+};
+
+/** Obciążenie planu przed zapisaniem: kroki, dni nauki, kroki na dzień nauki. */
+export function planLoad(work: PlanWork, daysPerWeek: number): PlanLoad {
+  const { studyDays } = partitionDays(daysPerWeek, work.startTomorrow);
+  const steps = work.todo.length;
+  return {
+    steps,
+    studyDays: studyDays.length,
+    perDay: steps === 0 ? 0 : studyDays.length ? steps / studyDays.length : Infinity,
+  };
+}
+
+/** Najpełniejszy wariant, który da się zrealizować w dostępnym czasie. */
+export function recommendMode(loads: Record<PlanMode, PlanLoad>): PlanMode {
+  return (
+    PLAN_MODES.find((m) => loads[m.key].perDay <= LOAD_WARN_PER_DAY)?.key ?? 'rescue'
+  );
+}
+
+/**
+ * Wiersze planu: kroki równo na dni nauki, dni bez nowego materiału = powtórki,
+ * niedziele = wolne, finisz = pełne arkusze.
+ */
+export function generatePlanRows(
+  userId: string,
+  work: PlanWork,
+  daysPerWeek: number
+): PlanRow[] {
+  const { studyDays, restDays, paperDays } = partitionDays(
+    daysPerWeek,
+    work.startTomorrow
+  );
+  const rows: PlanRow[] = [];
+  const add = (
+    date: string,
+    topic_name: string,
+    activity_type: string,
+    description: string,
+    is_completed = false
+  ) =>
+    rows.push({
+      user_id: userId,
+      scheduled_date: date,
+      topic_name,
+      activity_type,
+      description,
+      is_completed,
+    });
+
+  // Postęp z kursu od razu widoczny w planie (jako wczorajszy, zrobiony).
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  for (const s of work.doneInCourse) add(ymd(yesterday), s.topic, s.type, s.desc, true);
+
+  const { todo } = work;
+  const byDay: PlanStep[][] = studyDays.map(() => []);
+  if (studyDays.length) {
+    todo.forEach((s, i) => {
+      byDay[Math.floor((i * studyDays.length) / todo.length)].push(s);
+    });
+  }
+  const started = [...work.startedTopics];
+  let reviewPtr = 0;
+  studyDays.forEach((d, i) => {
+    for (const s of byDay[i]) {
+      if (!started.includes(s.topic)) started.push(s.topic);
+      add(ymd(d), s.topic, s.type, s.desc);
+    }
+    if (!byDay[i].length && started.length) {
+      const topic = started[reviewPtr % started.length];
+      reviewPtr += 1;
+      add(
+        ymd(d),
+        topic,
+        'powtorka',
+        `Powtórka: ${topic} — wróć do zadań i sprawdź, ile pamiętasz.`
+      );
+    }
+  });
+
+  for (const d of restDays) {
+    add(ymd(d), 'Odpoczynek', 'rest', 'Dzień wolny 🌴 - naładuj baterie.');
+  }
+  paperDays.forEach((d, i) =>
+    add(
+      ymd(d),
+      'Arkusz maturalny',
+      'arkusz',
+      `Rozwiąż arkusz maturalny #${work.papersDone + i + 1} na czas.`
+    )
+  );
+  return rows;
+}
+
+/** Starsze plany miały ostatni arkusz w dniu matury - nie pokazujemy go. */
+export function isExamDayPaper(item: StudyPlan): boolean {
+  return (
+    !item.is_completed &&
+    activityKind(item.activity_type) === 'arkusz' &&
+    item.scheduled_date.endsWith('-05-19')
+  );
+}
+
+/** Dokąd prowadzi krok: panel działu, a bez dostępu - darmowa baza wiedzy. */
+export function stepHref(courseId: number, type: string, hasAccess: boolean): string {
+  if (hasAccess) return `/kurs/${courseId}`;
+  const slug = COURSES.find((c) => c.id === courseId)?.slug;
+  if (!slug) return `/kurs/${courseId}`;
+  const kind = activityKind(type);
+  if (kind === 'video' || kind === 'p1') return `/fizyka/${slug}`;
+  if (kind === 'p3' || kind === 'p4') return `/matura-z-fizyki/${slug}`;
+  return `/zadania-z-fizyki/${slug}`;
+}
+
+// ---------------------------------------------------------------------------
+// Synchronizacja z postępem w kursie (user_levels + user_materialy + quizy).
 // Kierunek: kurs -> planer (odhaczone w panelu działu = zrobione w planie).
 // ---------------------------------------------------------------------------
 
 export type CourseProgress = {
   levels: UserLevel[];
   materialy: UserMaterial[];
+  /** działy z ukończonym quizem */
+  quizzes: number[];
 };
 
 /** Czy krok planu jest już zaliczony w panelu kursu. */
-export function isDoneInCourse(item: StudyPlan, progress: CourseProgress): boolean {
+export function isDoneInCourse(
+  item: Pick<StudyPlan, 'topic_name' | 'activity_type'>,
+  progress: CourseProgress
+): boolean {
   const courseId = courseIdForTopic(item.topic_name);
   if (!courseId) return false;
   const kind = activityKind(item.activity_type);
@@ -388,5 +545,6 @@ export function isDoneInCourse(item: StudyPlan, progress: CourseProgress): boole
       (l) => l.course_id === courseId && l.poziom === poziom
     );
   }
+  if (kind === 'quiz') return progress.quizzes.includes(courseId);
   return false;
 }

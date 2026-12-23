@@ -283,10 +283,11 @@ export default function KursOdPodstawPage() {
                 </p>
                 <p>
                   Planer pokazuje dzienne obciążenie dla Twojej daty startu i ostrzega, gdy plan
-                  robi się nierealny. Ma trzy tryby: <strong>pełną ścieżkę</strong> (wszystkie
-                  kroki działu), <strong>tryb skrócony</strong> (bez arkuszy CKE i quizów) oraz{' '}
-                  <strong>tryb ratunkowy</strong> (lekcje wideo i autorskie zadania maturalne) -
-                  na sytuację, gdy do matury zostały tygodnie, a nie miesiące.
+                  robi się nierealny. Podajesz, ile dni w tygodniu chcesz się uczyć, a on poleca
+                  jeden z trzech wariantów: <strong>cały materiał</strong> (wszystkie kroki
+                  działu), <strong>najważniejsze</strong> (bez zadań CKE z działów i quizów) albo{' '}
+                  <strong>na ostatnią chwilę</strong> (lekcje wideo i autorskie zadania maturalne)
+                  - na sytuację, gdy do matury zostały tygodnie, a nie miesiące.
                 </p>
               </div>
             </section>
