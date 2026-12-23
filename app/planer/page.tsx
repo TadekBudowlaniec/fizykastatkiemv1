@@ -29,7 +29,7 @@ import type { StudyPlan } from '@/lib/types';
 import { AppHero } from '@/components/app/AppHero';
 import { PlanSetup } from '@/components/app/PlanSetup';
 import { Container } from '@/components/ui/Container';
-import { SqueezeForm } from '@/components/landing/SqueezeForm';
+import { PlanerIntro } from '@/components/app/PlanerIntro';
 import { IconArrow, IconCheck } from '@/components/app/CourseIcons';
 import { cn } from '@/lib/cn';
 import { plural } from '@/lib/plural';
@@ -196,27 +196,7 @@ export default function PlanerPage() {
 
   // --- Niezalogowany ---
   if (!loading && !user) {
-    return (
-      <AppHero
-        title="Twój planer nauki do matury 🧭"
-        subtitle="Podaj e-mail - wyślemy Ci magiczny link, który otworzy Twój spersonalizowany planer."
-        breadcrumb={[
-          { label: 'Start', href: '/' },
-          { label: 'Planer', href: '/planer' },
-        ]}
-      >
-        <div className="mt-7">
-          <SqueezeForm />
-        </div>
-        <p className="mt-4 text-sm text-slate-400">
-          Masz już konto?{' '}
-          <a href="/login" className="text-brand-300 underline">
-            Zaloguj się
-          </a>
-          .
-        </p>
-      </AppHero>
-    );
+    return <PlanerIntro examStr={examStr} daysLeft={daysLeft} />;
   }
 
   return (

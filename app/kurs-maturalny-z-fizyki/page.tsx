@@ -47,7 +47,7 @@ const faq: FaqItem[] = [
   },
   {
     q: 'Kiedy warto zapisać się na kurs maturalny z fizyki?',
-    a: `Najlepiej na początku klasy maturalnej, czyli we wrześniu lub październiku: wtedy wychodzi mniej niż jeden dział na dwa tygodnie. Zapis w styczniu nadal daje czas na całość, ale tempo rośnie do działu na tydzień. Po marcu kurs ma sens w trybie skróconym: planer wybiera działy z największą liczbą punktów na maturze i rezerwuje ostatnie tygodnie na arkusze. Matura z fizyki ${MATURA.year} odbędzie się ${MATURA.examDate}.`,
+    a: `Najlepiej na początku klasy maturalnej, czyli we wrześniu lub październiku: wtedy wychodzi mniej niż jeden dział na dwa tygodnie. Zapis w styczniu nadal daje czas na całość, ale tempo rośnie do działu na tydzień. Po marcu kurs ma sens w lżejszym wariancie: planer pomija działy, które już umiesz, rozkłada pozostałe według liczby przygotowanych w nich lekcji i materiałów, a ostatnie tygodnie zostawia na arkusze. Matura z fizyki ${MATURA.year} odbędzie się ${MATURA.examDate}.`,
   },
   {
     q: 'Ile kosztuje kurs maturalny z fizyki online?',
@@ -130,17 +130,17 @@ const timeline = [
   {
     when: 'Listopad do stycznia',
     title: 'Wciąż cały materiał',
-    text: 'Planer układa około jednego działu na tydzień. Zaczynasz od działów z największą liczbą punktów na maturze: mechaniki, elektryczności i termodynamiki.',
+    text: 'Planer układa około jednego działu na tydzień. Zaczynasz od mechaniki, bo korzystają z niej kolejne działy, a to, co już umiesz, pomijasz.',
   },
   {
     when: 'Luty i marzec',
-    title: 'Tryb skrócony',
-    text: 'Planer pomija działy, które zaznaczysz jako opanowane, i skupia się na tych, które dają najwięcej punktów. Ostatnie 3 tygodnie zostają na arkusze CKE.',
+    title: 'Lżejszy wariant',
+    text: 'Planer pomija działy, które zaznaczysz jako opanowane, i rozkłada resztę według liczby lekcji i materiałów w każdym z nich. Ostatnie 3 tygodnie zostają na arkusze CKE.',
   },
   {
     when: 'Kwiecień',
     title: 'Pojedyncze działy i arkusze',
-    text: `Zamiast całego kursu kup działy, które sprawiają Ci problem (${SINGLE_COURSE_PRICE} zł za dział), i rozwiązuj arkusze z bazy wiedzy. Gwarancja Dobrego Wyniku obejmuje zakupy do 30 dni przed egzaminem.`,
+    text: `Zamiast całego kursu kup działy, które sprawiają Ci problem (${SINGLE_COURSE_PRICE} zł za dział), i rozwiązuj arkusze CKE na czas. Gwarancja Dobrego Wyniku obejmuje zakupy do 30 dni przed egzaminem.`,
   },
 ];
 
