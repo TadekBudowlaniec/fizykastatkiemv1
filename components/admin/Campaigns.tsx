@@ -10,13 +10,23 @@ import { cn } from '@/lib/cn';
  * Backend: netlify/functions/admin-campaigns.js (wszystko po bramce is_admin).
  */
 
-type Campaign = { slug: string; subject: string; preheader: string; ctaLabel: string; ctaUrl: string };
+type Campaign = {
+  slug: string;
+  /** prospects = osoby bez kursu (sprzedaż), students = tylko kursanci (np. ocena kursu). */
+  audience?: 'prospects' | 'students';
+  subject: string;
+  preheader: string;
+  ctaLabel: string;
+  ctaUrl: string | null;
+};
 type RunStatus = 'scheduled' | 'queued' | 'running' | 'done' | 'failed' | 'cancelled';
 /** Powody pominięcia + wielkość puli. Stare zlecenia (sprzed kont) nie mają leads/accounts. */
 type Skipped = {
   total: number;
   leads?: number;
   accounts?: number;
+  students?: number;
+  optedOut?: number;
   alreadySent: number;
   buyers: number;
   unfinished: number;
@@ -48,7 +58,7 @@ type Overview = {
 };
 type Count = {
   willSend: number;
-  bySource: { lead: number; account: number };
+  bySource: { lead: number; account: number; student?: number };
   skipped: Skipped;
   sample: string[];
 };
@@ -217,6 +227,7 @@ export function Campaigns() {
   }, [slug, skipUnfinished, includeAccounts]);
 
   const campaign = data?.campaigns.find((c) => c.slug === slug) || null;
+  const forStudents = campaign?.audience === 'students';
   const openRun = data?.runs.find((r) => r.campaign === slug && OPEN.includes(r.status)) || null;
 
   async function run<T>(key: string, fn: () => Promise<T>, onOk?: (r: T) => void) {
@@ -342,6 +353,13 @@ export function Campaigns() {
           </p>
 
           <p className="mt-4 text-xs font-bold uppercase tracking-wider text-muted">Odbiorcy</p>
+          {forStudents ? (
+            <p className="mt-1 text-xs text-muted">
+              Ta kampania idzie <strong>tylko do kursantów</strong> z dostępem do kursu (bez adminów i bez osób
+              wypisanych z maili). Leady i konta bez kursu jej nie dostaną.
+            </p>
+          ) : (
+          <>
           <p className="mt-1 text-xs text-muted">
             Mail idzie tylko do osób bez dostępu do żadnego kursu. Kursanci z wykupionym dostępem są
             pomijani zawsze.
@@ -375,6 +393,8 @@ export function Campaigns() {
               </span>
             </span>
           </label>
+          </>
+          )}
 
           <div className="mt-4 flex flex-wrap gap-2">
             <button type="button" className={BTN_GHOST} disabled={!campaign || !!busy} onClick={doPreview}>
@@ -388,7 +408,26 @@ export function Campaigns() {
             </button>
           </div>
 
-          {count && (
+          {count && forStudents && (
+            <div className="mt-4 rounded-xl border border-line bg-cloud/40 p-3 text-sm">
+              <p className="text-ink">
+                Dostanie <strong>{count.willSend}</strong> {count.willSend === 1 ? 'kursant' : 'kursantów'}.
+              </p>
+              <ul className="mt-1 text-xs text-muted">
+                <li>Pula: {count.skipped.students ?? 0} kursantów z dostępem</li>
+                <li>Pominięci wypisani z maili: {count.skipped.optedOut ?? 0}</li>
+                <li>Już dostali tę kampanię: {count.skipped.alreadySent}</li>
+              </ul>
+              {count.sample.length > 0 && (
+                <p className="mt-1 break-all text-xs text-muted">
+                  Np. {count.sample.join(', ')}
+                  {count.willSend > count.sample.length ? '…' : ''}
+                </p>
+              )}
+            </div>
+          )}
+
+          {count && !forStudents && (
             <div className="mt-4 rounded-xl border border-line bg-cloud/40 p-3 text-sm">
               <p className="text-ink">
                 Dostanie <strong>{count.willSend}</strong> {count.willSend === 1 ? 'osoba' : 'osób'}:{' '}
@@ -557,12 +596,11 @@ export function Campaigns() {
                   <p className="mt-1 text-xs text-muted">
                     Wysłano {r.sent}, błędów {r.failed}
                     {r.remaining > 0 ? `, zostało ${r.remaining}` : ''}
-                    {r.skipped && r.skipped.leads !== undefined
-                      ? ` · pula: leady ${r.skipped.leads}, konta bez kursu ${r.skipped.accounts ?? 0}`
-                      : ''}
-                    {r.skipped
-                      ? ` · pominięto: kursanci ${r.skipped.buyers}, już mieli ${r.skipped.alreadySent}, w sekwencji ${r.skipped.unfinished}`
-                      : ''}
+                    {r.skipped && r.skipped.students !== undefined
+                      ? ` · pula: kursanci ${r.skipped.students} · pominięto: wypisani ${r.skipped.optedOut ?? 0}, już mieli ${r.skipped.alreadySent}`
+                      : r.skipped
+                        ? `${r.skipped.leads !== undefined ? ` · pula: leady ${r.skipped.leads}, konta bez kursu ${r.skipped.accounts ?? 0}` : ''} · pominięto: kursanci ${r.skipped.buyers}, już mieli ${r.skipped.alreadySent}, w sekwencji ${r.skipped.unfinished}`
+                        : ''}
                     {r.finished_at ? ` · zakończono ${fmt(r.finished_at)}` : ''}
                   </p>
                 )}

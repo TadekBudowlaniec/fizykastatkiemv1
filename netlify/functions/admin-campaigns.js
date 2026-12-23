@@ -92,7 +92,14 @@ exports.handler = async (event) => {
             return json(200, {
                 campaigns: CAMPAIGNS.map((c) => {
                     const e = prepareCampaignEmail(c.slug);
-                    return { slug: c.slug, subject: e.subject, preheader: e.preheader, ctaLabel: e.cta.label, ctaUrl: e.cta.url };
+                    return {
+                        slug: c.slug,
+                        audience: c.audience === 'students' ? 'students' : 'prospects',
+                        subject: e.subject,
+                        preheader: e.preheader,
+                        ctaLabel: e.cta ? e.cta.label : 'Ocena 1-5 gwiazdek',
+                        ctaUrl: e.cta ? e.cta.url : null,
+                    };
                 }),
                 runs,
                 daysToMatura: daysToMatura(),
@@ -136,6 +143,7 @@ exports.handler = async (event) => {
                 bySource: {
                     lead: recipients.filter((r) => r.source === 'lead').length,
                     account: recipients.filter((r) => r.source === 'account').length,
+                    student: recipients.filter((r) => r.source === 'student').length,
                 },
                 skipped: stats,
                 sample: recipients.slice(0, 5).map((r) => r.email),

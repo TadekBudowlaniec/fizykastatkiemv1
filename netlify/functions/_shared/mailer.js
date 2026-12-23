@@ -153,6 +153,31 @@ const CAMPAIGNS = [
             'PS Odpowiedz po prostu na tego maila. Odpowiedzi trafiają prosto do mnie.',
         ],
     },
+    {
+        // Prośba o ocenę kursu. audience 'students' = TYLKO kursanci z dostępem
+        // (odwrotnie niż kampanie sprzedażowe, patrz resolveRecipients w campaign.js).
+        // rating zamiast cta: w mailu 5 gwiazdek, każda prowadzi na /ocena/, gdzie
+        // kursant zatwierdza ocenę i dopisuje, co poprawić (zapis: feedback.js).
+        slug: 'ocena-kursu-2026-12',
+        audience: 'students',
+        subject: 'Jak oceniasz kurs? Wystarczy jedno kliknięcie',
+        preheader: 'Kliknij od 1 do 5 gwiazdek i napisz, co mam poprawić.',
+        paragraphs: [
+            'Cześć!',
+            'Piszę, bo masz dostęp do kursu na FizykaStatkiem, a ja chcę go jeszcze poprawić przed maturą 2027. Do egzaminu zostało {{dni}} dni, więc to dobry moment.',
+            'Mam jedną prośbę: **oceń kurs od 1 do 5 gwiazdek**. Kliknij gwiazdkę poniżej, a otworzy się krótka strona, na której możesz dopisać, **co poprawić, czego brakuje albo co nie działa**.',
+            'Liczy się szczera ocena, także niska. Każdy komentarz czytam sam, a rzeczy zgłaszane najczęściej poprawiam w pierwszej kolejności.',
+        ],
+        rating: {
+            question: 'Jak oceniasz kurs FizykaStatkiem?',
+            low: '1 = słabo',
+            high: '5 = świetnie',
+        },
+        outro: [
+            'Dzięki, że płyniesz ze mną,\n**Czarek**\nFizykaStatkiem',
+            'PS Wolisz napisać więcej? Po prostu odpowiedz na tego maila. Odpowiedzi trafiają prosto do mnie.',
+        ],
+    },
 ];
 
 function getCampaign(slug) {
@@ -188,6 +213,44 @@ function verifyUnsubToken(token) {
 
 function unsubUrl(email) {
     return `${FRONTEND_URL}/.netlify/functions/unsubscribe?t=${encodeURIComponent(unsubToken(email))}`;
+}
+
+// ── Ocena kursu (link z gwiazdki w mailu) ────────────────────────────────────
+// Token = base64url(email).base64url(slug).hmacSHA256('feedback:' + slug + ':' + email).
+// Inny prefiks niż wypis, więc tokenu z linku „wypisz się" nie da się użyć do
+// oceny (i odwrotnie). Ocenić można tylko kampanię, do której token był wydany.
+function feedbackSig(email, slug) {
+    return crypto.createHmac('sha256', UNSUB_SECRET).update(`feedback:${slug}:${email}`).digest('base64url');
+}
+
+function feedbackToken(email, slug) {
+    const e = String(email).trim().toLowerCase();
+    const s = String(slug);
+    return `${Buffer.from(e).toString('base64url')}.${Buffer.from(s).toString('base64url')}.${feedbackSig(e, s)}`;
+}
+
+// Zwraca { email, campaign } albo null.
+function verifyFeedbackToken(token) {
+    if (!UNSUB_SECRET || !token || typeof token !== 'string') return null;
+    const parts = token.split('.');
+    if (parts.length !== 3) return null;
+    let email;
+    let slug;
+    try {
+        email = Buffer.from(parts[0], 'base64url').toString('utf8').trim().toLowerCase();
+        slug = Buffer.from(parts[1], 'base64url').toString('utf8');
+    } catch {
+        return null;
+    }
+    if (!email || !getCampaign(slug)) return null;
+    const a = Buffer.from(parts[2] || '');
+    const c = Buffer.from(feedbackSig(email, slug));
+    if (a.length !== c.length || !crypto.timingSafeEqual(a, c)) return null;
+    return { email, campaign: slug };
+}
+
+function feedbackUrl(email, slug, stars) {
+    return `${FRONTEND_URL}/ocena/?t=${encodeURIComponent(feedbackToken(email, slug))}&s=${stars}`;
 }
 
 // ── Render ───────────────────────────────────────────────────────────────────
@@ -240,7 +303,7 @@ function materialize(def, now = Date.now()) {
         preheader: f(def.preheader),
         paragraphs: def.paragraphs.map(f),
         outro: (def.outro || []).map(f),
-        cta: { ...def.cta, label: f(def.cta.label) },
+        cta: def.cta ? { ...def.cta, label: f(def.cta.label) } : null,
     };
 }
 
@@ -249,23 +312,52 @@ function materialize(def, now = Date.now()) {
 const REASON = {
     lead: 'Dostajesz tego maila, bo Twój adres został zapisany przy pobieraniu planera nauki na fizykastatkiem.pl.',
     account: 'Dostajesz tego maila, bo masz konto na fizykastatkiem.pl.',
+    student: 'Dostajesz tego maila, bo masz dostęp do kursu na fizykastatkiem.pl.',
 };
 const reasonFor = (source) => REASON[source] || REASON.lead;
+// Kampania tylko do kursantów zawsze ma stopkę „masz dostęp do kursu" (także w
+// podglądzie i teście z panelu, które nie znają źródła adresu).
+const sourceFor = (email, source) => (email && email.audience === 'students' ? 'student' : source);
 
-// Lekki, „ludzki" HTML: systemowy font, czarny tekst, jeden przycisk CTA.
-function buildHtml(email, unsub, source) {
-    const ctaUrl = ctaWithUtm(email.cta.url, email.utm.campaign, email.utm.content);
+// Blok gwiazdek (kampanie z `rating`): 5 osobnych linków, tabela zamiast flexa,
+// bo klienci pocztowi (Outlook, Gmail) różnie renderują CSS.
+function ratingHtml(email, recipientEmail) {
+    const cells = [1, 2, 3, 4, 5]
+        .map((n) => {
+            const url = feedbackUrl(recipientEmail, email.slug, n);
+            return (
+                `<td align="center" style="padding:0 3px">` +
+                `<a href="${esc(url)}" title="${n} na 5" style="display:block;text-decoration:none;color:#f5a623;` +
+                `font-size:38px;line-height:44px">&#9733;</a>` +
+                `<a href="${esc(url)}" style="display:block;text-decoration:none;color:#6b6b76;font-size:13px;font-weight:700">${n}</a>` +
+                `</td>`
+            );
+        })
+        .join('');
+    return (
+        `<div style="margin:26px 0;padding:18px 12px;border:1px solid #ececf1;border-radius:16px;text-align:center">` +
+        `<p style="margin:0 0 10px;font-weight:700">${esc(email.rating.question)}</p>` +
+        `<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:0 auto"><tr>${cells}</tr></table>` +
+        `<p style="margin:8px 0 0;font-size:12px;color:#9a9aa5">${esc(email.rating.low)} &middot; ${esc(email.rating.high)}</p>` +
+        `</div>`
+    );
+}
+
+// Lekki, „ludzki" HTML: systemowy font, czarny tekst, jeden przycisk CTA
+// (albo blok gwiazdek, gdy kampania ma `rating`).
+function buildHtml(email, unsub, source, recipientEmail) {
     const paras = email.paragraphs
         .map((p) => `<p style="margin:0 0 16px">${inlineHtml(p)}</p>`)
         .join('\n');
     const outro = (email.outro || [])
         .map((p) => `<p style="margin:0 0 16px">${inlineHtml(p).replace(/\n/g, '<br>')}</p>`)
         .join('\n');
-    const cta =
-        `<p style="margin:26px 0">` +
-        `<a href="${esc(ctaUrl)}" style="display:inline-block;background:#6b4df6;color:#ffffff;` +
-        `text-decoration:none;font-weight:700;font-size:16px;padding:13px 24px;border-radius:9999px">` +
-        `${esc(email.cta.label)} &rarr;</a></p>`;
+    const cta = email.rating
+        ? ratingHtml(email, recipientEmail)
+        : `<p style="margin:26px 0">` +
+          `<a href="${esc(ctaWithUtm(email.cta.url, email.utm.campaign, email.utm.content))}" style="display:inline-block;background:#6b4df6;color:#ffffff;` +
+          `text-decoration:none;font-weight:700;font-size:16px;padding:13px 24px;border-radius:9999px">` +
+          `${esc(email.cta.label)} &rarr;</a></p>`;
 
     return `<!doctype html>
 <html lang="pl"><head><meta charset="utf-8">
@@ -284,11 +376,16 @@ Nie chcesz więcej wiadomości? <a href="${esc(unsub)}" style="color:#9a9aa5">Wy
 </body></html>`;
 }
 
-function buildText(email, unsub, source) {
-    const ctaUrl = ctaWithUtm(email.cta.url, email.utm.campaign, email.utm.content);
+function buildText(email, unsub, source, recipientEmail) {
+    const action = email.rating
+        ? [
+              `${email.rating.question} (${email.rating.low}, ${email.rating.high})`,
+              ...[5, 4, 3, 2, 1].map((n) => `${'★'.repeat(n)} (${n}): ${feedbackUrl(recipientEmail, email.slug, n)}`),
+          ].join('\n')
+        : `${email.cta.label}: ${ctaWithUtm(email.cta.url, email.utm.campaign, email.utm.content)}`;
     const parts = [
         ...email.paragraphs.map(inlineText),
-        `${email.cta.label}: ${ctaUrl}`,
+        action,
         ...(email.outro || []).map(inlineText),
         '',
         '---',
@@ -314,8 +411,13 @@ function prepareCampaignEmail(slug, now = Date.now()) {
 // Podgląd (HTML + text + temat) bez wysyłki. Do test-sequence / send-campaign.
 // source: 'lead' (domyślnie) | 'account' - patrz REASON.
 function renderEmail(email, recipientEmail, source = 'lead') {
+    source = sourceFor(email, source);
     const unsub = unsubUrl(recipientEmail);
-    return { subject: email.subject, html: buildHtml(email, unsub, source), text: buildText(email, unsub, source) };
+    return {
+        subject: email.subject,
+        html: buildHtml(email, unsub, source, recipientEmail),
+        text: buildText(email, unsub, source, recipientEmail),
+    };
 }
 
 // ── Wysyłka przez Resend ─────────────────────────────────────────────────────
@@ -334,6 +436,7 @@ async function sendCampaignEmail(recipientEmail, slug, source = 'lead') {
 
 async function sendEmail(recipientEmail, email, source = 'lead') {
     if (!RESEND_API_KEY) return { ok: false, error: 'RESEND_API_KEY missing' };
+    source = sourceFor(email, source);
 
     const unsub = unsubUrl(recipientEmail);
     const body = {
@@ -341,8 +444,8 @@ async function sendEmail(recipientEmail, email, source = 'lead') {
         to: [recipientEmail],
         reply_to: REPLY_TO,
         subject: email.subject,
-        html: buildHtml(email, unsub, source),
-        text: buildText(email, unsub, source),
+        html: buildHtml(email, unsub, source, recipientEmail),
+        text: buildText(email, unsub, source, recipientEmail),
         headers: {
             'List-Unsubscribe': `<${unsub}>`,
             'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
@@ -382,4 +485,7 @@ module.exports = {
     unsubToken,
     verifyUnsubToken,
     unsubUrl,
+    feedbackToken,
+    verifyFeedbackToken,
+    feedbackUrl,
 };

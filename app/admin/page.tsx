@@ -9,6 +9,7 @@ import { cn } from '@/lib/cn';
 import { PushSettings, isStandaloneApp } from '@/components/admin/PushSettings';
 import { StudentProgress } from '@/components/admin/StudentProgress';
 import { Campaigns } from '@/components/admin/Campaigns';
+import { Feedback } from '@/components/admin/Feedback';
 import { postAdmin } from '@/components/admin/adminApi';
 
 type AdminUser = {
@@ -198,7 +199,8 @@ type IconName =
   | 'check'
   | 'send'
   | 'search'
-  | 'bell';
+  | 'bell'
+  | 'star';
 function Icon({ name, className = 'h-5 w-5' }: { name: IconName; className?: string }) {
   const p: Record<IconName, React.ReactNode> = {
     overview: (
@@ -262,6 +264,11 @@ function Icon({ name, className = 'h-5 w-5' }: { name: IconName; className?: str
       <>
         <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
         <path d="M13.7 21a2 2 0 0 1-3.4 0" />
+      </>
+    ),
+    star: (
+      <>
+        <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z" />
       </>
     ),
   };
@@ -456,6 +463,7 @@ const NAV: { id: string; label: string; short: string; icon: IconName }[] = [
   { id: 'kursanci', label: 'Kursanci', short: 'Kursanci', icon: 'students' },
   { id: 'mailing', label: 'Sekwencja mailowa', short: 'Mailing', icon: 'mail' },
   { id: 'kampanie', label: 'Kampanie', short: 'Kampanie', icon: 'send' },
+  { id: 'oceny', label: 'Oceny kursu', short: 'Oceny', icon: 'star' },
   { id: 'powiadomienia', label: 'Powiadomienia', short: 'Push', icon: 'bell' },
 ];
 
@@ -1389,6 +1397,16 @@ export default function AdminPage() {
                 Jednorazowe maile do całej bazy leadów: podgląd, test, wysyłka teraz albo na zaplanowaną godzinę.
               </p>
               <Campaigns />
+            </div>
+
+            {/* Oceny kursu (kampania z prośbą o ocenę, tabela course_feedback) */}
+            <div id="oceny" className={SECTION}>
+              <h2 className="text-xl font-extrabold tracking-tight text-ink">Oceny kursu</h2>
+              <p className="mt-1 text-sm text-muted">
+                Gwiazdki i komentarze kursantów z maila z prośbą o ocenę. Zapisują się po kliknięciu „Wyślij
+                ocenę” na stronie /ocena/.
+              </p>
+              <Feedback />
             </div>
 
             {/* Powiadomienia (panel jako aplikacja na telefonie) */}
