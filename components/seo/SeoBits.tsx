@@ -297,9 +297,16 @@ export function QuickSheet({
   );
 }
 
-export function ProblemCard({ p, n }: { p: Problem; n?: number }) {
+/** Zadanie z rozwiązaniem ukrytym pod przyciskiem (treść zostaje w HTML, więc widzą ją też wyszukiwarki). */
+export function ProblemCard({ p, n, source }: { p: Problem; n?: number; source?: string }) {
+  const hasSolution = p.steps?.length > 0 || !!p.answer;
   return (
-    <article className="rounded-2xl border border-line bg-white p-6 shadow-soft">
+    <article className="rounded-2xl border border-line bg-white p-5 shadow-soft sm:p-6">
+      {source && (
+        <p className="mb-2 inline-block rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-700">
+          {source}
+        </p>
+      )}
       <h3 className="flex items-center gap-2 text-lg font-extrabold text-ink">
         {n != null && (
           <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-brand-500 text-sm text-white">
@@ -308,23 +315,34 @@ export function ProblemCard({ p, n }: { p: Problem; n?: number }) {
         )}
         {p.title}
       </h3>
-      <p className="mt-2 text-slate">{p.tresc}</p>
-      {p.steps?.length > 0 && (
-        <ol className="mt-4 space-y-2">
-          {p.steps.map((s, i) => (
-            <li key={i} className="flex gap-3">
-              <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-brand-50 text-xs font-bold text-brand-600">
-                {i + 1}
-              </span>
-              <MathContent html={s} className="prose-fs flex-1" />
-            </li>
-          ))}
-        </ol>
-      )}
-      {p.answer && (
-        <div className="mt-4 rounded-xl bg-brand-50 p-4 text-sm font-semibold text-brand-800">
-          <MathContent html={p.answer} className="prose-fs" />
-        </div>
+      <MathContent html={p.tresc} className="mt-2" />
+      {hasSolution && (
+        <details className="group mt-4 [&_summary::-webkit-details-marker]:hidden">
+          <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full bg-brand-50 px-5 py-2.5 text-sm font-bold text-brand-700 ring-1 ring-brand-100 transition hover:bg-brand-100">
+            <span className="group-open:hidden">Pokaż rozwiązanie</span>
+            <span className="hidden group-open:inline">Ukryj rozwiązanie</span>
+            <span aria-hidden className="transition-transform group-open:rotate-180">
+              ▾
+            </span>
+          </summary>
+          {p.steps?.length > 0 && (
+            <ol className="mt-4 space-y-2">
+              {p.steps.map((s, i) => (
+                <li key={i} className="flex gap-3">
+                  <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-brand-50 text-xs font-bold text-brand-600">
+                    {i + 1}
+                  </span>
+                  <MathContent html={s} className="prose-fs min-w-0 flex-1 overflow-x-auto overflow-y-hidden" />
+                </li>
+              ))}
+            </ol>
+          )}
+          {p.answer && (
+            <div className="mt-4 rounded-xl bg-brand-50 p-4 text-sm font-semibold text-brand-800">
+              <MathContent html={p.answer} className="prose-fs" />
+            </div>
+          )}
+        </details>
       )}
     </article>
   );

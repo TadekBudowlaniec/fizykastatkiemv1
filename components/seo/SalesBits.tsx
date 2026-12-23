@@ -281,8 +281,8 @@ export function MaturaPath({ slug, name }: { slug: string; name: string }) {
         🎯
       </span>
       <span className="flex-1 text-sm text-slate sm:text-base">
-        <strong className="text-ink">Zdajesz maturę z fizyki?</strong> Zobacz, jak {name.toLowerCase()} pojawia
-        się na egzaminie: typowe zadania CKE i strategia.
+        <strong className="text-ink">Zdajesz maturę z fizyki?</strong> {name}: wymagania,
+        zadania z arkuszy CKE i strategia na egzamin.
       </span>
       <span className="font-semibold text-brand-600 group-hover:text-magenta-600" aria-hidden>
         →

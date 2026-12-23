@@ -159,7 +159,7 @@ export default async function ZadaniaSub({ params }: Params) {
                   : Math.min(1, (s.problems?.length ?? 1) - 1)) ? (
                   <TopicOffer
                     slug={t.slug}
-                    heading={`Utknąłeś na zadaniu? Zobacz ${t.dopelniacz} wytłumaczone na wideo`}
+                    heading="Utknąłeś na zadaniu? Zobacz ten dział wytłumaczony na wideo"
                     lead="Rozwiązanie na kartce nie zawsze wystarcza. W dziale kursu każdy typ zadania przerabiasz krok po kroku na wideo, a potem ćwiczysz na zadaniach typu CKE."
                   />
                 ) : null}

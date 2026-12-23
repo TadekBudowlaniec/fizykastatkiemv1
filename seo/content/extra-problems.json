@@ -1,0 +1,1646 @@
+{
+  "kinematyka/ruch-jednostajnie-przyspieszony": [
+    {
+      "title": "Prędkość po przebyciu drogi",
+      "tresc": "Motocykl jadący z prędkością 10 m/s zaczyna przyspieszać z przyspieszeniem 2 m/s². Jaką prędkość osiągnie po przejechaniu 75 m?",
+      "steps": [
+        "Nie znamy czasu, więc sięgamy po wzór bez czasu: \\( v^2 = v_0^2 + 2as \\).",
+        "Podstawiamy: \\( v^2 = 10^2 + 2 \\cdot 2 \\cdot 75 = 400 \\).",
+        "Pierwiastkujemy: \\( v = 20\\,\\mathrm{m/s} \\)."
+      ],
+      "answer": "Motocykl osiągnie prędkość 20 m/s."
+    },
+    {
+      "title": "Droga w piątej sekundzie",
+      "tresc": "Ciało rusza z miejsca z przyspieszeniem 4 m/s². Jaką drogę przebędzie w samej piątej sekundzie ruchu?",
+      "steps": [
+        "Piąta sekunda to czas od \\( t = 4\\,\\mathrm{s} \\) do \\( t = 5\\,\\mathrm{s} \\), więc odejmujemy drogi.",
+        "Droga po 5 s: \\( s_5 = \\frac{4 \\cdot 5^2}{2} = 50\\,\\mathrm{m} \\).",
+        "Droga po 4 s: \\( s_4 = \\frac{4 \\cdot 4^2}{2} = 32\\,\\mathrm{m} \\).",
+        "Różnica: \\( \\Delta s = 50 - 32 = 18\\,\\mathrm{m} \\)."
+      ],
+      "answer": "W piątej sekundzie ciało przebędzie 18 m."
+    }
+  ],
+  "kinematyka/spadek-swobodny": [
+    {
+      "title": "Prędkość w połowie wysokości",
+      "tresc": "Kamień spada swobodnie z wysokości 40 m. Jaką ma prędkość, gdy jest w połowie wysokości? Przyjmij g = 10 m/s².",
+      "steps": [
+        "Do połowy wysokości kamień przebywa drogę \\( s = 20\\,\\mathrm{m} \\).",
+        "Wzór bez czasu dla \\( v_0 = 0 \\): \\( v = \\sqrt{2gs} \\).",
+        "Podstawiamy: \\( v = \\sqrt{2 \\cdot 10 \\cdot 20} = 20\\,\\mathrm{m/s} \\)."
+      ],
+      "answer": "W połowie wysokości prędkość wynosi 20 m/s."
+    },
+    {
+      "title": "Dwa kamienie, jeden po drugim",
+      "tresc": "Z wysokiej wieży puszczono kamień, a po 1 s z tego samego miejsca drugi. Jaka jest odległość między kamieniami 3 s po puszczeniu pierwszego? Przyjmij g = 10 m/s².",
+      "steps": [
+        "Pierwszy kamień spada 3 s: \\( s_1 = \\frac{10 \\cdot 3^2}{2} = 45\\,\\mathrm{m} \\).",
+        "Drugi spada 2 s: \\( s_2 = \\frac{10 \\cdot 2^2}{2} = 20\\,\\mathrm{m} \\).",
+        "Odległość: \\( 45 - 20 = 25\\,\\mathrm{m} \\). Rośnie z czasem, bo pierwszy kamień jest cały czas szybszy o 10 m/s."
+      ],
+      "answer": "Kamienie dzieli 25 m."
+    }
+  ],
+  "kinematyka/rzut-poziomy": [
+    {
+      "title": "Kąt uderzenia o ziemię",
+      "tresc": "Piłkę rzucono poziomo z prędkością 10 m/s z wysokości 5 m. Pod jakim kątem do poziomu uderzy w ziemię? Przyjmij g = 10 m/s².",
+      "steps": [
+        "Czas lotu: \\( t = \\sqrt{\\frac{2 \\cdot 5}{10}} = 1\\,\\mathrm{s} \\).",
+        "Składowa pionowa przy ziemi: \\( v_y = gt = 10\\,\\mathrm{m/s} \\), pozioma się nie zmienia: \\( v_x = 10\\,\\mathrm{m/s} \\).",
+        "Tangens kąta: \\( \\tan\\alpha = \\frac{v_y}{v_x} = 1 \\), więc \\( \\alpha = 45^\\circ \\)."
+      ],
+      "answer": "Piłka uderzy w ziemię pod kątem 45° do poziomu."
+    },
+    {
+      "title": "Prędkość początkowa z zasięgu",
+      "tresc": "Kulka stoczyła się poziomo ze stołu o wysokości 0,8 m i upadła 1,2 m od jego krawędzi (mierząc w poziomie). Z jaką prędkością opuściła stół? Przyjmij g = 10 m/s².",
+      "steps": [
+        "Czas spadania zależy tylko od wysokości: \\( t = \\sqrt{\\frac{2 \\cdot 0{,}8}{10}} = 0{,}4\\,\\mathrm{s} \\).",
+        "W poziomie ruch jest jednostajny: \\( v_0 = \\frac{z}{t} = \\frac{1{,}2}{0{,}4} = 3\\,\\mathrm{m/s} \\)."
+      ],
+      "answer": "Kulka opuściła stół z prędkością 3 m/s."
+    }
+  ],
+  "dynamika/druga-zasada-dynamiki": [
+    {
+      "title": "Dwa klocki połączone nicią",
+      "tresc": "Na gładkim stole leżą klocki 2 kg i 3 kg połączone lekką nicią. Lżejszy ciągniemy poziomo siłą 20 N. Oblicz przyspieszenie układu i naciąg nici. Tarcie pomijamy.",
+      "steps": [
+        "Klocki poruszają się razem: \\( a = \\frac{F}{m_1 + m_2} = \\frac{20}{5} = 4\\,\\mathrm{m/s^2} \\).",
+        "Cięższy klocek ciągnie tylko nić, więc \\( N = m_2 a = 3 \\cdot 4 = 12\\,\\mathrm{N} \\).",
+        "Sprawdzenie dla lżejszego: \\( 20 - 12 = 8 = 2 \\cdot 4 \\). Zgadza się."
+      ],
+      "answer": "Przyspieszenie wynosi 4 m/s², a naciąg nici 12 N."
+    },
+    {
+      "title": "Waga w windzie",
+      "tresc": "Człowiek o masie 60 kg stoi na wadze w windzie, która rusza w górę z przyspieszeniem 2 m/s². Jaką siłą naciska na wagę? Przyjmij g = 10 m/s².",
+      "steps": [
+        "Na człowieka działa ciężar w dół i siła reakcji wagi w górę: \\( N - mg = ma \\).",
+        "Stąd \\( N = m(g + a) = 60 \\cdot (10 + 2) = 720\\,\\mathrm{N} \\).",
+        "To więcej niż ciężar 600 N, dlatego waga pokaże „72 kg”."
+      ],
+      "answer": "Człowiek naciska na wagę siłą 720 N."
+    }
+  ],
+  "dynamika/rownia-pochyla": [
+    {
+      "title": "Siła potrzebna do wciągania",
+      "tresc": "Skrzynię o masie 20 kg wciągamy ze stałą prędkością po równi o kącie 30°. Współczynnik tarcia wynosi 0,25. Jaką siłą równoległą do równi trzeba ciągnąć? Przyjmij g = 10 m/s².",
+      "steps": [
+        "Stała prędkość oznacza równowagę sił: \\( F = mg\\sin\\alpha + \\mu mg\\cos\\alpha \\).",
+        "Składowa ciężaru: \\( 20 \\cdot 10 \\cdot 0{,}5 = 100\\,\\mathrm{N} \\).",
+        "Tarcie: \\( 0{,}25 \\cdot 20 \\cdot 10 \\cdot 0{,}866 \\approx 43\\,\\mathrm{N} \\).",
+        "Razem: \\( F \\approx 143\\,\\mathrm{N} \\)."
+      ],
+      "answer": "Trzeba ciągnąć siłą około 143 N."
+    },
+    {
+      "title": "Kiedy klocek zacznie się zsuwać",
+      "tresc": "Klocek leży na desce, którą powoli podnosimy. Zaczyna się zsuwać przy kącie 35°. Oblicz współczynnik tarcia statycznego.",
+      "steps": [
+        "Tuż przed ruszeniem siła zsuwająca równa się maksymalnemu tarciu: \\( mg\\sin\\alpha = \\mu mg\\cos\\alpha \\).",
+        "Masa i \\( g \\) się skracają: \\( \\mu = \\tan\\alpha \\).",
+        "\\( \\mu = \\tan 35^\\circ \\approx 0{,}70 \\)."
+      ],
+      "answer": "Współczynnik tarcia statycznego wynosi około 0,70."
+    }
+  ],
+  "dynamika/tarcie": [
+    {
+      "title": "Ruch jednostajny skrzyni",
+      "tresc": "Skrzynia o masie 30 kg przesuwa się po podłodze ze stałą prędkością, gdy pchamy ją poziomo siłą 90 N. Oblicz współczynnik tarcia kinetycznego. Przyjmij g = 10 m/s².",
+      "steps": [
+        "Stała prędkość oznacza, że tarcie równoważy siłę pchania: \\( T = 90\\,\\mathrm{N} \\).",
+        "Nacisk na poziomej podłodze: \\( N = mg = 300\\,\\mathrm{N} \\).",
+        "\\( \\mu = \\frac{T}{N} = \\frac{90}{300} = 0{,}3 \\)."
+      ],
+      "answer": "Współczynnik tarcia wynosi 0,3."
+    },
+    {
+      "title": "Klocek dociśnięty do ściany",
+      "tresc": "Klocek o masie 1,5 kg dociskamy poziomo do pionowej ściany. Współczynnik tarcia statycznego wynosi 0,5. Jaką najmniejszą siłą trzeba dociskać, żeby klocek nie spadł? Przyjmij g = 10 m/s².",
+      "steps": [
+        "W pionie tarcie musi zrównoważyć ciężar: \\( T = mg = 15\\,\\mathrm{N} \\).",
+        "Naciskiem na ścianę jest siła, którą dociskamy: \\( T \\le \\mu F \\).",
+        "Stąd \\( F \\ge \\frac{mg}{\\mu} = \\frac{15}{0{,}5} = 30\\,\\mathrm{N} \\)."
+      ],
+      "answer": "Trzeba dociskać siłą co najmniej 30 N."
+    }
+  ],
+  "dynamika/sila-dosrodkowa": [
+    {
+      "title": "Samochód na wypukłym moście",
+      "tresc": "Samochód o masie 1200 kg przejeżdża przez szczyt wypukłego mostu o promieniu krzywizny 40 m z prędkością 10 m/s. Jaką siłą naciska na most w najwyższym punkcie? Przyjmij g = 10 m/s².",
+      "steps": [
+        "Do środka okręgu, czyli w dół, działa ciężar, a w górę reakcja mostu: \\( mg - N = \\frac{mv^2}{r} \\).",
+        "Siła dośrodkowa: \\( \\frac{1200 \\cdot 10^2}{40} = 3000\\,\\mathrm{N} \\).",
+        "Nacisk: \\( N = 12000 - 3000 = 9000\\,\\mathrm{N} \\)."
+      ],
+      "answer": "Samochód naciska na most siłą 9000 N, czyli mniejszą od swojego ciężaru."
+    },
+    {
+      "title": "Najmniejsza prędkość w pętli",
+      "tresc": "Wózek przejeżdża przez pionową pętlę o promieniu 2,5 m. Jaką najmniejszą prędkość musi mieć w najwyższym punkcie, żeby nie odpaść od toru? Przyjmij g = 10 m/s².",
+      "steps": [
+        "W granicznym przypadku tor już nie naciska na wózek i siłą dośrodkową jest sam ciężar: \\( mg = \\frac{mv^2}{r} \\).",
+        "Masa się skraca: \\( v = \\sqrt{gr} \\).",
+        "\\( v = \\sqrt{10 \\cdot 2{,}5} = 5\\,\\mathrm{m/s} \\)."
+      ],
+      "answer": "Wózek musi mieć w najwyższym punkcie co najmniej 5 m/s."
+    }
+  ],
+  "praca-moc-energia/praca-mechaniczna": [
+    {
+      "title": "Praca z wykresu siły",
+      "tresc": "Siła działająca na wózek zgodnie z kierunkiem ruchu rośnie równomiernie od 0 do 40 N na drodze 6 m. Oblicz jej pracę.",
+      "steps": [
+        "Siła się zmienia, więc nie wolno użyć wprost \\( W = Fs \\). Praca to pole pod wykresem \\( F(s) \\).",
+        "Pole trójkąta: \\( W = \\frac{1}{2} \\cdot 40 \\cdot 6 = 120\\,\\mathrm{J} \\)."
+      ],
+      "answer": "Siła wykona pracę 120 J."
+    },
+    {
+      "title": "Praca siły tarcia",
+      "tresc": "Sanki o masie 25 kg ciągnięto po poziomym śniegu na drodze 80 m. Współczynnik tarcia wynosi 0,05. Jaką pracę wykonała siła tarcia? Przyjmij g = 10 m/s².",
+      "steps": [
+        "Siła tarcia: \\( T = \\mu mg = 0{,}05 \\cdot 25 \\cdot 10 = 12{,}5\\,\\mathrm{N} \\).",
+        "Tarcie jest zwrócone przeciwnie do ruchu, więc \\( \\cos 180^\\circ = -1 \\).",
+        "\\( W = -Ts = -12{,}5 \\cdot 80 = -1000\\,\\mathrm{J} \\)."
+      ],
+      "answer": "Siła tarcia wykonała pracę −1000 J (ujemną, bo hamuje ruch)."
+    }
+  ],
+  "praca-moc-energia/energia-kinetyczna": [
+    {
+      "title": "Droga hamowania przy dwa razy większej prędkości",
+      "tresc": "Samochód jadący 50 km/h zatrzymuje się po 14 m hamowania. Jaką drogę hamowania będzie miał przy 100 km/h, jeśli siła hamująca jest taka sama?",
+      "steps": [
+        "Praca siły hamującej odbiera całą energię kinetyczną: \\( Fs = \\frac{mv^2}{2} \\).",
+        "Przy stałej sile droga rośnie z kwadratem prędkości: \\( \\frac{s_2}{s_1} = \\left(\\frac{100}{50}\\right)^2 = 4 \\).",
+        "\\( s_2 = 4 \\cdot 14 = 56\\,\\mathrm{m} \\)."
+      ],
+      "answer": "Droga hamowania wydłuży się do 56 m, czyli czterokrotnie."
+    },
+    {
+      "title": "Pocisk w desce",
+      "tresc": "Pocisk o masie 10 g wpada w deskę z prędkością 400 m/s i wylatuje z prędkością 200 m/s. Deska ma grubość 5 cm. Oblicz średnią siłę oporu.",
+      "steps": [
+        "Strata energii: \\( \\Delta E = \\frac{m(v_1^2 - v_2^2)}{2} = \\frac{0{,}01 \\cdot (160000 - 40000)}{2} = 600\\,\\mathrm{J} \\).",
+        "Tę energię odebrała praca siły oporu: \\( Fs = \\Delta E \\).",
+        "\\( F = \\frac{600}{0{,}05} = 12000\\,\\mathrm{N} = 12\\,\\mathrm{kN} \\)."
+      ],
+      "answer": "Średnia siła oporu wynosi 12 kN."
+    }
+  ],
+  "praca-moc-energia/zasada-zachowania-energii": [
+    {
+      "title": "Wystrzał ze sprężyny",
+      "tresc": "Sprężynę o stałej 200 N/m ściśnięto o 10 cm i ustawiono na niej pionowo kulkę o masie 50 g. Na jaką wysokość nad położenie startowe wzniesie się kulka? Przyjmij g = 10 m/s².",
+      "steps": [
+        "Energia sprężystości zamienia się w potencjalną grawitacji: \\( \\frac{kx^2}{2} = mgh \\).",
+        "Energia sprężyny: \\( \\frac{200 \\cdot 0{,}1^2}{2} = 1\\,\\mathrm{J} \\).",
+        "\\( h = \\frac{1}{0{,}05 \\cdot 10} = 2\\,\\mathrm{m} \\)."
+      ],
+      "answer": "Kulka wzniesie się na 2 m nad położenie startowe."
+    },
+    {
+      "title": "Zjazd z tarciem",
+      "tresc": "Narciarz o masie 70 kg rusza ze szczytu stoku o wysokości 20 m i na dole ma prędkość 16 m/s. Ile energii stracił na opory? Przyjmij g = 10 m/s².",
+      "steps": [
+        "Energia na górze: \\( mgh = 70 \\cdot 10 \\cdot 20 = 14000\\,\\mathrm{J} \\).",
+        "Energia kinetyczna na dole: \\( \\frac{70 \\cdot 16^2}{2} = 8960\\,\\mathrm{J} \\).",
+        "Różnica to energia rozproszona: \\( 14000 - 8960 = 5040\\,\\mathrm{J} \\)."
+      ],
+      "answer": "Na opory narciarz stracił 5040 J."
+    }
+  ],
+  "praca-moc-energia/moc-i-sprawnosc": [
+    {
+      "title": "Moc silnika przy stałej prędkości",
+      "tresc": "Samochód jedzie ze stałą prędkością 72 km/h, a łączna siła oporów wynosi 600 N. Jaką moc rozwija silnik na kołach?",
+      "steps": [
+        "Prędkość: \\( 72\\,\\mathrm{km/h} = 20\\,\\mathrm{m/s} \\).",
+        "Przy stałej prędkości siła ciągu równa się oporom, a moc to \\( P = Fv \\).",
+        "\\( P = 600 \\cdot 20 = 12000\\,\\mathrm{W} = 12\\,\\mathrm{kW} \\)."
+      ],
+      "answer": "Silnik rozwija na kołach moc 12 kW."
+    },
+    {
+      "title": "Pompa ze stratami",
+      "tresc": "Pompa o sprawności 60% ma podnieść 3000 kg wody na wysokość 8 m w ciągu 10 minut. Jaką moc musi pobierać? Przyjmij g = 10 m/s².",
+      "steps": [
+        "Praca użyteczna: \\( W = mgh = 3000 \\cdot 10 \\cdot 8 = 240000\\,\\mathrm{J} \\).",
+        "Moc użyteczna: \\( P_u = \\frac{240000}{600} = 400\\,\\mathrm{W} \\).",
+        "Moc pobierana: \\( P = \\frac{P_u}{\\eta} = \\frac{400}{0{,}6} \\approx 667\\,\\mathrm{W} \\)."
+      ],
+      "answer": "Pompa musi pobierać około 667 W."
+    }
+  ],
+  "ped-i-zasada-zachowania/ped-i-poped": [
+    {
+      "title": "Pęd z wykresu siły",
+      "tresc": "Na wózek o masie 4 kg, początkowo nieruchomy, działa siła 12 N przez 3 s, a potem 6 N przez 2 s w tę samą stronę. Oblicz prędkość końcową. Opory pomijamy.",
+      "steps": [
+        "Popęd to pole pod wykresem \\( F(t) \\): \\( J = 12 \\cdot 3 + 6 \\cdot 2 = 48\\,\\mathrm{N\\cdot s} \\).",
+        "Popęd równa się zmianie pędu: \\( mv = 48 \\).",
+        "\\( v = \\frac{48}{4} = 12\\,\\mathrm{m/s} \\)."
+      ],
+      "answer": "Wózek osiągnie prędkość 12 m/s."
+    },
+    {
+      "title": "Po co jest poduszka powietrzna",
+      "tresc": "Głowa kierowcy (5 kg) porusza się z prędkością 15 m/s i zatrzymuje na poduszce w 0,1 s. Jaka średnia siła na nią działa? Ile razy większa byłaby przy uderzeniu trwającym 0,005 s?",
+      "steps": [
+        "Zmiana pędu jest taka sama w obu przypadkach: \\( \\Delta p = 5 \\cdot 15 = 75\\,\\mathrm{kg\\cdot m/s} \\).",
+        "Z poduszką: \\( F = \\frac{75}{0{,}1} = 750\\,\\mathrm{N} \\).",
+        "Bez poduszki: \\( F = \\frac{75}{0{,}005} = 15000\\,\\mathrm{N} \\), czyli 20 razy więcej."
+      ],
+      "answer": "Z poduszką działa 750 N, bez niej siła byłaby 20 razy większa."
+    }
+  ],
+  "ped-i-zasada-zachowania/zderzenia-niesprezyste": [
+    {
+      "title": "Wózki jadące naprzeciw siebie",
+      "tresc": "Wózek o masie 3 kg jedzie w prawo z prędkością 4 m/s, a wózek o masie 2 kg w lewo z prędkością 1 m/s. Po zderzeniu się sczepiają. Oblicz ich prędkość.",
+      "steps": [
+        "Pęd jest wektorem, więc ruch w lewo ma znak minus: \\( p = 3 \\cdot 4 - 2 \\cdot 1 = 10\\,\\mathrm{kg\\cdot m/s} \\).",
+        "Po zderzeniu: \\( (3 + 2)v = 10 \\).",
+        "\\( v = 2\\,\\mathrm{m/s} \\) w prawo."
+      ],
+      "answer": "Wózki pojadą razem w prawo z prędkością 2 m/s."
+    },
+    {
+      "title": "Ile energii ginie w zderzeniu",
+      "tresc": "Kula o masie 1 kg i prędkości 6 m/s zderza się i zlepia z nieruchomą kulą o masie 2 kg. Jaka część energii kinetycznej zamieni się w ciepło i odkształcenie?",
+      "steps": [
+        "Prędkość wspólna: \\( v = \\frac{1 \\cdot 6}{3} = 2\\,\\mathrm{m/s} \\).",
+        "Energia przed: \\( \\frac{1 \\cdot 6^2}{2} = 18\\,\\mathrm{J} \\), po: \\( \\frac{3 \\cdot 2^2}{2} = 6\\,\\mathrm{J} \\).",
+        "Strata: \\( \\frac{18 - 6}{18} = \\frac{2}{3} \\approx 67\\% \\)."
+      ],
+      "answer": "Ginie 2/3 energii kinetycznej, czyli około 67%."
+    }
+  ],
+  "ped-i-zasada-zachowania/zderzenia-sprezyste": [
+    {
+      "title": "Lekka kula uderza w ciężką",
+      "tresc": "Kula o masie 1 kg i prędkości 4 m/s zderza się centralnie i sprężyście z nieruchomą kulą o masie 3 kg. Oblicz prędkości po zderzeniu.",
+      "steps": [
+        "Dla nieruchomej drugiej kuli: \\( v_1' = \\frac{m_1 - m_2}{m_1 + m_2}v \\) oraz \\( v_2' = \\frac{2m_1}{m_1 + m_2}v \\).",
+        "\\( v_1' = \\frac{1 - 3}{4} \\cdot 4 = -2\\,\\mathrm{m/s} \\), czyli lekka kula się odbija.",
+        "\\( v_2' = \\frac{2}{4} \\cdot 4 = 2\\,\\mathrm{m/s} \\).",
+        "Sprawdzenie pędu: \\( 1 \\cdot (-2) + 3 \\cdot 2 = 4 \\). Zgadza się."
+      ],
+      "answer": "Lekka kula zawraca z prędkością 2 m/s, a ciężka rusza do przodu z prędkością 2 m/s."
+    },
+    {
+      "title": "Odbicie od podłogi",
+      "tresc": "Piłka upuszczona z wysokości 1,8 m odbija się od podłogi i wznosi na 0,8 m. Oblicz prędkości tuż przed odbiciem i tuż po nim. Czy zderzenie było sprężyste? Przyjmij g = 10 m/s².",
+      "steps": [
+        "Tuż przed: \\( v_1 = \\sqrt{2 \\cdot 10 \\cdot 1{,}8} = 6\\,\\mathrm{m/s} \\).",
+        "Tuż po: \\( v_2 = \\sqrt{2 \\cdot 10 \\cdot 0{,}8} = 4\\,\\mathrm{m/s} \\).",
+        "Energia kinetyczna zmalała, więc zderzenie nie było doskonale sprężyste."
+      ],
+      "answer": "Przed odbiciem 6 m/s, po odbiciu 4 m/s. Zderzenie nie było sprężyste."
+    }
+  ],
+  "ped-i-zasada-zachowania/odrzut": [
+    {
+      "title": "Granat w locie",
+      "tresc": "Granat o masie 2 kg leci poziomo z prędkością 10 m/s i rozpada się na dwie części. Część o masie 0,5 kg leci dalej w tę samą stronę z prędkością 25 m/s. Oblicz prędkość drugiej części.",
+      "steps": [
+        "Pęd przed rozpadem: \\( 2 \\cdot 10 = 20\\,\\mathrm{kg\\cdot m/s} \\).",
+        "Pęd pierwszej części: \\( 0{,}5 \\cdot 25 = 12{,}5\\,\\mathrm{kg\\cdot m/s} \\).",
+        "Druga część ma masę 1,5 kg: \\( v = \\frac{20 - 12{,}5}{1{,}5} = 5\\,\\mathrm{m/s} \\)."
+      ],
+      "answer": "Druga część leci w tę samą stronę z prędkością 5 m/s."
+    },
+    {
+      "title": "Łyżwiarze odpychają się od siebie",
+      "tresc": "Łyżwiarze o masach 80 kg i 50 kg stoją nieruchomo i odpychają się. Lżejszy odjeżdża z prędkością 1,6 m/s. Oblicz prędkość cięższego i pracę wykonaną przy odpychaniu.",
+      "steps": [
+        "Pęd całkowity jest równy zeru: \\( 80 v = 50 \\cdot 1{,}6 \\), więc \\( v = 1\\,\\mathrm{m/s} \\) w przeciwną stronę.",
+        "Praca zamieniła się w energię kinetyczną obu: \\( W = \\frac{80 \\cdot 1^2}{2} + \\frac{50 \\cdot 1{,}6^2}{2} \\).",
+        "\\( W = 40 + 64 = 104\\,\\mathrm{J} \\)."
+      ],
+      "answer": "Cięższy odjeżdża z prędkością 1 m/s, a praca wyniosła 104 J."
+    }
+  ],
+  "ruch-obrotowy/moment-sily-i-rownowaga": [
+    {
+      "title": "Belka na dwóch podporach",
+      "tresc": "Jednorodna belka o masie 40 kg i długości 4 m leży poziomo, podparta na obu końcach. Na belce, 1 m od lewej podpory, stoi człowiek o masie 60 kg. Oblicz siłę nacisku na prawą podporę. Przyjmij g = 10 m/s².",
+      "steps": [
+        "Liczymy momenty względem lewej podpory, wtedy jej siła wypada z równania.",
+        "Ciężar belki działa w środku, 2 m od podpory: \\( 400 \\cdot 2 = 800\\,\\mathrm{N\\cdot m} \\). Człowiek: \\( 600 \\cdot 1 = 600\\,\\mathrm{N\\cdot m} \\).",
+        "Prawa podpora ma ramię 4 m: \\( R \\cdot 4 = 1400 \\), więc \\( R = 350\\,\\mathrm{N} \\)."
+      ],
+      "answer": "Belka naciska na prawą podporę siłą 350 N."
+    },
+    {
+      "title": "Ciężarek na krążku",
+      "tresc": "Na krążku o momencie bezwładności 0,04 kg·m² i promieniu 0,2 m nawinięto nić z ciężarkiem o masie 1 kg. Oblicz przyspieszenie ciężarka. Przyjmij g = 10 m/s².",
+      "steps": [
+        "Ciężarek: \\( mg - N = ma \\).",
+        "Krążek: \\( N r = I\\frac{a}{r} \\), czyli \\( N = \\frac{I}{r^2}a = \\frac{0{,}04}{0{,}04}a = 1 \\cdot a \\).",
+        "Po dodaniu: \\( 10 = (1 + 1)a \\), więc \\( a = 5\\,\\mathrm{m/s^2} \\)."
+      ],
+      "answer": "Ciężarek opada z przyspieszeniem 5 m/s²."
+    }
+  ],
+  "ruch-obrotowy/moment-bezwladnosci": [
+    {
+      "title": "Pręt względem końca",
+      "tresc": "Cienki jednorodny pręt o masie 1,2 kg i długości 0,5 m obraca się wokół osi przechodzącej przez jego koniec (prostopadle do pręta). Oblicz moment bezwładności, wiedząc, że względem środka wynosi \\( \\frac{1}{12}ml^2 \\).",
+      "steps": [
+        "Twierdzenie Steinera: \\( I = I_0 + md^2 \\), gdzie \\( d = \\frac{l}{2} \\).",
+        "\\( I = \\frac{1}{12}ml^2 + \\frac{1}{4}ml^2 = \\frac{1}{3}ml^2 \\).",
+        "\\( I = \\frac{1}{3} \\cdot 1{,}2 \\cdot 0{,}25 = 0{,}1\\,\\mathrm{kg\\cdot m^2} \\)."
+      ],
+      "answer": "Moment bezwładności względem końca wynosi 0,1 kg·m²."
+    },
+    {
+      "title": "Rozpędzanie koła zamachowego",
+      "tresc": "Koło o momencie bezwładności 2 kg·m² ma być rozpędzone od zera do 30 rad/s w ciągu 12 s. Jaki stały moment siły jest potrzebny?",
+      "steps": [
+        "Przyspieszenie kątowe: \\( \\varepsilon = \\frac{30}{12} = 2{,}5\\,\\mathrm{rad/s^2} \\).",
+        "Druga zasada dynamiki dla obrotu: \\( M = I\\varepsilon = 2 \\cdot 2{,}5 = 5\\,\\mathrm{N\\cdot m} \\)."
+      ],
+      "answer": "Potrzebny jest moment siły 5 N·m."
+    }
+  ],
+  "ruch-obrotowy/moment-pedu": [
+    {
+      "title": "Dziecko wskakuje na karuzelę",
+      "tresc": "Karuzela o momencie bezwładności 200 kg·m² obraca się z prędkością kątową 1,5 rad/s. Dziecko o masie 25 kg siada na jej brzegu, 2 m od osi. Oblicz nową prędkość kątową. Przyjmij, że dziecko nie miało wcześniej prędkości.",
+      "steps": [
+        "Moment bezwładności dziecka: \\( mr^2 = 25 \\cdot 2^2 = 100\\,\\mathrm{kg\\cdot m^2} \\).",
+        "Zasada zachowania momentu pędu: \\( 200 \\cdot 1{,}5 = (200 + 100)\\omega \\).",
+        "\\( \\omega = \\frac{300}{300} = 1\\,\\mathrm{rad/s} \\)."
+      ],
+      "answer": "Karuzela zwolni do 1 rad/s."
+    },
+    {
+      "title": "Skąd łyżwiarz bierze energię",
+      "tresc": "Łyżwiarz wiruje z prędkością kątową 2 rad/s przy momencie bezwładności 6 kg·m², a po przyciągnięciu rąk z prędkością 6 rad/s przy 2 kg·m². O ile wzrosła jego energia kinetyczna i skąd się wzięła?",
+      "steps": [
+        "Przed: \\( E_1 = \\frac{6 \\cdot 2^2}{2} = 12\\,\\mathrm{J} \\).",
+        "Po: \\( E_2 = \\frac{2 \\cdot 6^2}{2} = 36\\,\\mathrm{J} \\).",
+        "Przyrost \\( 24\\,\\mathrm{J} \\) to praca mięśni, które przyciągały ręce do osi obrotu."
+      ],
+      "answer": "Energia wzrosła o 24 J dzięki pracy mięśni."
+    }
+  ],
+  "ruch-obrotowy/toczenie-po-rowni": [
+    {
+      "title": "Przyspieszenie kuli na równi",
+      "tresc": "Pełna kula stacza się bez poślizgu z równi o kącie 30°. Moment bezwładności kuli to \\( \\frac{2}{5}mr^2 \\). Oblicz przyspieszenie środka kuli. Przyjmij g = 10 m/s².",
+      "steps": [
+        "Ruch postępowy: \\( ma = mg\\sin\\alpha - T \\). Obrót: \\( Tr = \\frac{2}{5}mr^2 \\cdot \\frac{a}{r} \\), więc \\( T = \\frac{2}{5}ma \\).",
+        "Po podstawieniu: \\( \\frac{7}{5}a = g\\sin\\alpha \\).",
+        "\\( a = \\frac{5}{7} \\cdot 10 \\cdot 0{,}5 \\approx 3{,}6\\,\\mathrm{m/s^2} \\)."
+      ],
+      "answer": "Kula stacza się z przyspieszeniem około 3,6 m/s²."
+    },
+    {
+      "title": "Energia toczącej się obręczy",
+      "tresc": "Obręcz o masie 0,5 kg toczy się bez poślizgu z prędkością 4 m/s. Oblicz jej całkowitą energię kinetyczną.",
+      "steps": [
+        "Dla obręczy \\( I = mr^2 \\), a przy toczeniu \\( \\omega = \\frac{v}{r} \\).",
+        "\\( E = \\frac{mv^2}{2} + \\frac{mr^2}{2} \\cdot \\frac{v^2}{r^2} = mv^2 \\).",
+        "\\( E = 0{,}5 \\cdot 4^2 = 8\\,\\mathrm{J} \\). Połowa to ruch postępowy, połowa obrót."
+      ],
+      "answer": "Energia kinetyczna obręczy wynosi 8 J."
+    }
+  ],
+  "grawitacja/prawo-powszechnego-ciazenia": [
+    {
+      "title": "Ciężar na orbicie stacji",
+      "tresc": "O ile procent słabsza jest grawitacja na wysokości 400 km niż przy powierzchni Ziemi? Promień Ziemi 6400 km.",
+      "steps": [
+        "Przyspieszenie maleje z kwadratem odległości od środka Ziemi: \\( \\frac{g_h}{g} = \\left(\\frac{R}{R + h}\\right)^2 \\).",
+        "\\( \\left(\\frac{6400}{6800}\\right)^2 \\approx 0{,}886 \\).",
+        "Grawitacja jest słabsza tylko o około 11%. Stan nieważkości bierze się z ciągłego spadania stacji, a nie z braku grawitacji."
+      ],
+      "answer": "Grawitacja jest tam słabsza o około 11%."
+    },
+    {
+      "title": "Masa Ziemi z przyspieszenia",
+      "tresc": "Oblicz masę Ziemi, znając g = 9,81 m/s², promień R = 6,37·10⁶ m i G = 6,67·10⁻¹¹ N·m²/kg².",
+      "steps": [
+        "Przy powierzchni \\( mg = G\\frac{Mm}{R^2} \\), więc \\( M = \\frac{gR^2}{G} \\).",
+        "\\( gR^2 = 9{,}81 \\cdot (6{,}37\\cdot 10^6)^2 \\approx 3{,}98\\cdot 10^{14} \\).",
+        "\\( M = \\frac{3{,}98\\cdot 10^{14}}{6{,}67\\cdot 10^{-11}} \\approx 5{,}97\\cdot 10^{24}\\,\\mathrm{kg} \\)."
+      ],
+      "answer": "Masa Ziemi wynosi około 5,97·10²⁴ kg."
+    }
+  ],
+  "grawitacja/ruch-satelitow": [
+    {
+      "title": "Satelita geostacjonarny",
+      "tresc": "Oblicz promień orbity satelity, który okrąża Ziemię w 24 h. Przyjmij GM = 4,0·10¹⁴ m³/s².",
+      "steps": [
+        "Siła grawitacji jest dośrodkowa, stąd \\( r^3 = \\frac{GMT^2}{4\\pi^2} \\).",
+        "\\( T = 86400\\,\\mathrm{s} \\), więc \\( r^3 = \\frac{4{,}0\\cdot 10^{14} \\cdot (8{,}64\\cdot 10^4)^2}{39{,}5} \\approx 7{,}56\\cdot 10^{22}\\,\\mathrm{m^3} \\).",
+        "\\( r \\approx 4{,}2\\cdot 10^7\\,\\mathrm{m} \\), czyli około 42 000 km od środka Ziemi."
+      ],
+      "answer": "Promień orbity wynosi około 4,2·10⁷ m."
+    },
+    {
+      "title": "Dwa satelity",
+      "tresc": "Satelita B krąży po orbicie o promieniu 4 razy większym niż satelita A. Ile razy wolniej się porusza i ile razy dłuższy ma okres?",
+      "steps": [
+        "Prędkość: \\( v = \\sqrt{\\frac{GM}{r}} \\), więc przy 4 razy większym promieniu jest \\( \\sqrt{4} = 2 \\) razy mniejsza.",
+        "Okres: \\( T = \\frac{2\\pi r}{v} \\), czyli rośnie \\( 4 \\cdot 2 = 8 \\) razy."
+      ],
+      "answer": "Satelita B porusza się 2 razy wolniej i ma 8 razy dłuższy okres."
+    }
+  ],
+  "grawitacja/predkosci-kosmiczne": [
+    {
+      "title": "Pierwsza prędkość kosmiczna na Księżycu",
+      "tresc": "Przyspieszenie grawitacyjne na Księżycu wynosi 1,6 m/s², a jego promień 1,74·10⁶ m. Oblicz pierwszą prędkość kosmiczną.",
+      "steps": [
+        "Tuż nad powierzchnią siłą dośrodkową jest ciężar: \\( mg = \\frac{mv^2}{R} \\).",
+        "\\( v = \\sqrt{gR} = \\sqrt{1{,}6 \\cdot 1{,}74\\cdot 10^6} \\approx 1{,}67\\cdot 10^3\\,\\mathrm{m/s} \\)."
+      ],
+      "answer": "Pierwsza prędkość kosmiczna na Księżycu to około 1,67 km/s."
+    },
+    {
+      "title": "Druga prędkość kosmiczna innej planety",
+      "tresc": "Planeta ma masę 8 razy większą i promień 2 razy większy od Ziemi. Oblicz jej drugą prędkość kosmiczną, jeśli dla Ziemi wynosi ona 11,2 km/s.",
+      "steps": [
+        "\\( v_{II} = \\sqrt{\\frac{2GM}{R}} \\), więc liczy się stosunek \\( \\frac{M}{R} \\).",
+        "Rośnie on \\( \\frac{8}{2} = 4 \\) razy, a prędkość \\( \\sqrt{4} = 2 \\) razy.",
+        "\\( v_{II} = 2 \\cdot 11{,}2 = 22{,}4\\,\\mathrm{km/s} \\)."
+      ],
+      "answer": "Druga prędkość kosmiczna tej planety to 22,4 km/s."
+    }
+  ],
+  "grawitacja/prawa-keplera": [
+    {
+      "title": "Rok na Marsie",
+      "tresc": "Średnia odległość Marsa od Słońca to 1,52 au. Ile lat ziemskich trwa obieg Marsa?",
+      "steps": [
+        "III prawo Keplera względem Ziemi: \\( T^2 = a^3 \\), gdy \\( T \\) jest w latach, a \\( a \\) w au.",
+        "\\( T = \\sqrt{1{,}52^3} \\approx \\sqrt{3{,}51} \\approx 1{,}87 \\) roku."
+      ],
+      "answer": "Mars okrąża Słońce w około 1,87 roku."
+    },
+    {
+      "title": "Prędkość w peryhelium i aphelium",
+      "tresc": "Kometa w aphelium jest 6 razy dalej od Słońca niż w peryhelium. W peryhelium ma prędkość 54 km/s. Oblicz jej prędkość w aphelium.",
+      "steps": [
+        "Z II prawa Keplera (zachowanie momentu pędu) w tych punktach \\( v_P r_P = v_A r_A \\).",
+        "\\( v_A = v_P \\cdot \\frac{r_P}{r_A} = \\frac{54}{6} = 9\\,\\mathrm{km/s} \\)."
+      ],
+      "answer": "W aphelium kometa ma prędkość 9 km/s."
+    }
+  ],
+  "drgania-harmoniczne/wahadlo-matematyczne": [
+    {
+      "title": "Zegar na Księżycu",
+      "tresc": "Wahadło ma na Ziemi okres 2 s. Jaki okres będzie miało na Księżycu, gdzie przyspieszenie grawitacyjne jest 6 razy mniejsze?",
+      "steps": [
+        "\\( T = 2\\pi\\sqrt{\\frac{l}{g}} \\), więc przy tej samej długości okres rośnie \\( \\sqrt{6} \\) razy.",
+        "\\( T = 2 \\cdot 2{,}45 \\approx 4{,}9\\,\\mathrm{s} \\)."
+      ],
+      "answer": "Na Księżycu okres wyniesie około 4,9 s."
+    },
+    {
+      "title": "Jak wydłużyć okres dwa razy",
+      "tresc": "Wahadło ma długość 0,4 m. Jaką długość powinno mieć, żeby jego okres był dwa razy dłuższy?",
+      "steps": [
+        "Okres rośnie z pierwiastkiem z długości: \\( T \\sim \\sqrt{l} \\).",
+        "Dwa razy dłuższy okres wymaga \\( 2^2 = 4 \\) razy większej długości.",
+        "\\( l = 4 \\cdot 0{,}4 = 1{,}6\\,\\mathrm{m} \\)."
+      ],
+      "answer": "Wahadło powinno mieć 1,6 m."
+    }
+  ],
+  "drgania-harmoniczne/drgania-sprezyny": [
+    {
+      "title": "Okres z wydłużenia sprężyny",
+      "tresc": "Po zawieszeniu ciężarka sprężyna wydłużyła się o 10 cm. Oblicz okres drgań tego ciężarka. Przyjmij g = 10 m/s².",
+      "steps": [
+        "W równowadze \\( mg = kx_0 \\), więc \\( \\frac{m}{k} = \\frac{x_0}{g} \\). Masa nie jest potrzebna.",
+        "\\( T = 2\\pi\\sqrt{\\frac{x_0}{g}} = 2\\pi\\sqrt{\\frac{0{,}1}{10}} = 2\\pi \\cdot 0{,}1 \\approx 0{,}63\\,\\mathrm{s} \\)."
+      ],
+      "answer": "Okres drgań wynosi około 0,63 s."
+    },
+    {
+      "title": "Dwie sprężyny równolegle",
+      "tresc": "Ciężarek 0,4 kg wisi na dwóch jednakowych sprężynach połączonych równolegle, każda o stałej 80 N/m. Oblicz okres drgań.",
+      "steps": [
+        "Przy połączeniu równoległym stałe się dodają: \\( k = 160\\,\\mathrm{N}/m \\).",
+        "\\( T = 2\\pi\\sqrt{\\frac{0{,}4}{160}} = 2\\pi \\cdot 0{,}05 \\approx 0{,}31\\,\\mathrm{s} \\)."
+      ],
+      "answer": "Okres drgań wynosi około 0,31 s."
+    }
+  ],
+  "drgania-harmoniczne/energia-drgan": [
+    {
+      "title": "Prędkość w połowie wychylenia",
+      "tresc": "Oscylator drga z amplitudą 0,2 m i prędkością maksymalną 3 m/s. Jaką ma prędkość, gdy wychylenie wynosi 0,1 m?",
+      "steps": [
+        "Z zasady zachowania energii: \\( v = v_{max}\\sqrt{1 - \\frac{x^2}{A^2}} \\).",
+        "\\( \\frac{x}{A} = 0{,}5 \\), więc \\( v = 3\\sqrt{1 - 0{,}25} \\approx 2{,}6\\,\\mathrm{m/s} \\)."
+      ],
+      "answer": "Przy wychyleniu 0,1 m prędkość wynosi około 2,6 m/s."
+    },
+    {
+      "title": "Gdzie energie są równe",
+      "tresc": "Przy jakim wychyleniu energia kinetyczna oscylatora o amplitudzie 10 cm równa się energii potencjalnej?",
+      "steps": [
+        "Wtedy energia potencjalna to połowa całkowitej: \\( \\frac{kx^2}{2} = \\frac{1}{2} \\cdot \\frac{kA^2}{2} \\).",
+        "Stąd \\( x = \\frac{A}{\\sqrt{2}} \\approx 0{,}71 \\cdot 10 = 7{,}1\\,\\mathrm{cm} \\)."
+      ],
+      "answer": "Energie są równe przy wychyleniu około 7,1 cm."
+    }
+  ],
+  "drgania-harmoniczne/rezonans": [
+    {
+      "title": "Drgający samochód",
+      "tresc": "Samochód wpada w silne kołysanie, gdy jedzie z prędkością 10 m/s po nierównościach oddalonych od siebie o 8 m. Oblicz częstotliwość drgań własnych zawieszenia.",
+      "steps": [
+        "Czas między nierównościami: \\( T = \\frac{8}{10} = 0{,}8\\,\\mathrm{s} \\).",
+        "Silne drgania oznaczają rezonans, więc jest to okres drgań własnych.",
+        "\\( f = \\frac{1}{0{,}8} = 1{,}25\\,\\mathrm{Hz} \\)."
+      ],
+      "answer": "Częstotliwość drgań własnych wynosi 1,25 Hz."
+    },
+    {
+      "title": "Jak uniknąć rezonansu",
+      "tresc": "Maszyna wibruje z częstotliwością 5 Hz i stoi na podkładce, z którą ma częstotliwość własną 5 Hz. Ile razy trzeba zwiększyć stałą sprężystości podkładki, żeby częstotliwość własna wzrosła do 10 Hz?",
+      "steps": [
+        "\\( f = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}} \\), więc \\( k \\sim f^2 \\).",
+        "Dwa razy większa częstotliwość wymaga \\( 2^2 = 4 \\) razy większej stałej."
+      ],
+      "answer": "Stałą sprężystości trzeba zwiększyć 4 razy."
+    }
+  ],
+  "fale-mechaniczne/rownanie-fali": [
+    {
+      "title": "Fala przechodzi do wody",
+      "tresc": "Dźwięk o częstotliwości 1700 Hz przechodzi z powietrza (340 m/s) do wody (1450 m/s). Oblicz długość fali w obu ośrodkach.",
+      "steps": [
+        "Częstotliwość się nie zmienia, zmienia się prędkość i długość fali.",
+        "W powietrzu: \\( \\lambda_1 = \\frac{340}{1700} = 0{,}2\\,\\mathrm{m} \\).",
+        "W wodzie: \\( \\lambda_2 = \\frac{1450}{1700} \\approx 0{,}85\\,\\mathrm{m} \\)."
+      ],
+      "answer": "W powietrzu fala ma długość 0,2 m, a w wodzie około 0,85 m."
+    },
+    {
+      "title": "Burza z oddali",
+      "tresc": "Grzmot słychać 6 s po błyskawicy. Jak daleko uderzył piorun? Prędkość dźwięku 340 m/s.",
+      "steps": [
+        "Światło dociera praktycznie od razu, więc cały czas opóźnienia to droga dźwięku.",
+        "\\( s = 340 \\cdot 6 = 2040\\,\\mathrm{m} \\approx 2\\,\\mathrm{km} \\)."
+      ],
+      "answer": "Piorun uderzył w odległości około 2040 m."
+    }
+  ],
+  "fale-mechaniczne/fale-stojace": [
+    {
+      "title": "Piszczałka zamknięta",
+      "tresc": "Piszczałka zamknięta z jednej strony ma długość 0,25 m. Oblicz częstotliwość tonu podstawowego. Prędkość dźwięku 340 m/s.",
+      "steps": [
+        "Przy zamkniętym końcu jest węzeł, przy otwartym strzałka, więc \\( L = \\frac{\\lambda}{4} \\).",
+        "\\( \\lambda = 4 \\cdot 0{,}25 = 1\\,\\mathrm{m} \\).",
+        "\\( f = \\frac{340}{1} = 340\\,\\mathrm{Hz} \\)."
+      ],
+      "answer": "Ton podstawowy ma częstotliwość 340 Hz."
+    },
+    {
+      "title": "Trzecia harmoniczna struny",
+      "tresc": "Struna o długości 0,9 m drga tak, że powstają na niej 3 strzałki. Prędkość fali w strunie to 180 m/s. Oblicz częstotliwość drgań.",
+      "steps": [
+        "Trzy strzałki to trzy połówki fali: \\( 0{,}9 = 3 \\cdot \\frac{\\lambda}{2} \\), więc \\( \\lambda = 0{,}6\\,\\mathrm{m} \\).",
+        "\\( f = \\frac{v}{\\lambda} = \\frac{180}{0{,}6} = 300\\,\\mathrm{Hz} \\)."
+      ],
+      "answer": "Struna drga z częstotliwością 300 Hz."
+    }
+  ],
+  "fale-mechaniczne/efekt-dopplera": [
+    {
+      "title": "Prędkość pociągu z tonu gwizdka",
+      "tresc": "Stojący obserwator słyszy gwizdek zbliżającego się pociągu o częstotliwości 850 Hz, a gwizdek nadaje 800 Hz. Oblicz prędkość pociągu. Prędkość dźwięku 340 m/s.",
+      "steps": [
+        "\\( f' = f\\frac{v}{v - v_z} \\), więc \\( v - v_z = \\frac{fv}{f'} \\).",
+        "\\( v - v_z = \\frac{800 \\cdot 340}{850} = 320\\,\\mathrm{m/s} \\).",
+        "\\( v_z = 340 - 320 = 20\\,\\mathrm{m/s} \\)."
+      ],
+      "answer": "Pociąg jedzie z prędkością 20 m/s, czyli 72 km/h."
+    },
+    {
+      "title": "Ruchomy obserwator",
+      "tresc": "Rowerzysta jedzie z prędkością 17 m/s w stronę stojącej syreny o częstotliwości 500 Hz. Jaką częstotliwość słyszy? Prędkość dźwięku 340 m/s.",
+      "steps": [
+        "Porusza się obserwator, a nie źródło: \\( f' = f\\frac{v + v_o}{v} \\).",
+        "\\( f' = 500 \\cdot \\frac{357}{340} = 525\\,\\mathrm{Hz} \\)."
+      ],
+      "answer": "Rowerzysta słyszy dźwięk o częstotliwości 525 Hz."
+    }
+  ],
+  "fale-mechaniczne/dudnienia": [
+    {
+      "title": "Czas między wzmocnieniami",
+      "tresc": "Dwa głośniki nadają tony 300 Hz i 302,5 Hz. Co ile sekund słychać wzmocnienie dźwięku?",
+      "steps": [
+        "Częstotliwość dudnień: \\( f_d = |300 - 302{,}5| = 2{,}5\\,\\mathrm{Hz} \\).",
+        "Odstęp między wzmocnieniami: \\( T = \\frac{1}{2{,}5} = 0{,}4\\,\\mathrm{s} \\)."
+      ],
+      "answer": "Wzmocnienie słychać co 0,4 s."
+    },
+    {
+      "title": "Jak poznać, czy struna jest za wysoko",
+      "tresc": "Struna i kamerton 440 Hz dają 4 dudnienia na sekundę. Po lekkim naciągnięciu struny słychać 6 dudnień na sekundę. Jaką częstotliwość miała struna na początku?",
+      "steps": [
+        "Na początku możliwe były dwie wartości: 436 Hz albo 444 Hz.",
+        "Naciąganie podnosi częstotliwość. Różnica wzrosła, więc struna oddala się od 440 Hz w górę.",
+        "Zatem na początku miała 444 Hz."
+      ],
+      "answer": "Struna miała na początku 444 Hz."
+    }
+  ],
+  "hydrostatyka/cisnienie-hydrostatyczne": [
+    {
+      "title": "Dwie ciecze w jednym naczyniu",
+      "tresc": "W naczyniu na warstwie wody o wysokości 20 cm pływa warstwa oleju o wysokości 10 cm. Gęstość oleju to 800 kg/m³, wody 1000 kg/m³. Oblicz ciśnienie hydrostatyczne na dnie. Przyjmij g = 10 m/s².",
+      "steps": [
+        "Ciśnienia obu warstw się dodają: \\( p = \\rho_o g h_o + \\rho_w g h_w \\).",
+        "Olej: \\( 800 \\cdot 10 \\cdot 0{,}1 = 800\\,\\mathrm{Pa} \\). Woda: \\( 1000 \\cdot 10 \\cdot 0{,}2 = 2000\\,\\mathrm{Pa} \\).",
+        "Razem: \\( p = 2800\\,\\mathrm{Pa} \\)."
+      ],
+      "answer": "Ciśnienie hydrostatyczne na dnie wynosi 2800 Pa."
+    },
+    {
+      "title": "Siła na szybę akwarium",
+      "tresc": "Prostokątna szyba akwarium ma szerokość 1 m, a woda sięga na wysokość 0,6 m. Oblicz siłę parcia wody na szybę. Przyjmij g = 10 m/s².",
+      "steps": [
+        "Ciśnienie rośnie liniowo od 0 do \\( \\rho g h \\), więc liczymy z wartością średnią: \\( p_{sr} = \\frac{\\rho g h}{2} \\).",
+        "\\( p_{sr} = \\frac{1000 \\cdot 10 \\cdot 0{,}6}{2} = 3000\\,\\mathrm{Pa} \\).",
+        "\\( F = p_{sr} S = 3000 \\cdot 1 \\cdot 0{,}6 = 1800\\,\\mathrm{N} \\)."
+      ],
+      "answer": "Woda działa na szybę siłą 1800 N."
+    }
+  ],
+  "hydrostatyka/sila-wyporu": [
+    {
+      "title": "Gęstość z dwóch ważeń",
+      "tresc": "Metalowy przedmiot waży w powietrzu 5,4 N, a zanurzony w wodzie 3,4 N. Oblicz jego gęstość. Gęstość wody 1000 kg/m³.",
+      "steps": [
+        "Różnica wskazań to siła wyporu: \\( F_w = 5{,}4 - 3{,}4 = 2\\,\\mathrm{N} \\).",
+        "Stosunek ciężaru do wyporu równa się stosunkowi gęstości: \\( \\frac{\\rho}{\\rho_w} = \\frac{5{,}4}{2} = 2{,}7 \\).",
+        "\\( \\rho = 2700\\,\\mathrm{kg/m^3} \\), czyli może to być aluminium."
+      ],
+      "answer": "Gęstość przedmiotu wynosi 2700 kg/m³."
+    },
+    {
+      "title": "Balon z helem",
+      "tresc": "Balon o objętości 0,5 m³ wypełniono helem o gęstości 0,18 kg/m³. Gęstość powietrza to 1,29 kg/m³. Jaką największą masę (powłoki z ładunkiem) uniesie?",
+      "steps": [
+        "Wypór musi zrównoważyć ciężar helu i ładunku: \\( \\rho_p V g = \\rho_{He}\\,\\mathrm{V} g + mg \\).",
+        "\\( m = (\\rho_p - \\rho_{He})V = (1{,}29 - 0{,}18) \\cdot 0{,}5 \\approx 0{,}56\\,\\mathrm{kg} \\)."
+      ],
+      "answer": "Balon uniesie około 0,56 kg."
+    }
+  ],
+  "hydrostatyka/prawo-pascala": [
+    {
+      "title": "Podnośnik samochodowy",
+      "tresc": "Podnośnik hydrauliczny ma tłoki o średnicach 2 cm i 20 cm. Jaką siłą trzeba nacisnąć mały tłok, żeby podnieść samochód o masie 1200 kg? Przyjmij g = 10 m/s².",
+      "steps": [
+        "Pole rośnie z kwadratem średnicy: \\( \\frac{S_2}{S_1} = \\left(\\frac{20}{2}\\right)^2 = 100 \\).",
+        "\\( F_1 = \\frac{F_2}{100} = \\frac{12000}{100} = 120\\,\\mathrm{N} \\)."
+      ],
+      "answer": "Wystarczy siła 120 N."
+    },
+    {
+      "title": "U-rurka z olejem",
+      "tresc": "W U-rurce z wodą do jednego ramienia nalano 15 cm oleju o gęstości 800 kg/m³. Jaka jest różnica poziomów swobodnych powierzchni obu cieczy?",
+      "steps": [
+        "Na poziomie granicy olej-woda ciśnienia w obu ramionach są równe: \\( \\rho_o h_o = \\rho_w h_w \\).",
+        "\\( h_w = \\frac{800 \\cdot 15}{1000} = 12\\,\\mathrm{cm} \\).",
+        "Różnica poziomów: \\( 15 - 12 = 3\\,\\mathrm{cm} \\), wyżej stoi olej."
+      ],
+      "answer": "Powierzchnia oleju jest o 3 cm wyżej niż powierzchnia wody."
+    }
+  ],
+  "hydrostatyka/plywanie-cial": [
+    {
+      "title": "Góra lodowa",
+      "tresc": "Gęstość lodu wynosi 920 kg/m³, a wody morskiej 1025 kg/m³. Jaka część góry lodowej wystaje nad wodę?",
+      "steps": [
+        "Część zanurzona: \\( \\frac{V_z}{V} = \\frac{\\rho_l}{\\rho_w} = \\frac{920}{1025} \\approx 0{,}90 \\).",
+        "Nad wodą zostaje \\( 1 - 0{,}90 \\approx 0{,}10 \\), czyli 10%."
+      ],
+      "answer": "Nad wodę wystaje około 10% objętości."
+    },
+    {
+      "title": "Ile ludzi utrzyma tratwa",
+      "tresc": "Tratwa z drewna o gęstości 600 kg/m³ ma objętość 1,5 m³. Ilu ludzi o masie 75 kg utrzyma, zanim zanurzy się całkowicie? Gęstość wody 1000 kg/m³.",
+      "steps": [
+        "Przy pełnym zanurzeniu: \\( \\rho_w V = \\rho_d V + m \\).",
+        "\\( m = (1000 - 600) \\cdot 1{,}5 = 600\\,\\mathrm{kg} \\).",
+        "\\( \\frac{600}{75} = 8 \\) osób."
+      ],
+      "answer": "Tratwa utrzyma 8 osób (w granicznym przypadku)."
+    }
+  ],
+  "termodynamika/cieplo-wlasciwe": [
+    {
+      "title": "Czajnik elektryczny",
+      "tresc": "Czajnik o mocy 2000 W podgrzewa 1,5 kg wody od 20°C do 100°C. Ile to potrwa, jeśli straty pomijamy? Ciepło właściwe wody 4200 J/(kg·K).",
+      "steps": [
+        "Potrzebne ciepło: \\( Q = 1{,}5 \\cdot 4200 \\cdot 80 = 504000\\,\\mathrm{J} \\).",
+        "Czas: \\( t = \\frac{Q}{P} = \\frac{504000}{2000} = 252\\,\\mathrm{s} \\)."
+      ],
+      "answer": "Woda zagotuje się po 252 s, czyli po około 4 minutach."
+    },
+    {
+      "title": "Hamowanie grzeje tarcze",
+      "tresc": "Samochód o masie 1000 kg hamuje od 30 m/s do zera. Cała energia trafia do tarcz hamulcowych o łącznej masie 30 kg i cieple właściwym 460 J/(kg·K). O ile wzrośnie ich temperatura?",
+      "steps": [
+        "Energia kinetyczna: \\( E = \\frac{1000 \\cdot 30^2}{2} = 450000\\,\\mathrm{J} \\).",
+        "\\( \\Delta T = \\frac{Q}{mc} = \\frac{450000}{30 \\cdot 460} \\approx 33\\,\\mathrm{K} \\)."
+      ],
+      "answer": "Tarcze ogrzeją się o około 33 K."
+    }
+  ],
+  "termodynamika/bilans-cieplny": [
+    {
+      "title": "Ile gorącej wody dolać",
+      "tresc": "Do wanny z 60 kg wody o temperaturze 20°C trzeba dolać wody o temperaturze 70°C, żeby otrzymać 40°C. Ile kilogramów gorącej wody potrzeba?",
+      "steps": [
+        "Ciepło oddane równa się pobranemu, a ciepło właściwe się skraca: \\( m(70 - 40) = 60(40 - 20) \\).",
+        "\\( m = \\frac{1200}{30} = 40\\,\\mathrm{kg} \\)."
+      ],
+      "answer": "Trzeba dolać 40 kg gorącej wody."
+    },
+    {
+      "title": "Ciepło właściwe nieznanego metalu",
+      "tresc": "Kawałek metalu o masie 0,3 kg i temperaturze 90°C wrzucono do 0,2 kg wody o temperaturze 18°C. Temperatura ustaliła się na 27°C. Oblicz ciepło właściwe metalu. Ciepło właściwe wody 4200 J/(kg·K).",
+      "steps": [
+        "Woda pobrała: \\( Q = 0{,}2 \\cdot 4200 \\cdot 9 = 7560\\,\\mathrm{J} \\).",
+        "Metal oddał tyle samo, stygnąc o 63 K: \\( c = \\frac{7560}{0{,}3 \\cdot 63} = 400\\,\\mathrm{J/(kg\\cdot K)} \\)."
+      ],
+      "answer": "Ciepło właściwe metalu wynosi 400 J/(kg·K)."
+    }
+  ],
+  "termodynamika/przemiany-fazowe": [
+    {
+      "title": "Lód prosto z zamrażarki",
+      "tresc": "Ile ciepła trzeba, żeby 0,1 kg lodu o temperaturze −20°C zamienić w wodę o temperaturze 0°C? Ciepło właściwe lodu 2100 J/(kg·K), ciepło topnienia 334 000 J/kg.",
+      "steps": [
+        "Ogrzanie lodu do 0°C: \\( Q_1 = 0{,}1 \\cdot 2100 \\cdot 20 = 4200\\,\\mathrm{J} \\).",
+        "Topnienie: \\( Q_2 = 0{,}1 \\cdot 334000 = 33400\\,\\mathrm{J} \\).",
+        "Razem: \\( Q = 37600\\,\\mathrm{J} = 37{,}6\\,\\mathrm{kJ} \\)."
+      ],
+      "answer": "Potrzeba 37,6 kJ ciepła."
+    },
+    {
+      "title": "Czemu para parzy mocniej niż woda",
+      "tresc": "Porównaj ciepło oddane skórze przez 1 g pary o temperaturze 100°C i 1 g wody o temperaturze 100°C, gdy stygną do 40°C. Ciepło parowania 2,26·10⁶ J/kg, ciepło właściwe wody 4200 J/(kg·K).",
+      "steps": [
+        "Woda oddaje: \\( 0{,}001 \\cdot 4200 \\cdot 60 = 252\\,\\mathrm{J} \\).",
+        "Para najpierw się skrapla: \\( 0{,}001 \\cdot 2{,}26\\cdot 10^6 = 2260\\,\\mathrm{J} \\), a potem stygnie jak woda: razem \\( 2512\\,\\mathrm{J} \\).",
+        "\\( \\frac{2512}{252} \\approx 10 \\) razy więcej."
+      ],
+      "answer": "Para oddaje około 10 razy więcej ciepła."
+    }
+  ],
+  "termodynamika/zasady-termodynamiki": [
+    {
+      "title": "Sprawność z bilansu ciepła",
+      "tresc": "Silnik w jednym cyklu pobiera 800 J ciepła, a do chłodnicy oddaje 600 J. Oblicz pracę i sprawność.",
+      "steps": [
+        "Praca w cyklu to różnica ciepła: \\( W = 800 - 600 = 200\\,\\mathrm{J} \\).",
+        "\\( \\eta = \\frac{W}{Q_p} = \\frac{200}{800} = 0{,}25 \\)."
+      ],
+      "answer": "Praca wynosi 200 J, a sprawność 25%."
+    },
+    {
+      "title": "Gaz sprężany bez wymiany ciepła",
+      "tresc": "Gaz sprężono adiabatycznie, wykonując nad nim pracę 300 J. O ile wzrosła temperatura, jeśli były to 2 mole gazu jednoatomowego? R = 8,31 J/(mol·K).",
+      "steps": [
+        "Brak wymiany ciepła, więc \\( \\Delta U = W = 300\\,\\mathrm{J} \\).",
+        "Dla gazu jednoatomowego \\( \\Delta U = \\frac{3}{2}nR\\Delta T \\).",
+        "\\( \\Delta T = \\frac{2 \\cdot 300}{3 \\cdot 2 \\cdot 8{,}31} \\approx 12\\,\\mathrm{K} \\)."
+      ],
+      "answer": "Temperatura wzrosła o około 12 K."
+    }
+  ],
+  "gazy-przemiany/rownanie-clapeyrona": [
+    {
+      "title": "Butla po zużyciu części gazu",
+      "tresc": "W butli jest gaz pod ciśnieniem 15 MPa w temperaturze 300 K. Zużyto 40% gazu, a temperatura spadła do 280 K. Jakie jest teraz ciśnienie?",
+      "steps": [
+        "Objętość butli się nie zmienia: \\( \\frac{p_2}{p_1} = \\frac{n_2 T_2}{n_1 T_1} \\).",
+        "Zostało 60% gazu: \\( p_2 = 15 \\cdot 0{,}6 \\cdot \\frac{280}{300} = 8{,}4\\,\\mathrm{MPa} \\)."
+      ],
+      "answer": "Ciśnienie w butli wynosi 8,4 MPa."
+    },
+    {
+      "title": "Gęstość powietrza",
+      "tresc": "Oblicz gęstość powietrza w temperaturze 300 K pod ciśnieniem 100 kPa. Masa molowa powietrza 0,029 kg/mol, R = 8,31 J/(mol·K).",
+      "steps": [
+        "Z równania Clapeyrona i \\( n = \\frac{m}{M} \\): \\( \\rho = \\frac{m}{V} = \\frac{pM}{RT} \\).",
+        "\\( \\rho = \\frac{10^5 \\cdot 0{,}029}{8{,}31 \\cdot 300} \\approx 1{,}16\\,\\mathrm{kg/m^3} \\)."
+      ],
+      "answer": "Gęstość powietrza wynosi około 1,16 kg/m³."
+    }
+  ],
+  "gazy-przemiany/przemiana-izotermiczna": [
+    {
+      "title": "Pęcherzyk powietrza z dna jeziora",
+      "tresc": "Pęcherzyk powietrza wypływa z głębokości 20 m na powierzchnię. Ile razy wzrośnie jego objętość, jeśli temperatura się nie zmienia? Ciśnienie atmosferyczne 100 kPa, gęstość wody 1000 kg/m³. Przyjmij g = 10 m/s².",
+      "steps": [
+        "Ciśnienie na dnie: \\( p_1 = 100\\,\\mathrm{kPa} + \\rho g h = 100 + 200 = 300\\,\\mathrm{kPa} \\).",
+        "Przemiana izotermiczna: \\( p_1 V_1 = p_2 V_2 \\), więc \\( \\frac{V_2}{V_1} = \\frac{300}{100} = 3 \\)."
+      ],
+      "answer": "Objętość pęcherzyka wzrośnie 3 razy."
+    },
+    {
+      "title": "Pompowanie dętki",
+      "tresc": "Pompka mieści 0,5 dm³ powietrza o ciśnieniu 100 kPa. Ile ruchów trzeba, żeby w pustej dętce o objętości 2 dm³ uzyskać ciśnienie 300 kPa? Temperatura jest stała.",
+      "steps": [
+        "Powietrze potrzebne w dętce: \\( pV = 300 \\cdot 2 = 600 \\) (kPa·dm³).",
+        "Jeden ruch dostarcza \\( 100 \\cdot 0{,}5 = 50 \\) (kPa·dm³).",
+        "\\( \\frac{600}{50} = 12 \\) ruchów."
+      ],
+      "answer": "Potrzeba 12 ruchów pompki."
+    }
+  ],
+  "gazy-przemiany/przemiana-izobaryczna": [
+    {
+      "title": "Balon na słońcu",
+      "tresc": "Balon ma w cieniu objętość 3 dm³ i temperaturę 17°C. Na słońcu ogrzał się do 46°C przy stałym ciśnieniu. Oblicz nową objętość.",
+      "steps": [
+        "Temperatury trzeba zamienić na kelwiny: \\( T_1 = 290\\,\\mathrm{K} \\), \\( T_2 = 319\\,\\mathrm{K} \\).",
+        "\\( V_2 = V_1\\frac{T_2}{T_1} = 3 \\cdot \\frac{319}{290} = 3{,}3\\,\\mathrm{dm^3} \\)."
+      ],
+      "answer": "Balon będzie miał objętość 3,3 dm³."
+    },
+    {
+      "title": "Ciepło w przemianie izobarycznej",
+      "tresc": "Gaz jednoatomowy przy stałym ciśnieniu wykonał pracę 400 J. Ile ciepła pobrał?",
+      "steps": [
+        "Praca: \\( W = p\\Delta V = nR\\Delta T = 400\\,\\mathrm{J} \\).",
+        "Zmiana energii wewnętrznej: \\( \\Delta U = \\frac{3}{2}nR\\Delta T = 600\\,\\mathrm{J} \\).",
+        "\\( Q = \\Delta U + W = 600 + 400 = 1000\\,\\mathrm{J} \\)."
+      ],
+      "answer": "Gaz pobrał 1000 J ciepła."
+    }
+  ],
+  "gazy-przemiany/przemiana-izochoryczna": [
+    {
+      "title": "Opona po jeździe",
+      "tresc": "Rano opona ma temperaturę 7°C i ciśnienie 280 kPa. Po jeździe nagrzała się do 47°C. Oblicz ciśnienie, jeśli objętość się nie zmieniła.",
+      "steps": [
+        "W kelwinach: \\( T_1 = 280\\,\\mathrm{K} \\), \\( T_2 = 320\\,\\mathrm{K} \\).",
+        "\\( p_2 = p_1\\frac{T_2}{T_1} = 280 \\cdot \\frac{320}{280} = 320\\,\\mathrm{kPa} \\)."
+      ],
+      "answer": "Ciśnienie w oponie wzrośnie do 320 kPa."
+    },
+    {
+      "title": "Ciepło przy stałej objętości",
+      "tresc": "W zamkniętym zbiorniku są 3 mole gazu jednoatomowego. Ile ciepła trzeba dostarczyć, żeby ogrzać go o 50 K? R = 8,31 J/(mol·K).",
+      "steps": [
+        "Objętość jest stała, więc gaz nie wykonuje pracy i \\( Q = \\Delta U \\).",
+        "\\( Q = \\frac{3}{2}nR\\Delta T = 1{,}5 \\cdot 3 \\cdot 8{,}31 \\cdot 50 \\approx 1870\\,\\mathrm{J} \\)."
+      ],
+      "answer": "Trzeba dostarczyć około 1870 J ciepła."
+    }
+  ],
+  "elektrostatyka/prawo-coulomba": [
+    {
+      "title": "Zetknięcie kulek",
+      "tresc": "Dwie jednakowe metalowe kulki mają ładunki +6 µC i −2 µC. Zetknięto je i rozsunięto na 0,3 m. Jaką siłą działają na siebie? k = 9·10⁹ N·m²/C².",
+      "steps": [
+        "Po zetknięciu ładunek dzieli się po równo: \\( q = \\frac{6 - 2}{2} = 2\\,\\mathrm{\\mu C} \\) na każdej.",
+        "\\( F = k\\frac{q^2}{r^2} = 9\\cdot 10^9 \\cdot \\frac{(2\\cdot 10^{-6})^2}{0{,}09} = 0{,}4\\,\\mathrm{N} \\).",
+        "Oba ładunki są dodatnie, więc kulki się odpychają."
+      ],
+      "answer": "Kulki odpychają się siłą 0,4 N."
+    },
+    {
+      "title": "Zmiana odległości",
+      "tresc": "Dwa ładunki przyciągają się siłą 12 mN. Jaka będzie siła, gdy odległość wzrośnie dwukrotnie, a jeden z ładunków zwiększymy trzykrotnie?",
+      "steps": [
+        "\\( F \\sim \\frac{q_1 q_2}{r^2} \\).",
+        "Zmiana: \\( \\frac{3}{2^2} = 0{,}75 \\).",
+        "\\( F = 0{,}75 \\cdot 12 = 9\\,\\mathrm{mN} \\)."
+      ],
+      "answer": "Siła wyniesie 9 mN."
+    }
+  ],
+  "elektrostatyka/natezenie-pola": [
+    {
+      "title": "Pole w środku między ładunkami",
+      "tresc": "Ładunki +4 µC i −4 µC są oddalone o 0,6 m. Oblicz natężenie pola w połowie odległości między nimi. k = 9·10⁹ N·m²/C².",
+      "steps": [
+        "Od każdego ładunku do środka jest 0,3 m: \\( E_1 = 9\\cdot 10^9 \\cdot \\frac{4\\cdot 10^{-6}}{0{,}09} = 4\\cdot 10^5\\,\\mathrm{N/C} \\).",
+        "Pole ładunku dodatniego i ujemnego ma tam ten sam zwrot, więc się dodają.",
+        "\\( E = 2 \\cdot 4\\cdot 10^5 = 8\\cdot 10^5\\,\\mathrm{N/C} \\)."
+      ],
+      "answer": "Natężenie pola wynosi 8·10⁵ N/C i jest zwrócone do ładunku ujemnego."
+    },
+    {
+      "title": "Gdzie pole znika",
+      "tresc": "Ładunki dodatnie q i 4q są oddalone o 30 cm. W jakiej odległości od mniejszego ładunku natężenie pola jest równe zeru?",
+      "steps": [
+        "Punkt leży między ładunkami, bo tylko tam pola mają przeciwne zwroty: \\( \\frac{q}{x^2} = \\frac{4q}{(30 - x)^2} \\).",
+        "Pierwiastkujemy: \\( 30 - x = 2x \\).",
+        "\\( x = 10\\,\\mathrm{cm} \\)."
+      ],
+      "answer": "Pole znika 10 cm od mniejszego ładunku."
+    }
+  ],
+  "elektrostatyka/kondensatory": [
+    {
+      "title": "Kondensator odłączony od baterii",
+      "tresc": "Naładowany kondensator płaski odłączono od baterii, a potem dwukrotnie zwiększono odległość między płytkami. Napięcie wynosiło 50 V. Ile wynosi teraz?",
+      "steps": [
+        "Po odłączeniu ładunek \\( Q \\) nie może się zmienić.",
+        "Pojemność \\( C = \\frac{\\varepsilon_0 S}{d} \\) maleje 2 razy.",
+        "\\( U = \\frac{Q}{C} \\) rośnie 2 razy: \\( U = 100\\,\\mathrm{V} \\)."
+      ],
+      "answer": "Napięcie wzrośnie do 100 V."
+    },
+    {
+      "title": "Dwa kondensatory szeregowo",
+      "tresc": "Kondensatory 3 µF i 6 µF połączono szeregowo i podłączono do 18 V. Oblicz ładunek na każdym z nich.",
+      "steps": [
+        "Pojemność zastępcza: \\( \\frac{1}{C} = \\frac{1}{3} + \\frac{1}{6} = \\frac{1}{2} \\), więc \\( C = 2\\,\\mathrm{\\mu F} \\).",
+        "Przy połączeniu szeregowym ładunki są równe: \\( Q = CU = 2 \\cdot 18 = 36\\,\\mathrm{\\mu C} \\)."
+      ],
+      "answer": "Na każdym kondensatorze jest ładunek 36 µC."
+    }
+  ],
+  "elektrostatyka/pole-jednorodne": [
+    {
+      "title": "Wisząca kropla",
+      "tresc": "Naelektryzowana kropla o masie 1,6·10⁻¹⁵ kg wisi nieruchomo w pionowym polu elektrycznym o natężeniu 5·10⁴ N/C. Oblicz jej ładunek i liczbę nadmiarowych elektronów. e = 1,6·10⁻¹⁹ C. Przyjmij g = 10 m/s².",
+      "steps": [
+        "Równowaga: \\( qE = mg \\).",
+        "\\( q = \\frac{1{,}6\\cdot 10^{-15} \\cdot 10}{5\\cdot 10^4} = 3{,}2\\cdot 10^{-19}\\,\\mathrm{C} \\).",
+        "\\( \\frac{q}{e} = 2 \\) elektrony."
+      ],
+      "answer": "Ładunek kropli to 3,2·10⁻¹⁹ C, czyli 2 elektrony."
+    },
+    {
+      "title": "Praca przy przesunięciu ładunku",
+      "tresc": "W polu jednorodnym o natężeniu 2000 V/m przesunięto ładunek 5 µC o 0,1 m wzdłuż linii pola. Oblicz pracę sił pola.",
+      "steps": [
+        "Napięcie między punktami: \\( U = Ed = 2000 \\cdot 0{,}1 = 200\\,\\mathrm{V} \\).",
+        "\\( W = qU = 5\\cdot 10^{-6} \\cdot 200 = 10^{-3}\\,\\mathrm{J} = 1\\,\\mathrm{mJ} \\)."
+      ],
+      "answer": "Siły pola wykonają pracę 1 mJ."
+    }
+  ],
+  "prad-elektryczny/prawo-ohma": [
+    {
+      "title": "Rozciągnięty drut",
+      "tresc": "Drut o oporze 2 Ω rozciągnięto tak, że jego długość wzrosła dwukrotnie (objętość się nie zmieniła). Oblicz nowy opór.",
+      "steps": [
+        "Przy stałej objętości dwa razy dłuższy drut ma dwa razy mniejszy przekrój.",
+        "\\( R = \\rho\\frac{l}{S} \\) rośnie więc \\( 2 \\cdot 2 = 4 \\) razy.",
+        "\\( R = 8\\,\\mathrm{\\Omega } \\)."
+      ],
+      "answer": "Opór wzrośnie do 8 Ω."
+    },
+    {
+      "title": "Ładunek z natężenia",
+      "tresc": "Przez przewód płynie prąd 0,8 A przez 5 minut. Ile elektronów przepłynie przez jego przekrój? e = 1,6·10⁻¹⁹ C.",
+      "steps": [
+        "\\( q = It = 0{,}8 \\cdot 300 = 240\\,\\mathrm{C} \\).",
+        "\\( N = \\frac{q}{e} = \\frac{240}{1{,}6\\cdot 10^{-19}} = 1{,}5\\cdot 10^{21} \\)."
+      ],
+      "answer": "Przepłynie 1,5·10²¹ elektronów."
+    }
+  ],
+  "prad-elektryczny/moc-i-praca-pradu": [
+    {
+      "title": "Grzejnik przy niższym napięciu",
+      "tresc": "Grzejnik ma moc 2000 W przy 230 V. Jaką moc będzie miał przy 115 V, jeśli jego opór się nie zmieni?",
+      "steps": [
+        "\\( P = \\frac{U^2}{R} \\), więc przy stałym oporze moc zależy od kwadratu napięcia.",
+        "Napięcie spadło 2 razy, a moc \\( 2^2 = 4 \\) razy.",
+        "\\( P = 500\\,\\mathrm{W} \\)."
+      ],
+      "answer": "Grzejnik będzie miał moc 500 W."
+    },
+    {
+      "title": "Straty w przewodach",
+      "tresc": "Linią o oporze 5 Ω przesyłamy moc 10 kW. Oblicz moc traconą w przewodach przy napięciu 1 kV i przy 10 kV.",
+      "steps": [
+        "Natężenie: \\( I_1 = \\frac{10000}{1000} = 10\\,\\mathrm{A} \\), \\( I_2 = \\frac{10000}{10000} = 1\\,\\mathrm{A} \\).",
+        "Straty \\( P = I^2R \\): \\( 10^2 \\cdot 5 = 500\\,\\mathrm{W} \\) oraz \\( 1^2 \\cdot 5 = 5\\,\\mathrm{W} \\).",
+        "10 razy wyższe napięcie daje 100 razy mniejsze straty."
+      ],
+      "answer": "Straty wynoszą 500 W przy 1 kV i 5 W przy 10 kV."
+    }
+  ],
+  "prad-elektryczny/laczenie-opornikow": [
+    {
+      "title": "Żarówki szeregowo",
+      "tresc": "Dwie żarówki o oporach 20 Ω i 60 Ω połączono szeregowo i podłączono do 24 V. Która świeci jaśniej i jaką ma moc?",
+      "steps": [
+        "Natężenie jest wspólne: \\( I = \\frac{24}{80} = 0{,}3\\,\\mathrm{A} \\).",
+        "Moce: \\( P_1 = 0{,}3^2 \\cdot 20 = 1{,}8\\,\\mathrm{W} \\), \\( P_2 = 0{,}3^2 \\cdot 60 = 5{,}4\\,\\mathrm{W} \\).",
+        "W połączeniu szeregowym jaśniej świeci żarówka o większym oporze."
+      ],
+      "answer": "Jaśniej świeci żarówka 60 Ω, jej moc to 5,4 W."
+    },
+    {
+      "title": "Trzy jednakowe oporniki",
+      "tresc": "Z trzech oporników po 6 Ω zbuduj układ o oporze 9 Ω. Jak je połączyć?",
+      "steps": [
+        "Trzy szeregowo dają 18 Ω, trzy równolegle 2 Ω, więc potrzebny jest układ mieszany.",
+        "Dwa równolegle: \\( \\frac{6}{2} = 3\\,\\mathrm{\\Omega } \\).",
+        "Trzeci szeregowo: \\( 3 + 6 = 9\\,\\mathrm{\\Omega } \\)."
+      ],
+      "answer": "Dwa oporniki łączymy równolegle, a trzeci do nich szeregowo. Opór wynosi 9 Ω."
+    }
+  ],
+  "prad-elektryczny/obwody-z-sem": [
+    {
+      "title": "SEM i opór z dwóch pomiarów",
+      "tresc": "Przy prądzie 1 A napięcie na zaciskach baterii wynosi 8,5 V, a przy 3 A spada do 7,5 V. Oblicz opór wewnętrzny i SEM.",
+      "steps": [
+        "\\( U = \\varepsilon - Ir \\). Odejmujemy równania: \\( 8{,}5 - 7{,}5 = (3 - 1)r \\).",
+        "\\( r = 0{,}5\\,\\mathrm{\\Omega } \\).",
+        "\\( \\varepsilon = 8{,}5 + 1 \\cdot 0{,}5 = 9\\,\\mathrm{V} \\)."
+      ],
+      "answer": "Opór wewnętrzny wynosi 0,5 Ω, a SEM 9 V."
+    },
+    {
+      "title": "Prąd zwarcia",
+      "tresc": "Akumulator ma SEM 12 V i opór wewnętrzny 0,02 Ω. Oblicz natężenie prądu przy zwarciu.",
+      "steps": [
+        "Przy zwarciu opór zewnętrzny jest równy zeru: \\( I = \\frac{\\varepsilon}{r} \\).",
+        "\\( I = \\frac{12}{0{,}02} = 600\\,\\mathrm{A} \\). Taki prąd grozi pożarem i poparzeniem."
+      ],
+      "answer": "Prąd zwarcia wynosi 600 A."
+    }
+  ],
+  "magnetyzm/sila-lorentza": [
+    {
+      "title": "Selektor prędkości",
+      "tresc": "Cząstki przelatują przez prostopadłe do siebie pola: elektryczne 6·10⁴ V/m i magnetyczne 0,2 T. Przy jakiej prędkości lecą po linii prostej?",
+      "steps": [
+        "Siła elektryczna równoważy magnetyczną: \\( qE = qvB \\).",
+        "\\( v = \\frac{E}{B} = \\frac{6\\cdot 10^4}{0{,}2} = 3\\cdot 10^5\\,\\mathrm{m/s} \\). Wynik nie zależy od ładunku ani masy."
+      ],
+      "answer": "Cząstki muszą mieć prędkość 3·10⁵ m/s."
+    },
+    {
+      "title": "Praca siły Lorentza",
+      "tresc": "Elektron z prędkością 10⁶ m/s wlatuje prostopadle w pole magnetyczne. Jaką prędkość ma po 1 µs ruchu w tym polu?",
+      "steps": [
+        "Siła Lorentza jest zawsze prostopadła do prędkości, więc nie wykonuje pracy.",
+        "Energia kinetyczna się nie zmienia, zmienia się tylko kierunek prędkości."
+      ],
+      "answer": "Wartość prędkości się nie zmieni i nadal wynosi 10⁶ m/s."
+    }
+  ],
+  "magnetyzm/ruch-czastki-w-polu": [
+    {
+      "title": "Proton i cząstka alfa",
+      "tresc": "Proton i cząstka α (masa 4 razy większa, ładunek 2 razy większy) wlatują z tą samą prędkością prostopadle do pola. Ile razy większy promień ma tor cząstki α?",
+      "steps": [
+        "\\( r = \\frac{mv}{qB} \\), więc przy tej samej prędkości i polu liczy się \\( \\frac{m}{q} \\).",
+        "\\( \\frac{r_\\alpha}{r_p} = \\frac{4}{2} = 2 \\)."
+      ],
+      "answer": "Promień toru cząstki α jest 2 razy większy."
+    },
+    {
+      "title": "Rozpędzony elektron w polu",
+      "tresc": "Elektron rozpędzono do 2·10⁷ m/s i wpuszczono prostopadle w pole o indukcji 2 mT. Oblicz promień toru. m = 9,1·10⁻³¹ kg, e = 1,6·10⁻¹⁹ C.",
+      "steps": [
+        "\\( r = \\frac{mv}{eB} = \\frac{9{,}1\\cdot 10^{-31} \\cdot 2\\cdot 10^7}{1{,}6\\cdot 10^{-19} \\cdot 2\\cdot 10^{-3}} \\).",
+        "\\( r = \\frac{1{,}82\\cdot 10^{-23}}{3{,}2\\cdot 10^{-22}} \\approx 0{,}057\\,\\mathrm{m} \\)."
+      ],
+      "answer": "Promień toru wynosi około 0,057 m, czyli 5,7 cm."
+    }
+  ],
+  "magnetyzm/sila-elektrodynamiczna": [
+    {
+      "title": "Przewodnik unoszony przez pole",
+      "tresc": "Poziomy przewodnik o długości 0,5 m i masie 20 g wisi nieruchomo w poziomym polu magnetycznym 0,1 T, prostopadłym do przewodnika. Jaki płynie w nim prąd? Przyjmij g = 10 m/s².",
+      "steps": [
+        "Siła elektrodynamiczna równoważy ciężar: \\( BIl = mg \\).",
+        "\\( I = \\frac{0{,}02 \\cdot 10}{0{,}1 \\cdot 0{,}5} = 4\\,\\mathrm{A} \\)."
+      ],
+      "answer": "W przewodniku płynie prąd 4 A."
+    },
+    {
+      "title": "Przewodnik ustawiony skośnie",
+      "tresc": "Przewodnik o długości 0,8 m z prądem 3 A tworzy z liniami pola 0,5 T kąt 30°. Oblicz siłę elektrodynamiczną.",
+      "steps": [
+        "\\( F = BIl\\sin\\alpha \\).",
+        "\\( F = 0{,}5 \\cdot 3 \\cdot 0{,}8 \\cdot 0{,}5 = 0{,}6\\,\\mathrm{N} \\)."
+      ],
+      "answer": "Na przewodnik działa siła 0,6 N."
+    }
+  ],
+  "magnetyzm/pole-przewodnika": [
+    {
+      "title": "Pole między dwoma przewodnikami",
+      "tresc": "Dwa długie równoległe przewodniki są odległe o 10 cm i płyną w nich prądy 5 A w przeciwne strony. Oblicz indukcję w połowie odległości. μ₀ = 4π·10⁻⁷ T·m/A.",
+      "steps": [
+        "Każdy przewodnik daje: \\( B_1 = \\frac{\\mu_0 I}{2\\pi r} = \\frac{2\\cdot 10^{-7} \\cdot 5}{0{,}05} = 2\\cdot 10^{-5}\\,\\mathrm{T} \\).",
+        "Przy prądach przeciwnych pola między przewodnikami mają ten sam zwrot, więc się dodają.",
+        "\\( B = 4\\cdot 10^{-5}\\,\\mathrm{T} \\)."
+      ],
+      "answer": "Indukcja wynosi 4·10⁻⁵ T."
+    },
+    {
+      "title": "W jakiej odległości",
+      "tresc": "W jakiej odległości od długiego przewodnika z prądem 25 A indukcja równa się 50 µT, czyli tyle, ile mniej więcej pole Ziemi? μ₀ = 4π·10⁻⁷ T·m/A.",
+      "steps": [
+        "\\( r = \\frac{\\mu_0 I}{2\\pi B} = \\frac{2\\cdot 10^{-7} \\cdot 25}{5\\cdot 10^{-5}} = 0{,}1\\,\\mathrm{m} \\)."
+      ],
+      "answer": "W odległości 0,1 m, czyli 10 cm."
+    }
+  ],
+  "indukcja-elektromagnetyczna/prawo-faradaya": [
+    {
+      "title": "Obrót ramki",
+      "tresc": "Ramka o polu 0,02 m² i 100 zwojach stoi prostopadle do pola 0,3 T. Obrócono ją o 90° w czasie 0,1 s. Oblicz średnią SEM.",
+      "steps": [
+        "Strumień przez jeden zwój zmienia się od \\( BS = 0{,}006\\,\\mathrm{Wb} \\) do zera.",
+        "\\( \\varepsilon = N\\frac{\\Delta\\Phi}{\\Delta t} = 100 \\cdot \\frac{0{,}006}{0{,}1} = 6\\,\\mathrm{V} \\)."
+      ],
+      "answer": "Średnia SEM wynosi 6 V."
+    },
+    {
+      "title": "Ładunek w obwodzie",
+      "tresc": "Strumień przez pojedynczą ramkę o oporze 0,5 Ω zmalał o 0,02 Wb. Jaki ładunek przez nią przepłynął?",
+      "steps": [
+        "\\( q = I\\Delta t = \\frac{\\varepsilon}{R}\\Delta t = \\frac{\\Delta\\Phi}{R} \\). Czas się skraca.",
+        "\\( q = \\frac{0{,}02}{0{,}5} = 0{,}04\\,\\mathrm{C} \\)."
+      ],
+      "answer": "Przepłynął ładunek 0,04 C, niezależnie od czasu zmiany."
+    }
+  ],
+  "indukcja-elektromagnetyczna/sem-indukcji-przewodnika": [
+    {
+      "title": "Siła potrzebna do ciągnięcia pręta",
+      "tresc": "Pręt o długości 0,4 m ślizga się po szynach z prędkością 5 m/s w polu 0,5 T prostopadłym do szyn. Opór obwodu to 0,2 Ω. Jaką siłą trzeba ciągnąć pręt? Tarcie pomijamy.",
+      "steps": [
+        "\\( \\varepsilon = Blv = 0{,}5 \\cdot 0{,}4 \\cdot 5 = 1\\,\\mathrm{V} \\), więc \\( I = \\frac{1}{0{,}2} = 5\\,\\mathrm{A} \\).",
+        "Zgodnie z regułą Lenza pole hamuje pręt siłą \\( F = BIl \\).",
+        "\\( F = 0{,}5 \\cdot 5 \\cdot 0{,}4 = 1\\,\\mathrm{N} \\)."
+      ],
+      "answer": "Pręt trzeba ciągnąć siłą 1 N."
+    },
+    {
+      "title": "Skrzydła samolotu",
+      "tresc": "Samolot o rozpiętości skrzydeł 60 m leci poziomo z prędkością 250 m/s. Pionowa składowa pola Ziemi wynosi 4·10⁻⁵ T. Oblicz napięcie między końcami skrzydeł.",
+      "steps": [
+        "\\( \\varepsilon = Blv = 4\\cdot 10^{-5} \\cdot 60 \\cdot 250 \\).",
+        "\\( \\varepsilon = 0{,}6\\,\\mathrm{V} \\)."
+      ],
+      "answer": "Między końcami skrzydeł powstaje napięcie 0,6 V."
+    }
+  ],
+  "indukcja-elektromagnetyczna/transformator": [
+    {
+      "title": "Ładowarka",
+      "tresc": "Transformator obniża napięcie z 230 V do 11,5 V. Uzwojenie wtórne ma 60 zwojów. Ile zwojów ma pierwotne?",
+      "steps": [
+        "\\( \\frac{N_1}{N_2} = \\frac{U_1}{U_2} = \\frac{230}{11{,}5} = 20 \\).",
+        "\\( N_1 = 20 \\cdot 60 = 1200 \\)."
+      ],
+      "answer": "Uzwojenie pierwotne ma 1200 zwojów."
+    },
+    {
+      "title": "Transformator ze stratami",
+      "tresc": "Transformator pobiera z sieci 230 V prąd 0,5 A, a oddaje 5 A przy napięciu 20 V. Oblicz jego sprawność.",
+      "steps": [
+        "Moc pobierana: \\( P_1 = 230 \\cdot 0{,}5 = 115\\,\\mathrm{W} \\).",
+        "Moc oddawana: \\( P_2 = 20 \\cdot 5 = 100\\,\\mathrm{W} \\).",
+        "\\( \\eta = \\frac{100}{115} \\approx 0{,}87 \\)."
+      ],
+      "answer": "Sprawność wynosi około 87%."
+    }
+  ],
+  "indukcja-elektromagnetyczna/samoindukcja": [
+    {
+      "title": "Iskra przy wyłączaniu",
+      "tresc": "W cewce o indukcyjności 0,5 H płynie prąd 2 A. Po otwarciu wyłącznika zanika w czasie 1 ms. Oblicz średnią SEM samoindukcji.",
+      "steps": [
+        "\\( \\varepsilon = L\\frac{\\Delta I}{\\Delta t} = 0{,}5 \\cdot \\frac{2}{0{,}001} = 1000\\,\\mathrm{V} \\).",
+        "Dlatego przy wyłączaniu urządzeń z cewką może przeskoczyć iskra."
+      ],
+      "answer": "Średnia SEM wynosi 1000 V."
+    },
+    {
+      "title": "Indukcyjność z pomiaru",
+      "tresc": "Gdy prąd w cewce rośnie o 0,6 A w ciągu 0,02 s, powstaje SEM 3 V. Oblicz indukcyjność cewki.",
+      "steps": [
+        "\\( L = \\varepsilon\\frac{\\Delta t}{\\Delta I} \\).",
+        "\\( L = 3 \\cdot \\frac{0{,}02}{0{,}6} = 0{,}1\\,\\mathrm{H} \\)."
+      ],
+      "answer": "Indukcyjność cewki wynosi 0,1 H."
+    }
+  ],
+  "optyka-geometryczna/prawo-zalamania": [
+    {
+      "title": "Współczynnik z dwóch kątów",
+      "tresc": "Światło pada z powietrza na nieznaną ciecz pod kątem 60° i załamuje się pod kątem 40° (do normalnej). Oblicz współczynnik załamania cieczy.",
+      "steps": [
+        "\\( n = \\frac{\\sin\\alpha}{\\sin\\beta} \\).",
+        "\\( n = \\frac{\\sin 60^\\circ}{\\sin 40^\\circ} = \\frac{0{,}866}{0{,}643} \\approx 1{,}35 \\)."
+      ],
+      "answer": "Współczynnik załamania wynosi około 1,35."
+    },
+    {
+      "title": "Długość fali w szkle",
+      "tresc": "Światło o długości fali 600 nm w próżni wchodzi do szkła o współczynniku 1,5. Oblicz długość fali w szkle. Czy zmieni się barwa?",
+      "steps": [
+        "Częstotliwość się nie zmienia, a prędkość maleje \\( n \\) razy, więc \\( \\lambda_n = \\frac{\\lambda}{n} \\).",
+        "\\( \\lambda_n = \\frac{600}{1{,}5} = 400\\,\\mathrm{nm} \\).",
+        "O barwie decyduje częstotliwość, więc barwa się nie zmieni."
+      ],
+      "answer": "W szkle fala ma długość 400 nm, a barwa się nie zmienia."
+    }
+  ],
+  "optyka-geometryczna/calkowite-wewnetrzne-odbicie": [
+    {
+      "title": "Światłowód",
+      "tresc": "Rdzeń światłowodu ma współczynnik 1,50, a płaszcz 1,47. Oblicz kąt graniczny na granicy rdzeń-płaszcz.",
+      "steps": [
+        "\\( \\sin\\alpha_{gr} = \\frac{n_2}{n_1} = \\frac{1{,}47}{1{,}50} = 0{,}98 \\).",
+        "\\( \\alpha_{gr} \\approx 78{,}5^\\circ \\). Światło musi biec prawie równolegle do osi."
+      ],
+      "answer": "Kąt graniczny wynosi około 78,5°."
+    },
+    {
+      "title": "Krąg światła nad nurkiem",
+      "tresc": "Lampa leży na dnie basenu o głębokości 2 m. Jaki promień ma jasny krąg na powierzchni, przez który światło wychodzi z wody? n = 1,33.",
+      "steps": [
+        "Światło wychodzi tylko pod kątem mniejszym od granicznego: \\( \\sin\\alpha_{gr} = \\frac{1}{1{,}33} \\approx 0{,}752 \\), więc \\( \\alpha_{gr} \\approx 48{,}8^\\circ \\).",
+        "\\( r = h\\tan\\alpha_{gr} = 2 \\cdot 1{,}14 \\approx 2{,}3\\,\\mathrm{m} \\)."
+      ],
+      "answer": "Krąg ma promień około 2,3 m."
+    }
+  ],
+  "optyka-geometryczna/soczewki": [
+    {
+      "title": "Lupa",
+      "tresc": "Przedmiot leży 6 cm od soczewki skupiającej o ogniskowej 10 cm. Oblicz położenie i powiększenie obrazu.",
+      "steps": [
+        "\\( \\frac{1}{y} = \\frac{1}{f} - \\frac{1}{x} = \\frac{1}{10} - \\frac{1}{6} = -\\frac{1}{15} \\), więc \\( y = -15\\,\\mathrm{cm} \\).",
+        "Minus oznacza obraz pozorny, po tej samej stronie co przedmiot.",
+        "\\( p = \\frac{|y|}{x} = \\frac{15}{6} = 2{,}5 \\)."
+      ],
+      "answer": "Obraz jest pozorny, prosty, 15 cm od soczewki i powiększony 2,5 raza."
+    },
+    {
+      "title": "Obraz tej samej wielkości",
+      "tresc": "Soczewka skupiająca daje na ekranie obraz tej samej wielkości co przedmiot. Odległość przedmiotu od ekranu to 80 cm. Oblicz ogniskową.",
+      "steps": [
+        "Powiększenie 1 oznacza \\( x = y \\), więc \\( x = y = 40\\,\\mathrm{cm} \\).",
+        "\\( \\frac{1}{f} = \\frac{1}{40} + \\frac{1}{40} = \\frac{1}{20} \\).",
+        "\\( f = 20\\,\\mathrm{cm} \\)."
+      ],
+      "answer": "Ogniskowa wynosi 20 cm."
+    }
+  ],
+  "optyka-geometryczna/zwierciadla": [
+    {
+      "title": "Lusterko do makijażu",
+      "tresc": "Zwierciadło wklęsłe o ogniskowej 30 cm trzymasz 15 cm od twarzy. Oblicz powiększenie obrazu.",
+      "steps": [
+        "\\( \\frac{1}{y} = \\frac{1}{30} - \\frac{1}{15} = -\\frac{1}{30} \\), więc \\( y = -30\\,\\mathrm{cm} \\) (obraz pozorny).",
+        "\\( p = \\frac{30}{15} = 2 \\)."
+      ],
+      "answer": "Obraz jest prosty i powiększony 2 razy."
+    },
+    {
+      "title": "Lusterko w sklepie",
+      "tresc": "Zwierciadło wypukłe ma promień krzywizny 2 m. Klient stoi 4 m przed nim. Oblicz położenie i powiększenie obrazu.",
+      "steps": [
+        "Zwierciadło wypukłe ma ogniskową ujemną: \\( f = -\\frac{R}{2} = -1\\,\\mathrm{m} \\).",
+        "\\( \\frac{1}{y} = -1 - \\frac{1}{4} = -\\frac{5}{4} \\), więc \\( y = -0{,}8\\,\\mathrm{m} \\).",
+        "\\( p = \\frac{0{,}8}{4} = 0{,}2 \\)."
+      ],
+      "answer": "Obraz pozorny powstaje 0,8 m za zwierciadłem i jest pomniejszony, p = 0,2."
+    }
+  ],
+  "optyka-falowa/siatka-dyfrakcyjna": [
+    {
+      "title": "Widmo światła białego",
+      "tresc": "Na siatkę o stałej 2 µm pada światło białe (400-700 nm). Oblicz kąty dla fioletu i czerwieni w pierwszym rzędzie.",
+      "steps": [
+        "\\( \\sin\\theta = \\frac{\\lambda}{d} \\) dla \\( m = 1 \\).",
+        "Fiolet: \\( \\sin\\theta = \\frac{400}{2000} = 0{,}20 \\), \\( \\theta \\approx 11{,}5^\\circ \\).",
+        "Czerwień: \\( \\sin\\theta = \\frac{700}{2000} = 0{,}35 \\), \\( \\theta \\approx 20{,}5^\\circ \\)."
+      ],
+      "answer": "Fiolet widać pod kątem 11,5°, a czerwień pod kątem około 20,5°."
+    },
+    {
+      "title": "Ile rys ma siatka",
+      "tresc": "Światło o długości 500 nm daje maksimum drugiego rzędu pod kątem 30°. Ile rys na milimetr ma siatka?",
+      "steps": [
+        "\\( d = \\frac{m\\lambda}{\\sin\\theta} = \\frac{2 \\cdot 500}{0{,}5} = 2000\\,\\mathrm{nm} = 0{,}002\\,\\mathrm{mm} \\).",
+        "\\( N = \\frac{1}{0{,}002} = 500 \\) rys na milimetr."
+      ],
+      "answer": "Siatka ma 500 rys na milimetr."
+    }
+  ],
+  "optyka-falowa/doswiadczenie-younga": [
+    {
+      "title": "Doświadczenie w wodzie",
+      "tresc": "W doświadczeniu Younga odległość prążków w powietrzu wynosi 4 mm. Ile wyniesie po zanurzeniu całego układu w wodzie (n = 1,33)?",
+      "steps": [
+        "W wodzie długość fali maleje \\( n \\) razy.",
+        "\\( \\Delta x = \\frac{\\lambda L}{d} \\) maleje tak samo: \\( \\frac{4}{1{,}33} \\approx 3{,}0\\,\\mathrm{mm} \\)."
+      ],
+      "answer": "Prążki będą co około 3,0 mm."
+    },
+    {
+      "title": "Wzmocnienie czy wygaszenie",
+      "tresc": "Do punktu na ekranie światło z dwóch szczelin dociera z różnicą dróg 1500 nm. Długość fali to 600 nm. Czy będzie tam jasno, czy ciemno?",
+      "steps": [
+        "Dzielimy różnicę dróg przez długość fali: \\( \\frac{1500}{600} = 2{,}5 \\).",
+        "To nieparzysta wielokrotność połowy fali (\\( 5 \\cdot \\frac{\\lambda}{2} \\)), więc fale się wygaszają."
+      ],
+      "answer": "Będzie ciemno: różnica dróg to 2,5 długości fali."
+    }
+  ],
+  "optyka-falowa/interferencja-cienkich-warstw": [
+    {
+      "title": "Najcieńsza błona wzmacniająca czerwień",
+      "tresc": "Błona mydlana (n = 1,33) w powietrzu odbija najmocniej światło o długości 665 nm. Oblicz jej najmniejszą grubość.",
+      "steps": [
+        "Na jednej powierzchni faza zmienia się o pół fali, więc wzmocnienie w odbiciu zachodzi, gdy \\( 2nd = \\frac{\\lambda}{2} \\).",
+        "\\( d = \\frac{\\lambda}{4n} = \\frac{665}{4 \\cdot 1{,}33} = 125\\,\\mathrm{nm} \\)."
+      ],
+      "answer": "Najmniejsza grubość błony wynosi 125 nm."
+    },
+    {
+      "title": "Plama oleju na wodzie",
+      "tresc": "Warstwa oleju (n = 1,45) o grubości 200 nm leży na wodzie (n = 1,33). Jaką długość fali z zakresu widzialnego odbija najmocniej?",
+      "steps": [
+        "Faza zmienia się o pół fali tylko na granicy powietrze-olej, więc wzmocnienie: \\( 2nd = \\left(m + \\frac{1}{2}\\right)\\lambda \\).",
+        "\\( 2nd = 2 \\cdot 1{,}45 \\cdot 200 = 580\\,\\mathrm{nm} \\).",
+        "Dla \\( m = 0 \\): \\( \\lambda = 1160\\,\\mathrm{nm} \\) (podczerwień). Dla \\( m = 1 \\): \\( \\lambda = \\frac{580}{1{,}5} \\approx 387\\,\\mathrm{nm} \\), na skraju fioletu."
+      ],
+      "answer": "Najmocniej odbija się skrajny fiolet, około 387 nm."
+    }
+  ],
+  "fizyka-atomowa/efekt-fotoelektryczny": [
+    {
+      "title": "Napięcie hamujące",
+      "tresc": "Na metal o pracy wyjścia 2,3 eV padają fotony o energii 3,5 eV. Jakie napięcie zatrzyma najszybsze elektrony?",
+      "steps": [
+        "\\( E_{k,max} = 3{,}5 - 2{,}3 = 1{,}2\\,\\mathrm{eV} \\).",
+        "Napięcie hamujące: \\( eU = E_{k,max} \\), więc \\( U = 1{,}2\\,\\mathrm{V} \\)."
+      ],
+      "answer": "Elektrony zatrzyma napięcie 1,2 V."
+    },
+    {
+      "title": "Czy zajdzie zjawisko",
+      "tresc": "Czy światło czerwone o długości 700 nm wybije elektrony z metalu o pracy wyjścia 2,1 eV? Przyjmij hc = 1240 eV·nm.",
+      "steps": [
+        "Energia fotonu: \\( E = \\frac{1240}{700} \\approx 1{,}77\\,\\mathrm{eV} \\).",
+        "To mniej niż praca wyjścia 2,1 eV, więc elektrony nie zostaną wybite.",
+        "Silniejsza wiązka nic nie zmieni, bo energia pojedynczego fotonu pozostanie taka sama."
+      ],
+      "answer": "Nie: foton ma tylko 1,77 eV, a potrzeba 2,1 eV."
+    }
+  ],
+  "fizyka-atomowa/model-bohra": [
+    {
+      "title": "Ile linii widmowych",
+      "tresc": "Atomy wodoru wzbudzono do stanu n = 4. Ile różnych linii może pojawić się w widmie, gdy wracają do stanu podstawowego?",
+      "steps": [
+        "Każda para poziomów daje jedną linię.",
+        "Pary: 4→3, 4→2, 4→1, 3→2, 3→1, 2→1.",
+        "Razem \\( \\frac{4 \\cdot 3}{2} = 6 \\) linii."
+      ],
+      "answer": "Może pojawić się 6 linii."
+    },
+    {
+      "title": "Foton pochłonięty",
+      "tresc": "Atom wodoru w stanie podstawowym pochłonął foton i przeszedł do stanu n = 3. Oblicz energię fotonu. E₁ = −13,6 eV.",
+      "steps": [
+        "\\( E_3 = -\\frac{13{,}6}{9} \\approx -1{,}51\\,\\mathrm{eV} \\).",
+        "\\( E = E_3 - E_1 = -1{,}51 + 13{,}6 \\approx 12{,}1\\,\\mathrm{eV} \\)."
+      ],
+      "answer": "Foton miał energię około 12,1 eV."
+    }
+  ],
+  "fizyka-atomowa/energia-i-ped-fotonu": [
+    {
+      "title": "Ile fotonów wysyła laser",
+      "tresc": "Laser o mocy 1 mW świeci światłem o długości 633 nm. Ile fotonów wysyła w ciągu sekundy? h = 6,63·10⁻³⁴ J·s, c = 3·10⁸ m/s.",
+      "steps": [
+        "Energia fotonu: \\( E = \\frac{hc}{\\lambda} = \\frac{6{,}63\\cdot 10^{-34} \\cdot 3\\cdot 10^8}{6{,}33\\cdot 10^{-7}} \\approx 3{,}14\\cdot 10^{-19}\\,\\mathrm{J} \\).",
+        "\\( N = \\frac{10^{-3}}{3{,}14\\cdot 10^{-19}} \\approx 3{,}2\\cdot 10^{15} \\)."
+      ],
+      "answer": "Laser wysyła około 3,2·10¹⁵ fotonów na sekundę."
+    },
+    {
+      "title": "Siła światła na lustro",
+      "tresc": "Wiązka lasera o mocy 3 W odbija się prostopadle od lustra. Jaką siłą na nie działa? c = 3·10⁸ m/s.",
+      "steps": [
+        "Pęd fotonu to \\( p = \\frac{E}{c} \\), a przy odbiciu zmienia się o \\( 2p \\).",
+        "\\( F = \\frac{2P}{c} = \\frac{6}{3\\cdot 10^8} = 2\\cdot 10^{-8}\\,\\mathrm{N} \\)."
+      ],
+      "answer": "Światło działa na lustro siłą 2·10⁻⁸ N."
+    }
+  ],
+  "fizyka-atomowa/fala-de-brogliea": [
+    {
+      "title": "Elektron rozpędzony napięciem",
+      "tresc": "Elektron rozpędzono napięciem 150 V. Oblicz jego długość fali. m = 9,1·10⁻³¹ kg, e = 1,6·10⁻¹⁹ C, h = 6,63·10⁻³⁴ J·s.",
+      "steps": [
+        "Pęd: \\( p = \\sqrt{2meU} = \\sqrt{2 \\cdot 9{,}1\\cdot 10^{-31} \\cdot 1{,}6\\cdot 10^{-19} \\cdot 150} \\approx 6{,}6\\cdot 10^{-24}\\,\\mathrm{kg\\cdot m/s} \\).",
+        "\\( \\lambda = \\frac{h}{p} = \\frac{6{,}63\\cdot 10^{-34}}{6{,}6\\cdot 10^{-24}} \\approx 1{,}0\\cdot 10^{-10}\\,\\mathrm{m} \\)."
+      ],
+      "answer": "Długość fali wynosi około 1,0·10⁻¹⁰ m, czyli tyle, ile rozmiar atomu."
+    },
+    {
+      "title": "Proton i elektron",
+      "tresc": "Proton i elektron mają tę samą prędkość. Proton ma masę 1836 razy większą. Porównaj ich długości fal.",
+      "steps": [
+        "\\( \\lambda = \\frac{h}{mv} \\), więc przy tej samej prędkości długość fali jest odwrotnie proporcjonalna do masy.",
+        "Elektron ma falę 1836 razy dłuższą, dlatego łatwiej zaobserwować jego dyfrakcję."
+      ],
+      "answer": "Fala elektronu jest 1836 razy dłuższa."
+    }
+  ],
+  "fizyka-jadrowa/prawo-rozpadu": [
+    {
+      "title": "Aktywność po czasie, który nie jest wielokrotnością",
+      "tresc": "Próbka ma aktywność 800 Bq i czas połowicznego rozpadu 6 h. Jaka będzie aktywność po 9 h?",
+      "steps": [
+        "Liczba okresów: \\( \\frac{9}{6} = 1{,}5 \\).",
+        "\\( A = 800 \\cdot \\left(\\frac{1}{2}\\right)^{1{,}5} \\approx 800 \\cdot 0{,}354 \\approx 283\\,\\mathrm{Bq} \\)."
+      ],
+      "answer": "Aktywność spadnie do około 283 Bq."
+    },
+    {
+      "title": "Ile procent się rozpadło",
+      "tresc": "Izotop ma czas połowicznego rozpadu 8 dni. Jaki procent jąder rozpadnie się w ciągu 24 dni?",
+      "steps": [
+        "Minęły \\( \\frac{24}{8} = 3 \\) okresy.",
+        "Zostaje \\( \\left(\\frac{1}{2}\\right)^3 = 12{,}5\\% \\) jąder.",
+        "Rozpadło się \\( 100 - 12{,}5 = 87{,}5\\% \\)."
+      ],
+      "answer": "Rozpadnie się 87,5% jąder."
+    }
+  ],
+  "fizyka-jadrowa/rozpady-alfa-beta-gamma": [
+    {
+      "title": "Szereg rozpadów",
+      "tresc": "Uran ²³⁸₉₂U po serii rozpadów zamienia się w ołów ²⁰⁶₈₂Pb. Ile zaszło rozpadów α, a ile β⁻?",
+      "steps": [
+        "Liczbę masową zmienia tylko rozpad α: \\( \\frac{238 - 206}{4} = 8 \\) rozpadów α.",
+        "Osiem rozpadów α zmniejsza \\( Z \\) o 16, do \\( 92 - 16 = 76 \\).",
+        "Do 82 brakuje 6, a każdy rozpad β⁻ zwiększa \\( Z \\) o 1, więc było 6 rozpadów β⁻."
+      ],
+      "answer": "Zaszło 8 rozpadów α i 6 rozpadów β⁻."
+    },
+    {
+      "title": "Rozpad beta plus",
+      "tresc": "Fluor ¹⁸₉F ulega rozpadowi β⁺. Podaj liczbę masową, liczbę atomową i nazwę jądra, które powstanie.",
+      "steps": [
+        "W rozpadzie β⁺ proton zamienia się w neutron, a jądro emituje pozyton.",
+        "Liczba masowa się nie zmienia: \\( A = 18 \\). Liczba atomowa maleje o 1: \\( Z = 8 \\).",
+        "Pierwiastek o \\( Z = 8 \\) to tlen."
+      ],
+      "answer": "Powstaje tlen ¹⁸₈O, o liczbie atomowej 8."
+    }
+  ],
+  "fizyka-jadrowa/energia-wiazania": [
+    {
+      "title": "Deuter",
+      "tresc": "Jądro deuteru ma masę 2,01355 u, proton 1,00728 u, neutron 1,00867 u. Oblicz energię wiązania. 1 u odpowiada 931,5 MeV.",
+      "steps": [
+        "Deficyt masy: \\( \\Delta m = 1{,}00728 + 1{,}00867 - 2{,}01355 = 0{,}0024\\,\\mathrm{u} \\).",
+        "\\( E_w = 0{,}0024 \\cdot 931{,}5 \\approx 2{,}2\\,\\mathrm{MeV} \\)."
+      ],
+      "answer": "Energia wiązania deuteru wynosi około 2,2 MeV."
+    },
+    {
+      "title": "Energia z rozszczepienia uranu",
+      "tresc": "Jądro uranu-235 ma energię wiązania około 7,6 MeV na nukleon, a produkty rozszczepienia około 8,5 MeV. Oszacuj energię wydzieloną w jednym rozszczepieniu.",
+      "steps": [
+        "Przyrost energii wiązania na nukleon: \\( 8{,}5 - 7{,}6 = 0{,}9\\,\\mathrm{MeV} \\).",
+        "Dla 235 nukleonów: \\( 0{,}9 \\cdot 235 \\approx 212\\,\\mathrm{MeV} \\)."
+      ],
+      "answer": "W jednym rozszczepieniu wydziela się około 212 MeV."
+    }
+  ],
+  "fizyka-jadrowa/datowanie-izotopowe": [
+    {
+      "title": "Wiek z aktywności",
+      "tresc": "Żywe drewno ma aktywność ¹⁴C równą 15 rozpadów na minutę na gram węgla, a znalezisko 5 rozpadów. Oblicz jego wiek. T = 5730 lat.",
+      "steps": [
+        "\\( \\frac{5}{15} = \\left(\\frac{1}{2}\\right)^{t/T} \\).",
+        "\\( t = T\\frac{\\log 3}{\\log 2} = 5730 \\cdot 1{,}585 \\approx 9080 \\) lat."
+      ],
+      "answer": "Znalezisko ma około 9080 lat."
+    },
+    {
+      "title": "Granica metody",
+      "tresc": "Metoda ¹⁴C zawodzi, gdy zostaje mniej niż około 0,2% izotopu. Jaki to wiek? T = 5730 lat.",
+      "steps": [
+        "\\( 0{,}2\\% \\approx \\frac{1}{512} = \\left(\\frac{1}{2}\\right)^9 \\), czyli 9 okresów.",
+        "\\( t = 9 \\cdot 5730 \\approx 51570 \\) lat."
+      ],
+      "answer": "Granica metody to około 51 570 lat, czyli mniej więcej 50 tysięcy lat."
+    }
+  ],
+  "teoria-wzglednosci/dylatacja-czasu": [
+    {
+      "title": "Prędkość z opóźnienia zegara",
+      "tresc": "Zegar na statku chodzi dwa razy wolniej niż zegary na Ziemi. Z jaką prędkością leci statek?",
+      "steps": [
+        "\\( \\gamma = \\frac{1}{\\sqrt{1 - v^2/c^2}} = 2 \\), więc \\( 1 - \\frac{v^2}{c^2} = \\frac{1}{4} \\).",
+        "\\( v = \\sqrt{\\frac{3}{4}}c \\approx 0{,}87c \\)."
+      ],
+      "answer": "Statek leci z prędkością około 0,87c."
+    },
+    {
+      "title": "Bliźniak w podróży",
+      "tresc": "Astronautka leci z prędkością 0,6c do gwiazdy odległej o 6 lat świetlnych i od razu wraca. Ile lat minie na Ziemi, a ile na statku?",
+      "steps": [
+        "Na Ziemi: \\( t = \\frac{2 \\cdot 6}{0{,}6} = 20 \\) lat.",
+        "\\( \\gamma = \\frac{1}{\\sqrt{1 - 0{,}36}} = 1{,}25 \\).",
+        "Na statku: \\( t_0 = \\frac{20}{1{,}25} = 16 \\) lat."
+      ],
+      "answer": "Na Ziemi minie 20 lat, a na statku 16 lat."
+    }
+  ],
+  "teoria-wzglednosci/skrocenie-dlugosci": [
+    {
+      "title": "Mion i atmosfera",
+      "tresc": "Mion leci z prędkością 0,99c (γ ≈ 7,1) przez warstwę atmosfery o grubości 10 km. Jaką grubość ma ta warstwa w układzie mionu?",
+      "steps": [
+        "Długość w kierunku ruchu skraca się \\( \\gamma \\) razy: \\( L = \\frac{L_0}{\\gamma} \\).",
+        "\\( L = \\frac{10}{7{,}1} \\approx 1{,}4\\,\\mathrm{km} \\). Dlatego krótko żyjące miony docierają do ziemi."
+      ],
+      "answer": "W układzie mionu warstwa ma około 1,4 km."
+    },
+    {
+      "title": "Kwadrat w ruchu",
+      "tresc": "Kwadratowa płytka o boku 10 cm porusza się równolegle do jednego z boków z prędkością 0,8c. Oblicz jej pole według nieruchomego obserwatora.",
+      "steps": [
+        "Skraca się tylko bok równoległy do ruchu: \\( 10 \\cdot \\sqrt{1 - 0{,}64} = 6\\,\\mathrm{cm} \\).",
+        "Drugi bok się nie zmienia: \\( S = 6 \\cdot 10 = 60\\,\\mathrm{cm^2} \\)."
+      ],
+      "answer": "Płytka ma pole 60 cm²."
+    }
+  ],
+  "teoria-wzglednosci/rownowaznosc-masy-energii": [
+    {
+      "title": "Ile masy traci Słońce",
+      "tresc": "Słońce promieniuje z mocą 3,8·10²⁶ W. O ile kilogramów maleje jego masa w ciągu sekundy? c = 3·10⁸ m/s.",
+      "steps": [
+        "\\( \\Delta m = \\frac{E}{c^2} = \\frac{3{,}8\\cdot 10^{26}}{9\\cdot 10^{16}} \\approx 4{,}2\\cdot 10^9\\,\\mathrm{kg} \\)."
+      ],
+      "answer": "Słońce traci około 4,2·10⁹ kg na sekundę, czyli 4,2 miliona ton."
+    },
+    {
+      "title": "Anihilacja",
+      "tresc": "Elektron i pozyton, oba praktycznie nieruchome, anihilują i powstają dwa jednakowe fotony. Oblicz energię jednego fotonu. Energia spoczynkowa elektronu 0,511 MeV.",
+      "steps": [
+        "Całkowita energia: \\( 2 \\cdot 0{,}511 = 1{,}022\\,\\mathrm{MeV} \\).",
+        "Dzieli się po równo na dwa fotony lecące w przeciwne strony: \\( 0{,}511\\,\\mathrm{MeV} \\) każdy."
+      ],
+      "answer": "Każdy foton ma energię 0,511 MeV."
+    }
+  ],
+  "teoria-wzglednosci/czynnik-lorentza": [
+    {
+      "title": "Prędkość z energii całkowitej",
+      "tresc": "Energia całkowita cząstki jest 1,25 razy większa od spoczynkowej. Oblicz jej prędkość.",
+      "steps": [
+        "\\( \\gamma = \\frac{E}{E_0} = 1{,}25 \\).",
+        "\\( \\frac{v}{c} = \\sqrt{1 - \\frac{1}{\\gamma^2}} = \\sqrt{1 - 0{,}64} = 0{,}6 \\)."
+      ],
+      "answer": "Cząstka porusza się z prędkością 0,6c."
+    },
+    {
+      "title": "Czy wzór szkolny wystarczy",
+      "tresc": "Elektron porusza się z prędkością 0,1c. O ile procent myli się wzór klasyczny na energię kinetyczną?",
+      "steps": [
+        "Klasycznie: \\( E_k = \\frac{1}{2} \\cdot 0{,}01 \\cdot mc^2 = 0{,}00500\\,\\mathrm{mc^2} \\).",
+        "Relatywistycznie: \\( (\\gamma - 1)mc^2 \\), gdzie \\( \\gamma \\approx 1{,}00504 \\), czyli \\( 0{,}00504\\,\\mathrm{mc^2} \\).",
+        "Różnica to mniej niż 1%, więc przy \\( v \\le 0{,}1c \\) wzór klasyczny wystarcza."
+      ],
+      "answer": "Błąd wynosi około 0,8%, czyli mniej niż 1%."
+    }
+  ]
+}

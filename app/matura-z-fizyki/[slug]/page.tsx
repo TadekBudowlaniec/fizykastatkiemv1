@@ -19,6 +19,7 @@ import {
   RelatedCard,
   RelatedGrid,
   FormulaGrid,
+  ProblemCard,
   SeoFaq,
   faqLd,
   CtaBand,
@@ -104,7 +105,7 @@ export default async function MaturaPage({ params }: Params) {
         <div className="mx-auto max-w-3xl px-5 sm:px-8 space-y-12">
           <section>
             <h2 className="mb-3 font-display text-2xl font-extrabold text-ink">
-              Jak {t.name.toLowerCase()} pojawia się na maturze?
+              {t.name}: czego wymaga matura?
             </h2>
             {mi.html ? (
               <MathContent html={mi.html} />
@@ -135,9 +136,32 @@ export default async function MaturaPage({ params }: Params) {
             </section>
           ) : null}
 
+          {t.ckeProblems?.length ? (
+            <section id="arkusze-cke">
+              <h2 className="mb-3 font-display text-2xl font-extrabold text-ink">
+                Zadania z arkuszy CKE z rozwiązaniami
+              </h2>
+              <p className="prose-fs mb-5">
+                {t.slug === 'hydrostatyka'
+                  ? 'W arkuszach, które przejrzeliśmy (maj 2024, maj i czerwiec 2025, próbna ze stycznia 2026, maj i czerwiec 2026), nie było osobnego zadania z hydrostatyki. Najbliżej jest zadanie o kropli deszczu: tak jak przy pływaniu ciał siły muszą się równoważyć. '
+                  : 'Spróbuj najpierw bez podglądania. '}
+                Treść zapisaliśmy własnymi słowami, a wyniki sprawdziliśmy z zasadami oceniania CKE.
+              </p>
+              <div className="space-y-5">
+                {t.ckeProblems.map((p) => (
+                  <ProblemCard
+                    key={p.arkusz + p.nr}
+                    p={p}
+                    source={`Arkusz CKE: ${p.arkusz}, zad. ${p.nr} (${p.pkt} pkt)`}
+                  />
+                ))}
+              </div>
+            </section>
+          ) : null}
+
           <TopicOffer
             slug={t.slug}
-            heading={`Przygotuj ${t.name.toLowerCase()} do matury z gotowym systemem`}
+            heading={`${t.name}: przygotuj się do matury z gotowym systemem`}
             lead="Wiesz już, czego wymaga CKE. W dziale kursu przerabiasz dokładnie te typy zadań: lekcje wideo, PDF-y i zadania maturalne z rozwiązaniami."
           />
 

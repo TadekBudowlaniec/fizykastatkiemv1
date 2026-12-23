@@ -1,0 +1,505 @@
+{
+  "kinematyka": [
+    {
+      "arkusz": "maj 2025",
+      "nr": "1.2",
+      "pkt": 3,
+      "title": "Zderzenie dwóch kulek w locie",
+      "tresc": "W próżni z punktu na wysokości 12 m rzucono poziomo kulkę A z prędkością 8 m/s. W tej samej chwili z podłoża, w odległości 6 m w poziomie, rzucono pionowo w górę kulkę B. Kulki zderzyły się w locie. Z jaką prędkością rzucono kulkę B?",
+      "steps": [
+        "Kulka A pokonuje 6 m w poziomie ruchem jednostajnym: \\( t = \\frac{6}{8} = 0{,}75\\,\\mathrm{s} \\).",
+        "Do zderzenia wysokości muszą być równe: \\( 12 - \\frac{gt^2}{2} = v_{0B}t - \\frac{gt^2}{2} \\).",
+        "Człony z \\( g \\) się skracają, więc \\( v_{0B} = \\frac{12}{0{,}75} = 16\\,\\mathrm{m/s} \\)."
+      ],
+      "answer": "Kulkę B rzucono z prędkością 16 m/s."
+    },
+    {
+      "arkusz": "maj 2026",
+      "nr": "1.2 i 1.3",
+      "pkt": 5,
+      "title": "Rzut w górę odczytany z wykresu",
+      "tresc": "Ciało rzucono pionowo w górę z pewnej wysokości. Z wykresu wynika, że najwyższy punkt osiągnęło po 0,8 s, a na podłoże spadło 1,8 s po wyrzuceniu. Oblicz prędkość początkową i wysokość, z której je wyrzucono. g = 9,81 m/s².",
+      "steps": [
+        "W najwyższym punkcie prędkość jest równa zeru: \\( v_0 = gt = 9{,}81 \\cdot 0{,}8 \\approx 7{,}85\\,\\mathrm{m/s} \\).",
+        "Z najwyższego punktu ciało spada przez \\( 1{,}8 - 0{,}8 = 1\\,\\mathrm{s} \\): \\( h_{max} = \\frac{9{,}81 \\cdot 1^2}{2} \\approx 4{,}91\\,\\mathrm{m} \\).",
+        "W górę pokonało \\( \\frac{9{,}81 \\cdot 0{,}8^2}{2} \\approx 3{,}14\\,\\mathrm{m} \\), więc \\( h_0 = 4{,}91 - 3{,}14 \\approx 1{,}8\\,\\mathrm{m} \\)."
+      ],
+      "answer": "Prędkość początkowa to około 7,85 m/s, a wysokość wyrzucenia około 1,8 m."
+    }
+  ],
+  "dynamika": [
+    {
+      "arkusz": "czerwiec 2026",
+      "nr": "2.2",
+      "pkt": 4,
+      "title": "Kulka na lince w ruchu po okręgu",
+      "tresc": "Kulka na lince o długości l krąży po okręgu w płaszczyźnie poziomej, a linka zakreśla stożek. Linka wytrzymuje siłę najwyżej dwa razy większą od ciężaru kulki. Wyznacz największą częstotliwość obiegu.",
+      "steps": [
+        "Siłą dośrodkową jest pozioma składowa naciągu. Z podobieństwa trójkątów: \\( F_d = F_n\\frac{r}{l} \\).",
+        "\\( m\\omega^2 r = 2mg\\frac{r}{l} \\). Masa i promień się skracają: \\( \\omega^2 = \\frac{2g}{l} \\).",
+        "\\( f_{max} = \\frac{\\omega}{2\\pi} = \\frac{1}{2\\pi}\\sqrt{\\frac{2g}{l}} \\)."
+      ],
+      "answer": "Największa częstotliwość to \\( f_{max} = \\frac{1}{2\\pi}\\sqrt{\\frac{2g}{l}} \\)."
+    },
+    {
+      "arkusz": "maj 2026",
+      "nr": "2.3",
+      "pkt": 4,
+      "title": "Ciężarek w pionowym okręgu",
+      "tresc": "Ciało na nici o długości l krąży w płaszczyźnie pionowej. Jego największa prędkość jest √3 razy większa od najmniejszej. Oblicz stosunek największej siły naciągu nici do najmniejszej.",
+      "steps": [
+        "Zasada zachowania energii między dołem a górą: \\( v_{max}^2 = v_{min}^2 + 4gl \\). Z \\( v_{max}^2 = 3v_{min}^2 \\) mamy \\( v_{min}^2 = 2gl \\), \\( v_{max}^2 = 6gl \\).",
+        "Na dole: \\( F_{max} = \\frac{mv_{max}^2}{l} + mg = 7mg \\).",
+        "Na górze: \\( F_{min} = \\frac{mv_{min}^2}{l} - mg = mg \\)."
+      ],
+      "answer": "Największa siła naciągu jest 7 razy większa od najmniejszej."
+    }
+  ],
+  "praca-moc-energia": [
+    {
+      "arkusz": "czerwiec 2026",
+      "nr": "3.2",
+      "pkt": 4,
+      "title": "Klocki i sprężyna",
+      "tresc": "Klocek o masie m i prędkości v₁ uderza przez sprężynę o stałej k w taki sam, nieruchomy klocek. Tarcia nie ma. Wyznacz największe skrócenie sprężyny.",
+      "steps": [
+        "Sprężyna jest najbardziej ściśnięta, gdy klocki mają równe prędkości. Z zachowania pędu: \\( v_2 = \\frac{v_1}{2} \\).",
+        "Zachowanie energii: \\( \\frac{mv_1^2}{2} = 2 \\cdot \\frac{m}{2}\\left(\\frac{v_1}{2}\\right)^2 + \\frac{k\\Delta x^2}{2} \\).",
+        "Po uproszczeniu \\( \\frac{mv_1^2}{4} = \\frac{k\\Delta x^2}{2} \\), więc \\( \\Delta x = v_1\\sqrt{\\frac{m}{2k}} \\)."
+      ],
+      "answer": "Największe skrócenie to \\( \\Delta x = v_1\\sqrt{\\frac{m}{2k}} \\)."
+    },
+    {
+      "arkusz": "maj 2024",
+      "nr": "2.1",
+      "pkt": 3,
+      "title": "Jaka część energii to ruch postępowy",
+      "tresc": "Pełny walec toczy się bez poślizgu. Oblicz stosunek energii kinetycznej ruchu postępowego do całkowitej energii kinetycznej. Moment bezwładności walca to ½mR².",
+      "steps": [
+        "Przy toczeniu \\( \\omega = \\frac{v}{R} \\), więc energia obrotu to \\( \\frac{1}{2} \\cdot \\frac{1}{2}mR^2 \\cdot \\frac{v^2}{R^2} = \\frac{1}{4}mv^2 \\).",
+        "Całość: \\( \\frac{1}{2}mv^2 + \\frac{1}{4}mv^2 = \\frac{3}{4}mv^2 \\).",
+        "Stosunek: \\( \\frac{1/2}{3/4} = \\frac{2}{3} \\)."
+      ],
+      "answer": "Ruch postępowy to 2/3 całej energii kinetycznej."
+    }
+  ],
+  "ped-i-zasada-zachowania": [
+    {
+      "arkusz": "próbna, styczeń 2026",
+      "nr": "2.2",
+      "pkt": 4,
+      "title": "Kule odskakują z równymi prędkościami",
+      "tresc": "Kula K₁ uderza centralnie i sprężyście w nieruchomą kulę K₂. Po zderzeniu obie mają prędkości o równych wartościach i przeciwnych zwrotach. Oblicz stosunek mas m₂/m₁.",
+      "steps": [
+        "Zachowanie pędu: \\( m_1v_1 = -m_1v_2 + m_2v_2 \\).",
+        "Zachowanie energii: \\( m_1v_1^2 = m_1v_2^2 + m_2v_2^2 \\).",
+        "Z obu równań wynika \\( v_1 = 2v_2 \\), a po podstawieniu do pierwszego \\( 2m_1 = m_2 - m_1 \\), czyli \\( \\frac{m_2}{m_1} = 3 \\)."
+      ],
+      "answer": "Druga kula ma masę 3 razy większą."
+    },
+    {
+      "arkusz": "maj 2025",
+      "nr": "12.2",
+      "pkt": 3,
+      "title": "Podział energii po rozpadzie",
+      "tresc": "Nieruchome jądro plutonu-238 rozpada się na cząstkę α i jądro X o masie 58,5 razy większej. Oblicz stosunek energii kinetycznej jądra X do energii kinetycznej cząstki α.",
+      "steps": [
+        "Na początku pęd był zerowy, więc po rozpadzie pędy mają równe wartości: \\( p_X = p_\\alpha \\).",
+        "\\( E_k = \\frac{p^2}{2m} \\), więc przy równych pędach \\( \\frac{E_X}{E_\\alpha} = \\frac{m_\\alpha}{m_X} \\).",
+        "\\( \\frac{1}{58{,}5} \\approx 0{,}017 \\)."
+      ],
+      "answer": "Stosunek energii wynosi około 0,017, czyli prawie całą energię zabiera cząstka α."
+    }
+  ],
+  "ruch-obrotowy": [
+    {
+      "arkusz": "maj 2025",
+      "nr": "2.2",
+      "pkt": 4,
+      "title": "Przyspieszenie walca na równi",
+      "tresc": "Częściowo wydrążony walec o momencie bezwładności I = kmR² stacza się bez poślizgu z równi o kącie β. Wyznacz jego przyspieszenie.",
+      "steps": [
+        "Ruch postępowy: \\( ma = mg\\sin\\beta - T \\).",
+        "Obrót: \\( kmR^2 \\cdot \\frac{a}{R} = TR \\), więc \\( T = kma \\).",
+        "Po podstawieniu: \\( a = \\frac{g\\sin\\beta}{1 + k} \\). Im większe \\( k \\), tym wolniej stacza się walec."
+      ],
+      "answer": "Przyspieszenie walca: \\( a = \\frac{g\\sin\\beta}{1 + k} \\)."
+    },
+    {
+      "arkusz": "maj 2024",
+      "nr": "2.2",
+      "pkt": 3,
+      "title": "Walec ciągnięty za oś",
+      "tresc": "Pełny walec o masie 10 kg ciągniemy poziomo za oś siłą 30 N. Toczy się bez poślizgu. Oblicz przyspieszenie.",
+      "steps": [
+        "Ruch postępowy: \\( ma = F - T \\).",
+        "Obrót: \\( \\frac{1}{2}mR^2 \\cdot \\frac{a}{R} = TR \\), więc \\( T = \\frac{1}{2}ma \\).",
+        "\\( \\frac{3}{2}ma = F \\), stąd \\( a = \\frac{2 \\cdot 30}{3 \\cdot 10} = 2\\,\\mathrm{m/s^2} \\)."
+      ],
+      "answer": "Przyspieszenie walca wynosi 2 m/s²."
+    }
+  ],
+  "grawitacja": [
+    {
+      "arkusz": "maj 2025",
+      "nr": "5.3",
+      "pkt": 3,
+      "title": "Okres obiegu planetoidy Chiron",
+      "tresc": "Planetoida Chiron krąży po elipsie. Jej najmniejsza odległość od Słońca to 8,5 au, a największa 18,9 au. Oblicz okres obiegu w latach.",
+      "steps": [
+        "Półoś wielka to połowa sumy obu odległości: \\( a = \\frac{8{,}5 + 18{,}9}{2} = 13{,}7 au \\).",
+        "Porównanie z Ziemią (1 au, 1 rok): \\( T^2 = 13{,}7^3 \\).",
+        "\\( T = \\sqrt{2571} \\approx 51 \\) lat."
+      ],
+      "answer": "Chiron okrąża Słońce w około 51 lat."
+    },
+    {
+      "arkusz": "czerwiec 2026",
+      "nr": "6.2",
+      "pkt": 3,
+      "title": "Satelita innej planety",
+      "tresc": "Satelita krąży po okręgu o promieniu 2·10⁶ m wokół planety o masie 4,00·10²² kg. Oblicz okres obiegu. G = 6,674·10⁻¹¹ N·m²/kg².",
+      "steps": [
+        "Siła grawitacji jest dośrodkowa: \\( \\frac{GMm}{r^2} = \\frac{4\\pi^2mr}{T^2} \\).",
+        "\\( T = 2\\pi\\sqrt{\\frac{r^3}{GM}} = 2\\pi\\sqrt{\\frac{8\\cdot 10^{18}}{2{,}67\\cdot 10^{12}}} \\).",
+        "\\( T \\approx 10{,}9\\cdot 10^3\\,\\mathrm{s} \\), czyli około 3 godzin."
+      ],
+      "answer": "Okres obiegu wynosi około 10,9·10³ s."
+    }
+  ],
+  "drgania-harmoniczne": [
+    {
+      "arkusz": "czerwiec 2025",
+      "nr": "5.2",
+      "pkt": 3,
+      "title": "Okres drgań bez znajomości masy",
+      "tresc": "Klocek wisi na sprężynie i drga w pionie. W położeniu równowagi sprężyna jest wydłużona o 5 cm. Oblicz okres drgań. g = 9,81 m/s².",
+      "steps": [
+        "W równowadze \\( mg = kx_0 \\), więc \\( \\frac{m}{k} = \\frac{x_0}{g} \\).",
+        "\\( T = 2\\pi\\sqrt{\\frac{m}{k}} = 2\\pi\\sqrt{\\frac{0{,}05}{9{,}81}} \\approx 0{,}45\\,\\mathrm{s} \\)."
+      ],
+      "answer": "Okres drgań wynosi około 0,45 s."
+    },
+    {
+      "arkusz": "maj 2024",
+      "nr": "3.3",
+      "pkt": 4,
+      "title": "Największa siła sprężystości",
+      "tresc": "Ciężarek o masie 0,1 kg drga na sprężynie w pionie z okresem 0,4 s i prędkością maksymalną 0,6 m/s. Oblicz największą siłę sprężystości. g = 9,81 m/s².",
+      "steps": [
+        "Największe przyspieszenie: \\( a_{max} = \\frac{2\\pi}{T}v_{max} = 15{,}7 \\cdot 0{,}6 \\approx 9{,}42\\,\\mathrm{m/s^2} \\).",
+        "W najniższym punkcie: \\( F_s - mg = ma_{max} \\).",
+        "\\( F_s = 0{,}1 \\cdot (9{,}42 + 9{,}81) \\approx 1{,}92\\,\\mathrm{N} \\)."
+      ],
+      "answer": "Największa siła sprężystości to około 1,92 N."
+    }
+  ],
+  "fale-mechaniczne": [
+    {
+      "arkusz": "maj 2025",
+      "nr": "4.2",
+      "pkt": 3,
+      "title": "Wzmocnienie czy osłabienie dźwięku",
+      "tresc": "Dwa głośniki nadają zgodnie w fazie dźwięk o częstotliwości 850 Hz. Punkt A leży 10,5 m od pierwszego i 11,5 m od drugiego. Prędkość dźwięku to 340 m/s. Co słychać w punkcie A?",
+      "steps": [
+        "Długość fali: \\( \\lambda = \\frac{340}{850} = 0{,}4\\,\\mathrm{m} \\).",
+        "Różnica dróg: \\( \\Delta r = 11{,}5 - 10{,}5 = 1\\,\\mathrm{m} = 2{,}5\\lambda \\).",
+        "To nieparzysta wielokrotność połowy fali, więc fale się osłabiają."
+      ],
+      "answer": "W punkcie A dźwięk jest osłabiony, bo różnica dróg to 2,5 długości fali."
+    },
+    {
+      "arkusz": "maj 2024",
+      "nr": "4.2",
+      "pkt": 4,
+      "title": "Prędkość karetki z efektu Dopplera",
+      "tresc": "Jeden obserwator widzi karetkę zbliżającą się, drugi oddalającą. Częstotliwość, którą słyszy pierwszy, jest 1,2 raza większa od częstotliwości, którą słyszy drugi. Prędkość dźwięku to 340 m/s. Oblicz prędkość karetki.",
+      "steps": [
+        "\\( f_A = f\\frac{v_d}{v_d - v} \\), \\( f_B = f\\frac{v_d}{v_d + v} \\).",
+        "Iloraz: \\( \\frac{v_d + v}{v_d - v} = 1{,}2 \\), stąd \\( 2{,}2v = 0{,}2v_d \\).",
+        "\\( v = \\frac{340}{11} \\approx 31\\,\\mathrm{m/s} \\)."
+      ],
+      "answer": "Karetka jedzie z prędkością około 31 m/s."
+    }
+  ],
+  "hydrostatyka": [
+    {
+      "arkusz": "maj 2024",
+      "nr": "1.3",
+      "pkt": 4,
+      "title": "Prędkość graniczna kropli deszczu",
+      "tresc": "Kropla deszczu o promieniu R spada ruchem jednostajnym. Siła oporu powietrza wynosi F = kρₚSv², gdzie S to pole przekroju kropli, a ρₚ gęstość powietrza. Wyznacz prędkość kropli. Gęstość wody to ρ, wypór powietrza pomijamy.",
+      "steps": [
+        "Prędkość jest stała, więc opór równoważy ciężar: \\( k\\rho_p\\pi R^2v^2 = mg \\).",
+        "Masa kropli: \\( m = \\frac{4}{3}\\pi R^3\\rho \\).",
+        "Po podstawieniu i skróceniu: \\( v = \\sqrt{\\frac{4\\rho Rg}{3k\\rho_p}} \\). Większe krople spadają szybciej."
+      ],
+      "answer": "Prędkość graniczna: \\( v = \\sqrt{\\frac{4\\rho Rg}{3k\\rho_p}} \\)."
+    }
+  ],
+  "termodynamika": [
+    {
+      "arkusz": "czerwiec 2025",
+      "nr": "6",
+      "pkt": 4,
+      "title": "Ile lodu do wody",
+      "tresc": "Do wody o temperaturze 40°C wrzucono lód o temperaturze −10°C. Na końcu została sama woda o temperaturze 0°C. Oblicz stosunek masy lodu do masy wody. Ciepło właściwe wody 4200 J/(kg·K), lodu 2050 J/(kg·K), ciepło topnienia 334 000 J/kg.",
+      "steps": [
+        "Woda oddaje ciepło, stygnąc o 40 K: \\( Q = M \\cdot 4200 \\cdot 40 \\).",
+        "Lód ogrzewa się o 10 K i topnieje: \\( Q = m(2050 \\cdot 10 + 334000) \\).",
+        "\\( \\frac{m}{M} = \\frac{168000}{354500} \\approx 0{,}47 \\)."
+      ],
+      "answer": "Masa lodu to około 0,47 masy wody."
+    },
+    {
+      "arkusz": "próbna, styczeń 2026",
+      "nr": "6.4",
+      "pkt": 3,
+      "title": "Sprawność silnika z pracy i ciepła oddanego",
+      "tresc": "W jednym cyklu gaz w silniku wykonuje pracę 2p₁V₁, a do chłodnicy oddaje ciepło 11,5p₁V₁. Oblicz sprawność silnika.",
+      "steps": [
+        "W pełnym cyklu energia wewnętrzna się nie zmienia, więc \\( Q_{pob} = W + Q_{odd} = 13{,}5p_1V_1 \\).",
+        "\\( \\eta = \\frac{W}{Q_{pob}} = \\frac{2}{13{,}5} = \\frac{4}{27} \\approx 14{,}8\\% \\)."
+      ],
+      "answer": "Sprawność silnika wynosi około 14,8%."
+    }
+  ],
+  "gazy-przemiany": [
+    {
+      "arkusz": "maj 2026",
+      "nr": "6.3",
+      "pkt": 4,
+      "title": "Ciepło pobrane w przemianie z wykresu",
+      "tresc": "Jednoatomowy gaz przechodzi od stanu A (20 kPa, 10 dm³) do stanu B (50 kPa, 25 dm³), a wykres p(V) jest odcinkiem prostej. Oblicz pobrane ciepło.",
+      "steps": [
+        "Zmiana energii wewnętrznej: \\( \\Delta U = \\frac{3}{2}(p_BV_B - p_AV_A) = \\frac{3}{2}(1250 - 200) = 1575\\,\\mathrm{J} \\).",
+        "Praca to pole trapezu pod wykresem: \\( W = \\frac{(20 + 50) \\cdot 15}{2} = 525\\,\\mathrm{J} \\) (kPa·dm³ = J).",
+        "\\( Q = \\Delta U + W = 2100\\,\\mathrm{J} \\)."
+      ],
+      "answer": "Gaz pobrał 2100 J ciepła."
+    },
+    {
+      "arkusz": "czerwiec 2025",
+      "nr": "7.3",
+      "pkt": 3,
+      "title": "Ochłodzenie w przemianie adiabatycznej",
+      "tresc": "Jeden mol jednoatomowego gazu rozpręża się adiabatycznie i wykonuje pracę 1542 J. O ile spadła jego temperatura? R = 8,314 J/(mol·K).",
+      "steps": [
+        "Nie ma wymiany ciepła, więc gaz wykonuje pracę kosztem energii wewnętrznej: \\( |\\Delta U| = W \\).",
+        "\\( \\frac{3}{2}nR|\\Delta T| = 1542 \\).",
+        "\\( |\\Delta T| = \\frac{2 \\cdot 1542}{3 \\cdot 8{,}314} \\approx 124\\,\\mathrm{K} \\)."
+      ],
+      "answer": "Temperatura spadła o około 124 K."
+    }
+  ],
+  "elektrostatyka": [
+    {
+      "arkusz": "czerwiec 2025",
+      "nr": "9.2",
+      "pkt": 3,
+      "title": "Proton w polu elektrycznym",
+      "tresc": "Proton o prędkości 10⁴ m/s wlatuje w jednorodne pole elektryczne i przebywa w nim 1 µs. Zmiana jego pędu ma wartość równą 0,6 pędu początkowego. Oblicz natężenie pola. m = 1,673·10⁻²⁷ kg, e = 1,602·10⁻¹⁹ C.",
+      "steps": [
+        "Druga zasada dynamiki: \\( \\frac{\\Delta p}{\\Delta t} = F = eE \\).",
+        "\\( E = \\frac{0{,}6mv}{e\\Delta t} = \\frac{0{,}6 \\cdot 1{,}673\\cdot 10^{-27} \\cdot 10^4}{1{,}602\\cdot 10^{-19} \\cdot 10^{-6}} \\).",
+        "\\( E \\approx 63\\,\\mathrm{N/C} \\)."
+      ],
+      "answer": "Natężenie pola wynosi około 63 N/C."
+    },
+    {
+      "arkusz": "maj 2024",
+      "nr": "6",
+      "pkt": 3,
+      "title": "Pole w środku kwadratu",
+      "tresc": "W trzech wierzchołkach kwadratu o boku a są ładunki: −2q, −q i −2q, przy czym −q leży między dwoma jednakowymi. Czwarty wierzchołek jest pusty. Wyznacz natężenie pola w środku kwadratu.",
+      "steps": [
+        "Pola dwóch ładunków −2q leżących na przekątnej znoszą się w środku.",
+        "Zostaje ładunek −q w odległości połowy przekątnej: \\( r = \\frac{a\\sqrt{2}}{2} \\), czyli \\( r^2 = \\frac{a^2}{2} \\).",
+        "\\( E = \\frac{kq}{r^2} = \\frac{2kq}{a^2} \\), zwrot do ładunku −q."
+      ],
+      "answer": "Natężenie pola: \\( E = \\frac{2kq}{a^2} \\), zwrócone do ładunku −q."
+    }
+  ],
+  "prad-elektryczny": [
+    {
+      "arkusz": "czerwiec 2025",
+      "nr": "8.1",
+      "pkt": 3,
+      "title": "Żarówka i bateria z oporem wewnętrznym",
+      "tresc": "Do baterii o SEM 4,5 V i oporze wewnętrznym 0,5 Ω podłączono żarówkę o danych znamionowych 4,5 V i 3,5 W. Oblicz moc wydzielaną na żarówce. Opór żarówki przyjmij za stały.",
+      "steps": [
+        "Opór żarówki: \\( R = \\frac{U^2}{P} = \\frac{4{,}5^2}{3{,}5} \\approx 5{,}79\\,\\mathrm{\\Omega } \\).",
+        "Natężenie: \\( I = \\frac{4{,}5}{5{,}79 + 0{,}5} \\approx 0{,}716\\,\\mathrm{A} \\).",
+        "\\( P = I^2R \\approx 3{,}0\\,\\mathrm{W} \\). Mniej niż znamionowe 3,5 W, bo część napięcia traci się w baterii."
+      ],
+      "answer": "Na żarówce wydziela się moc około 3,0 W."
+    },
+    {
+      "arkusz": "czerwiec 2026",
+      "nr": "8",
+      "pkt": 4,
+      "title": "Opór wewnętrzny źródła",
+      "tresc": "Źródło o SEM 24 V zasila opornik 15 Ω połączony szeregowo z dwiema gałęziami równoległymi: w jednej jest opornik 10 Ω, w drugiej opornik 5 Ω z amperomierzem, który pokazuje 0,8 A. Oblicz opór wewnętrzny źródła.",
+      "steps": [
+        "Napięcie na gałęziach: \\( U = 0{,}8 \\cdot 5 = 4\\,\\mathrm{V} \\), więc przez 10 Ω płynie \\( 0{,}4\\,\\mathrm{A} \\).",
+        "Prąd całkowity: \\( I = 0{,}8 + 0{,}4 = 1{,}2\\,\\mathrm{A} \\).",
+        "Drugie prawo Kirchhoffa: \\( 24 = 1{,}2 \\cdot 15 + 4 + 1{,}2R_w \\), stąd \\( R_w = \\frac{2}{1{,}2} \\approx 1{,}67\\,\\mathrm{\\Omega } \\)."
+      ],
+      "answer": "Opór wewnętrzny źródła wynosi około 1,67 Ω."
+    }
+  ],
+  "magnetyzm": [
+    {
+      "arkusz": "maj 2026",
+      "nr": "9",
+      "pkt": 3,
+      "title": "Okres obiegu elektronu",
+      "tresc": "Elektron krąży po okręgu w jednorodnym polu magnetycznym o indukcji 1,70·10⁻³ T. Oblicz okres obiegu. m = 9,109·10⁻³¹ kg, e = 1,602·10⁻¹⁹ C.",
+      "steps": [
+        "Siła Lorentza jest dośrodkowa: \\( evB = \\frac{mv^2}{r} \\), więc \\( \\frac{v}{r} = \\frac{eB}{m} \\).",
+        "\\( T = \\frac{2\\pi r}{v} = \\frac{2\\pi m}{eB} \\). Okres nie zależy od prędkości.",
+        "\\( T = \\frac{2\\pi \\cdot 9{,}109\\cdot 10^{-31}}{1{,}602\\cdot 10^{-19} \\cdot 1{,}70\\cdot 10^{-3}} \\approx 2{,}10\\cdot 10^{-8}\\,\\mathrm{s} \\)."
+      ],
+      "answer": "Okres obiegu wynosi około 2,10·10⁻⁸ s."
+    }
+  ],
+  "indukcja-elektromagnetyczna": [
+    {
+      "arkusz": "próbna, styczeń 2026",
+      "nr": "9.2",
+      "pkt": 3,
+      "title": "SEM w obracającej się ramce",
+      "tresc": "Ramka o polu 10⁻² m² obraca się z prędkością kątową 20 rad/s w polu o indukcji 10⁻³ T. Oblicz średnią SEM, gdy kąt między normalną do ramki a polem zmienia się od 43° do 45°.",
+      "steps": [
+        "Strumień: \\( \\Phi = BS\\cos\\alpha \\), a chwilowa SEM: \\( \\varepsilon = BS\\omega\\sin\\alpha \\).",
+        "Zmiana kąta jest mała, więc bierzemy wartość środkową 44°.",
+        "\\( \\varepsilon \\approx 10^{-3} \\cdot 10^{-2} \\cdot 20 \\cdot 0{,}695 \\approx 0{,}14\\cdot 10^{-3}\\,\\mathrm{V} \\)."
+      ],
+      "answer": "Średnia SEM wynosi około 0,14·10⁻³ V, czyli 0,14 mV."
+    }
+  ],
+  "optyka-geometryczna": [
+    {
+      "arkusz": "czerwiec 2025",
+      "nr": "10.1",
+      "pkt": 2,
+      "title": "Współczynnik załamania z kąta granicznego",
+      "tresc": "Kąt graniczny dla przejścia światła ze szkła do powietrza wynosi 44°. Oblicz współczynnik załamania szkła.",
+      "steps": [
+        "Przy kącie granicznym kąt załamania to 90°: \\( n\\sin\\alpha_{gr} = 1 \\).",
+        "\\( n = \\frac{1}{\\sin 44^\\circ} = \\frac{1}{0{,}695} \\approx 1{,}44 \\)."
+      ],
+      "answer": "Współczynnik załamania szkła wynosi około 1,44."
+    },
+    {
+      "arkusz": "próbna, styczeń 2026",
+      "nr": "8.2",
+      "pkt": 3,
+      "title": "Załamie się czy odbije",
+      "tresc": "Światło biegnie w ośrodku o współczynniku załamania 1,83 i pada pod kątem 60° na granicę z ośrodkiem o współczynniku 1,50. Ustal, co się z nim stanie.",
+      "steps": [
+        "Kąt graniczny: \\( \\sin\\alpha_{gr} = \\frac{1{,}50}{1{,}83} \\approx 0{,}820 \\).",
+        "\\( \\alpha_{gr} \\approx 55{,}1^\\circ \\).",
+        "\\( 60^\\circ > 55{,}1^\\circ \\), więc zachodzi całkowite wewnętrzne odbicie, a kąt odbicia to 60°."
+      ],
+      "answer": "Światło odbije się całkowicie, bo kąt padania jest większy od granicznego (55,1°)."
+    }
+  ],
+  "optyka-falowa": [
+    {
+      "arkusz": "maj 2025",
+      "nr": "9.2",
+      "pkt": 2,
+      "title": "Dwa polaryzatory pod kątem 45°",
+      "tresc": "Światło niespolaryzowane o natężeniu I pada na polaryzator, za którym ma natężenie I₁ = I/2, a potem na drugi, obrócony względem pierwszego o 45°. Oblicz natężenie za drugim polaryzatorem w porównaniu z początkowym.",
+      "steps": [
+        "Prawo Malusa stosujemy dopiero do światła już spolaryzowanego: \\( I_2 = I_1\\cos^2 45^\\circ = \\frac{I_1}{2} \\).",
+        "\\( I_1 = \\frac{I}{2} \\), więc \\( I_2 = \\frac{I}{4} \\).",
+        "Amplituda maleje jak cosinus: \\( E_1 = \\sqrt{2}E_2 \\)."
+      ],
+      "answer": "Za drugim polaryzatorem natężenie jest 4 razy mniejsze od początkowego."
+    }
+  ],
+  "fizyka-atomowa": [
+    {
+      "arkusz": "maj 2025",
+      "nr": "11.2",
+      "pkt": 3,
+      "title": "Foton z przejścia 4 → 2",
+      "tresc": "Oblicz energię fotonu emitowanego przez atom wodoru przy przejściu elektronu z poziomu n = 4 na n = 2. E₁ = −13,6 eV.",
+      "steps": [
+        "\\( E_4 = -\\frac{13{,}6}{16} = -0{,}85\\,\\mathrm{eV} \\), \\( E_2 = -\\frac{13{,}6}{4} = -3{,}40\\,\\mathrm{eV} \\).",
+        "\\( E = E_4 - E_2 = 2{,}55\\,\\mathrm{eV} \\)."
+      ],
+      "answer": "Foton ma energię 2,55 eV."
+    },
+    {
+      "arkusz": "czerwiec 2026",
+      "nr": "10.2",
+      "pkt": 4,
+      "title": "Odrzut atomu przy emisji fotonu",
+      "tresc": "Nieruchomy atom wodoru emituje foton przy przejściu z n = 5 na n = 2. Oblicz prędkość odrzutu atomu. Masa atomu 1,67·10⁻²⁷ kg, c = 3·10⁸ m/s, 1 eV = 1,602·10⁻¹⁹ J.",
+      "steps": [
+        "Energia fotonu: \\( E = 13{,}6\\left(\\frac{1}{4} - \\frac{1}{25}\\right) \\approx 2{,}86\\,\\mathrm{eV} \\approx 4{,}58\\cdot 10^{-19}\\,\\mathrm{J} \\).",
+        "Pęd fotonu \\( \\frac{E}{c} \\) równa się pędowi atomu: \\( mv = \\frac{E}{c} \\).",
+        "\\( v = \\frac{4{,}58\\cdot 10^{-19}}{1{,}67\\cdot 10^{-27} \\cdot 3\\cdot 10^8} \\approx 0{,}91\\,\\mathrm{m/s} \\)."
+      ],
+      "answer": "Atom odskakuje z prędkością około 0,91 m/s."
+    }
+  ],
+  "fizyka-jadrowa": [
+    {
+      "arkusz": "maj 2025",
+      "nr": "12.3",
+      "pkt": 3,
+      "title": "Czas połowicznego rozpadu plutonu",
+      "tresc": "Próbka plutonu-238 wydziela moc cieplną proporcjonalną do liczby jąder. Na początku było to 100 J/s, a po 5 latach 96,13 J/s. Oblicz czas połowicznego rozpadu.",
+      "steps": [
+        "\\( \\frac{P}{P_0} = \\left(\\frac{1}{2}\\right)^{t/T} \\), czyli \\( 0{,}9613 = \\left(\\frac{1}{2}\\right)^{5/T} \\).",
+        "Logarytmujemy: \\( T = 5 \\cdot \\frac{\\log 0{,}5}{\\log 0{,}9613} \\).",
+        "\\( T \\approx 88 \\) lat."
+      ],
+      "answer": "Czas połowicznego rozpadu wynosi około 88 lat."
+    },
+    {
+      "arkusz": "czerwiec 2025",
+      "nr": "11.3",
+      "pkt": 3,
+      "title": "Energia wiązania polonu-218",
+      "tresc": "Oblicz energię wiązania przypadającą na nukleon w jądrze ²¹⁸₈₄Po o masie 217,962858 u. Masa protonu 1,007276 u, neutronu 1,008665 u, 1 u odpowiada 931,5 MeV.",
+      "steps": [
+        "Jądro ma 84 protony i 134 neutrony.",
+        "\\( \\Delta m = 84 \\cdot 1{,}007276 + 134 \\cdot 1{,}008665 - 217{,}962858 \\approx 1{,}8094\\,\\mathrm{u} \\).",
+        "\\( E_w = 1{,}8094 \\cdot 931{,}5 \\approx 1685\\,\\mathrm{MeV} \\), a na nukleon \\( \\frac{1685}{218} \\approx 7{,}73\\,\\mathrm{MeV} \\)."
+      ],
+      "answer": "Energia wiązania na nukleon wynosi około 7,73 MeV."
+    }
+  ],
+  "teoria-wzglednosci": [
+    {
+      "arkusz": "maj 2025",
+      "nr": "10",
+      "pkt": 3,
+      "title": "Rozpoznaj cząstkę po energii",
+      "tresc": "Cząstka porusza się z prędkością c/2 i ma energię kinetyczną 79,05 keV. Oblicz jej energię spoczynkową.",
+      "steps": [
+        "\\( E_k = (\\gamma - 1)E_0 \\), a dla \\( v = \\frac{c}{2} \\): \\( \\gamma = \\frac{1}{\\sqrt{0{,}75}} \\approx 1{,}1547 \\).",
+        "\\( E_0 = \\frac{79{,}05}{0{,}1547} \\approx 511\\,\\mathrm{keV} \\). To elektron albo pozyton."
+      ],
+      "answer": "Energia spoczynkowa wynosi około 511 keV."
+    },
+    {
+      "arkusz": "maj 2024",
+      "nr": "10.2",
+      "pkt": 3,
+      "title": "Napięcie, które rozpędzi elektron",
+      "tresc": "Jakim napięciem trzeba rozpędzić elektron ze spoczynku do prędkości ⅔c? Energia spoczynkowa elektronu to 5,11·10⁵ eV.",
+      "steps": [
+        "\\( \\gamma = \\frac{1}{\\sqrt{1 - 4/9}} \\approx 1{,}342 \\).",
+        "\\( eU = (\\gamma - 1)E_0 = 0{,}342 \\cdot 5{,}11\\cdot 10^5\\,\\mathrm{eV} \\).",
+        "\\( U \\approx 1{,}75\\cdot 10^5\\,\\mathrm{V} \\). Wzór klasyczny dałby tylko \\( 1{,}14\\cdot 10^5\\,\\mathrm{V} \\), czyli zły wynik."
+      ],
+      "answer": "Potrzebne napięcie to około 1,75·10⁵ V."
+    }
+  ]
+}

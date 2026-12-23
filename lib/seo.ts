@@ -5,6 +5,9 @@ import batch2 from '@/seo/content/batch2.json';
 import batch3 from '@/seo/content/batch3.json';
 import batch4 from '@/seo/content/batch4.json';
 import batch5 from '@/seo/content/batch5.json';
+import extraProblems from '@/seo/content/extra-problems.json';
+import cke from '@/seo/content/cke.json';
+import figures from '@/seo/content/figures.json';
 import blog from '@/seo/content/blog.json';
 // cities.js to CommonJS (module.exports = [...])
 import citiesRaw from '@/seo/cities.js';
@@ -19,6 +22,14 @@ export type Problem = {
   tresc: string;
   steps: string[];
   answer?: string;
+};
+/** Zadanie z arkusza CKE: treść własnymi słowami, wynik zgodny z kluczem. */
+export type CkeProblem = Problem & {
+  /** Sesja, np. „maj 2025”. */
+  arkusz: string;
+  /** Numer zadania w arkuszu, np. „1.2”. */
+  nr: string;
+  pkt: number;
 };
 export type Subtopic = {
   slug: string;
@@ -80,6 +91,8 @@ export type Topic = {
   formulas?: Formula[];
   definitions?: Definition[];
   maturaInfo?: MaturaInfo;
+  /** Zadania z arkuszy CKE na stronę /matura-z-fizyki/<slug>/ (seo/content/cke.json). */
+  ckeProblems?: CkeProblem[];
   faqTeoria?: Faq[];
   faqMatura?: Faq[];
   /** FAQ strony /zadania-z-fizyki/<slug>/ (domyślnie `faqTeoria`); pytania definicyjne zostają tylko na stronie teorii. */
@@ -112,13 +125,44 @@ export type City = {
   akcent: string;
 };
 
-const TOPICS: Topic[] = [
+const BASE_TOPICS: Topic[] = [
   ...(batch1 as unknown as Topic[]),
   ...(batch2 as unknown as Topic[]),
   ...(batch3 as unknown as Topic[]),
   ...(batch4 as unknown as Topic[]),
   ...(batch5 as unknown as Topic[]),
 ];
+
+// Dodatki trzymane w osobnych plikach i dopinane do działów z batch*.json:
+// - extra-problems.json: „<dzial>/<podtemat>” -> kolejne zadania na końcu listy,
+// - cke.json: „<dzial>” -> zadania z arkuszy CKE,
+// - figures.json: „<dzial>” -> rysunki SVG pod sekcją teorii o danym nagłówku.
+const EXTRA = extraProblems as unknown as Record<string, Problem[]>;
+const CKE = cke as unknown as Record<string, CkeProblem[]>;
+const FIGURES = figures as unknown as Record<string, Section[]>;
+const ADDONS_UPDATED = '2026-12-23';
+const later = (d?: string) => (d && d < ADDONS_UPDATED ? ADDONS_UPDATED : d);
+
+const TOPICS: Topic[] = BASE_TOPICS.map((t) => {
+  const figs = FIGURES[t.slug];
+  return {
+    ...t,
+    updated: figs ? later(t.updated) : t.updated,
+    ckeProblems: CKE[t.slug],
+    theory: figs
+      ? t.theory?.map((s) => ({
+          ...s,
+          html: s.html + figs.filter((f) => f.heading === s.heading).map((f) => f.html).join(''),
+        }))
+      : t.theory,
+    subtopics: t.subtopics?.map((s) => {
+      const extra = EXTRA[`${t.slug}/${s.slug}`];
+      return extra
+        ? { ...s, updated: later(s.updated), problems: [...(s.problems ?? []), ...extra] }
+        : s;
+    }),
+  };
+});
 
 const POSTS: Post[] = blog as unknown as Post[];
 const CITIES: City[] = citiesRaw as unknown as City[];
@@ -179,7 +223,7 @@ export const SEO_PUBLISHED = '2025-09-01';
 /** Ostatnia realna aktualizacja treści bazy wiedzy (batch*.json). Podbijać
  *  ręcznie przy edycji treści - NIE `new Date()`, bo każdy deploy zawyżałby
  *  dateModified/lastmod wszystkich stron i Google przestałby ufać datom. */
-export const SEO_CONTENT_UPDATED = '2026-09-16';
+export const SEO_CONTENT_UPDATED = '2026-12-23';
 /** Ostatnia zmiana stron marketingowych (oferta, cennik, layout). */
 export const SITE_UPDATED = '2026-11-03';
 export function seoModified(): string {
