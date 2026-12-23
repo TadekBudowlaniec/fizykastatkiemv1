@@ -16,13 +16,18 @@
 //   - (opcjonalnie, skipUnfinished) leady w trakcie sekwencji powitalnej
 //     (seq_day_sent < TOTAL_DAYS), żeby nie dostali dwóch maili jednego dnia.
 //
-// resolveRecipients zwraca listę { email, source: 'lead' | 'account' } - source
+// resolveRecipients zwraca listę { email, source: 'lead' | 'account' | 'student' } - source
 // steruje stopką maila („bo Twój adres został zapisany przy pobieraniu planera" / „bo masz konto").
+//
+// WYJĄTEK: kampania z audience: 'students' (np. prośba o ocenę kursu) idzie
+// odwrotnie, WYŁĄCZNIE do kursantów z dostępem (resolveStudents niżej). Bez
+// adminów, bez osób wypisanych / z odbitym adresem w email_subscribers i bez
+// tych, którzy już tę kampanię dostali.
 //
 // Używane przez send-campaign.js (podgląd/test), send-campaign-background.js,
 // admin-campaigns.js (panel) i check-campaign-schedule.js (cron).
 
-const { TOTAL_DAYS } = require('./mailer');
+const { TOTAL_DAYS, getCampaign } = require('./mailer');
 
 const PAGE = 1000;
 const FRONTEND_URL = (process.env.FRONTEND_URL || 'https://fizykastatkiem.pl').replace(/\/$/, '');
@@ -73,7 +78,37 @@ async function fetchAccounts(supabase) {
     return accounts;
 }
 
+// Kampania do kursantów: kto ma dostęp do jakiegokolwiek kursu.
+async function resolveStudents(supabase, slug) {
+    const subs = await fetchAll(() => supabase.from('email_subscribers').select('email, status'));
+    const optedOut = new Set(
+        subs.filter((s) => s.status === 'unsubscribed' || s.status === 'bounced').map((s) => norm(s.email))
+    );
+    const sentRows = await fetchAll(() =>
+        supabase.from('email_campaign_sends').select('email').eq('campaign', slug)
+    );
+    const alreadySent = new Set(sentRows.map((r) => norm(r.email)));
+    const accounts = await fetchAccounts(supabase);
+
+    const recipients = [];
+    const seen = new Set();
+    const stats = { total: 0, leads: 0, accounts: 0, students: 0, alreadySent: 0, buyers: 0, unfinished: 0, optedOut: 0 };
+    for (const a of accounts) {
+        if (!a.hasAccess || a.isAdmin || seen.has(a.email)) continue;
+        seen.add(a.email);
+        stats.students++;
+        if (optedOut.has(a.email)) { stats.optedOut++; continue; }
+        if (alreadySent.has(a.email)) { stats.alreadySent++; continue; }
+        recipients.push({ email: a.email, source: 'student' });
+    }
+    stats.total = stats.students;
+    return { recipients, stats };
+}
+
 async function resolveRecipients(supabase, slug, opts = {}) {
+    const def = getCampaign(slug);
+    if (def && def.audience === 'students') return resolveStudents(supabase, slug);
+
     const skipUnfinished = !!opts.skipUnfinished;
     const includeAccounts = opts.includeAccounts !== false;
 

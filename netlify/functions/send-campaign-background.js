@@ -139,7 +139,9 @@ exports.handler = async (event) => {
     });
     await sendAdminPush({
         title: failed > 0 ? '⚠️ Kampania zakończona z błędami' : '✅ Kampania wysłana',
-        body: `${slug}: wysłano ${sent}, błędów ${failed}, zostało ${remaining + failed}. Pula: leady ${stats.leads}, konta bez kursu ${stats.accounts}. Pominięto: kursanci ${stats.buyers}, już mieli ${stats.alreadySent}, w sekwencji ${stats.unfinished}.`,
+        body: stats.students !== undefined
+            ? `${slug}: wysłano ${sent}, błędów ${failed}, zostało ${remaining + failed}. Pula: kursanci ${stats.students}. Pominięto: wypisani ${stats.optedOut}, już mieli ${stats.alreadySent}.`
+            : `${slug}: wysłano ${sent}, błędów ${failed}, zostało ${remaining + failed}. Pula: leady ${stats.leads}, konta bez kursu ${stats.accounts}. Pominięto: kursanci ${stats.buyers}, już mieli ${stats.alreadySent}, w sekwencji ${stats.unfinished}.`,
         url: '/admin/#kampanie',
         tag: `campaign-${slug}`,
     });
