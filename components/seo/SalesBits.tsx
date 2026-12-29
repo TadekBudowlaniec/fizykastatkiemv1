@@ -230,14 +230,16 @@ export function KursCenaBox({ slug, note }: { slug: string; note?: string }) {
       </p>
       <p className="mt-3 text-slate">
         Jeśli chcesz przerobić cały materiał poziomu rozszerzonego, a nie tylko ten temat, zobacz{' '}
+        {/* Link tekstowy z frazą → strona docelowa frazy (SEO); przyciski zostają na
+            /kurs-fizyki-od-podstaw/ (ścieżka zakupowa z zadań). */}
         <Link
-          href="/kurs-fizyki-od-podstaw/"
+          href="/kurs-maturalny-z-fizyki/"
           data-cta="kurs_cena_anchor"
           className="font-semibold text-brand-600 underline decoration-brand-200 underline-offset-2 hover:text-magenta-600"
         >
           przygotowanie do matury z fizyki online
-        </Link>{' '}
-        od podstaw: {COURSES.length} działów, ponad {VIDEO_HOURS} godzin lekcji wideo, a na końcu
+        </Link>
+        : {COURSES.length} działów, ponad {VIDEO_HOURS} godzin lekcji wideo, a na końcu
         każdego działu zadania z prawdziwych arkuszy CKE.
       </p>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">

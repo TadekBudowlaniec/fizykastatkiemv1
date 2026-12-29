@@ -29,10 +29,10 @@ export function CourseCatalog() {
         <p className="mt-10 text-center text-sm text-muted">
           Chcesz zobaczyć listę zagadnień każdego działu?{' '}
           <Link
-            href="/kurs-fizyki-online#program"
+            href="/kurs-maturalny-z-fizyki/#program"
             className="font-semibold text-brand-600 underline underline-offset-4 hover:text-magenta-600"
           >
-            Pełny program kursu fizyki online →
+            Pełny program kursu maturalnego z fizyki →
           </Link>
         </p>
         <p className="mt-3 text-center text-sm text-muted">

@@ -21,10 +21,10 @@ const fullPlan = PLANS.find((p) => p.key === 'full_access')!;
 const vipPlan = PLANS.find((p) => p.key === 'vip')!;
 
 // Strona główna = marka + oferta (brand-first: ruch z GSC to głównie „fizyka
-// statkiem”). Frazę „kurs maturalny z fizyki online” na pierwszym miejscu tytułu
-// ma dedykowana strona /kurs-maturalny-z-fizyki/.
-const TITLE = `Fizyka Statkiem - kurs maturalny z fizyki online do matury ${MATURA.year}`;
-const DESC = `Kurs maturalny z fizyki online do matury ${MATURA.year} (rozszerzony): 16 działów wideo, PDF-y, zadania CKE i planer. ${fullPlan.price} zł jednorazowo, 28/28 zdało maturę.`;
+// statkiem”). Frazy „kurs maturalny z fizyki (online)” NIE ma w title/H1 - trzyma ją
+// wyłącznie /kurs-maturalny-z-fizyki/ (29.12.2026: GSC pokazywał na nią 9 podstron).
+const TITLE = `Fizyka Statkiem - nauka fizyki do matury rozszerzonej ${MATURA.year}`;
+const DESC = `Fizyka Statkiem: nauka fizyki do matury rozszerzonej ${MATURA.year} online. 16 działów wideo, PDF-y, zadania CKE i darmowy planer. ${fullPlan.price} zł jednorazowo, 28/28 zdało maturę.`;
 
 export const metadata: Metadata = {
   // Szablon „%s | Fizyka Statkiem” z layoutu NIE działa na page.tsx tego
@@ -39,11 +39,11 @@ export const metadata: Metadata = {
 // każda odpowiedź jest samodzielna (da się ją zacytować bez reszty strony).
 const faq: FaqItem[] = [
   {
-    q: 'Dla kogo jest kurs maturalny z fizyki?',
+    q: 'Dla kogo jest Fizyka Statkiem?',
     a: 'Dla maturzystów zdających fizykę na poziomie rozszerzonym (liceum i technikum) oraz dla uczniów, którzy chcą nadrobić zaległości w trakcie roku. Każdy dział zaczyna się od podstaw, więc kurs sprawdzi się też, gdy fizykę zaczynasz praktycznie od zera.',
   },
   {
-    q: 'Ile kosztuje kurs maturalny z fizyki?',
+    q: 'Ile kosztuje kurs Fizyka Statkiem?',
     a: `Kurs Pełny kosztuje ${fullPlan.price} zł - płacisz raz, bez abonamentu, i masz wszystkie 16 działów do końca sesji maturalnej. VIP 1:1 z cotygodniowymi zajęciami indywidualnymi kosztuje ${vipPlan.price} zł, a pojedynczy dział ${SINGLE_COURSE_PRICE} zł.`,
   },
   {

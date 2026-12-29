@@ -93,7 +93,7 @@ export default function OMniePage() {
           </div>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Button href="/" variant="gradient" size="lg" className="w-full sm:w-auto">
+            <Button href="/kurs-maturalny-z-fizyki/" variant="gradient" size="lg" className="w-full sm:w-auto">
               Zobacz kurs maturalny z fizyki
             </Button>
             <Button href="/korepetycje" variant="outline" size="lg" className="w-full sm:w-auto">

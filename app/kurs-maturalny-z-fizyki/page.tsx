@@ -13,7 +13,7 @@ import { JsonLd, breadcrumbLd, faqLd, RelatedCard, RelatedGrid } from '@/compone
 import { CtaTracker } from '@/components/seo/SeoClient';
 import { COURSES, PLANS, SINGLE_COURSE_PRICE, TUTORING_PRICE, VIP_SEATS } from '@/lib/courses';
 import { courseLd, landingOpenGraph, DZIAL_PATH, MATURA, VIDEO_HOURS } from '@/lib/kurs';
-import { seoTitle } from '@/lib/seo';
+import { getTopic, seoTitle } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 
 // Strona docelowa pod frazy komercyjne „kurs maturalny z fizyki”, „kurs maturalny
@@ -23,13 +23,16 @@ import { SITE } from '@/lib/site';
 // wpisy bloga na pozycjach 34-43). Strona główna zostaje stroną marki i oferty,
 // tutaj jest jedna odpowiedź na jedno pytanie: jaki to kurs, dla kogo, za ile,
 // czym różni się od zajęć na żywo i stacjonarnych, kiedy zacząć.
-// Program działów zwykłym tekstem ma /kurs-fizyki-online/ (celowo nie dublujemy).
+// 29.12.2026: /kurs-fizyki-online/ scalony tutaj (301) - pełny program działów
+// jest w sekcji #program. To JEDYNA strona z „kurs maturalny z fizyki” w title/H1;
+// strona główna = marka, /kurs-fizyki-od-podstaw/ = „fizyka od podstaw”, blog = pytania.
+// Druga fraza strony: „przygotowanie do matury z fizyki online” (GSC: ~60 wyśw./3 mies.).
 
 const fullPlan = PLANS.find((p) => p.key === 'full_access')!;
 const vipPlan = PLANS.find((p) => p.key === 'vip')!;
 const PATH = '/kurs-maturalny-z-fizyki/';
-const TITLE = `Kurs maturalny z fizyki online - matura ${MATURA.year}`;
-const DESC = `Kurs maturalny z fizyki online do matury ${MATURA.year} (rozszerzenie): 16 działów wideo HD, PDF-y, zadania CKE, quizy i planer. ${fullPlan.price} zł raz, bez abonamentu. 28/28 zdało.`;
+const TITLE = `Kurs maturalny z fizyki online - rozszerzenie ${MATURA.year}`;
+const DESC = `Kurs maturalny z fizyki online - przygotowanie do matury rozszerzonej ${MATURA.year}: 16 działów wideo HD, zadania CKE, quizy i planer. ${fullPlan.price} zł raz, 28/28 zdało.`;
 
 export const metadata: Metadata = {
   title: seoTitle(TITLE),
@@ -42,6 +45,19 @@ export const metadata: Metadata = {
 // mailem. Każda odpowiedź jest samodzielna (da się ją zacytować bez reszty strony).
 const faq: FaqItem[] = [
   {
+    q: 'Dla kogo jest kurs maturalny z fizyki?',
+    a: 'Dla maturzystów zdających fizykę na poziomie rozszerzonym w liceum i technikum, w tym dla osób, które poprawiają wynik. Sprawdzi się też przy dużych zaległościach, bo każdy dział zaczyna się od podstaw. Nie jest to kurs fizyki akademickiej ani pomoc w bieżącym materiale ze szkoły podstawowej.',
+  },
+  {
+    q: 'Ile trwa kurs maturalny z fizyki?',
+    a: `Same lekcje wideo to ponad ${VIDEO_HOURS} godzin, a ile zajmą zadania i arkusze, zależy od tego, ile już umiesz i ile czasu zostało do matury. Nie ma stałych terminów: darmowy planer rozkłada ${COURSES.length} działów na dni, które zostały do ${MATURA.examDate}, pomija działy opanowane i zostawia ostatnie 3 tygodnie na arkusze CKE.`,
+    link: { href: '/planer', label: 'Rozpisz swój plan w planerze.' },
+  },
+  {
+    q: 'Co jest w środku kursu maturalnego z fizyki?',
+    a: `${COURSES.length} działów matury rozszerzonej, a w każdym: lekcja wideo HD, PDF z teorią i wzorami, zadania na trzech poziomach trudności z rozwiązaniami krok po kroku, zadania z prawdziwych arkuszy CKE i quiz na koniec. Do tego planer nauki dzień po dniu do matury. Pełna lista zagadnień jest wyżej, w sekcji z programem kursu.`,
+  },
+  {
     q: 'Czy kurs maturalny z fizyki online wystarczy, żeby zdać maturę rozszerzoną?',
     a: `Tak, jeśli przerabiasz go systematycznie. Kurs obejmuje pełny zakres wymagań CKE na poziomie rozszerzonym (16 działów), a każdy dział kończysz na prawdziwych zadaniach z arkuszy. Nasi absolwenci zdali maturę w 28 na 28 przypadków. Jeśli utkniesz na konkretnym temacie, możesz dołożyć korepetycje (${TUTORING_PRICE} zł za 60 minut) albo wybrać wariant VIP 1:1 z cotygodniowymi zajęciami.`,
   },
@@ -52,10 +68,15 @@ const faq: FaqItem[] = [
   {
     q: 'Ile kosztuje kurs maturalny z fizyki online?',
     a: `Kurs Pełny kosztuje ${fullPlan.price} zł jednorazowo, bez abonamentu, z dostępem do wszystkich 16 działów do końca sesji maturalnej. Pojedynczy dział kosztuje ${SINGLE_COURSE_PRICE} zł, a VIP 1:1 z cotygodniowymi zajęciami indywidualnymi ${vipPlan.price} zł. Dla porównania: roczne kursy grupowe na żywo kosztują zwykle 2000 do 2800 zł.`,
+    link: {
+      href: '/blog/ile-kosztuje-kurs-maturalny-z-fizyki/',
+      label: 'Porównanie cen kursów i korepetycji z fizyki.',
+    },
   },
   {
     q: 'Czy jest darmowy kurs maturalny z fizyki?',
     a: 'Za darmo dostajesz trzy rzeczy: planer nauki, który rozkłada 16 działów na dni do matury, moduł „Tutaj zacznij” z lekcjami wprowadzającymi oraz bazę wiedzy z teorią, wzorami i zadaniami z rozwiązaniami do każdego działu. To wystarczy, żeby sprawdzić, czy sposób tłumaczenia Ci odpowiada, zanim zapłacisz za cały kurs.',
+    link: { href: '/planer', label: 'Zacznij od darmowego planera.' },
   },
   {
     q: 'Czy to kurs na żywo, czy z nagrań?',
@@ -68,6 +89,10 @@ const faq: FaqItem[] = [
   {
     q: 'Czy kurs nadaje się dla technikum?',
     a: 'Tak. Matura z fizyki jest ta sama dla liceum i technikum, więc program kursu jest identyczny. Lekcje są nagrane, dlatego łatwo pogodzić je z praktykami i egzaminami zawodowymi.',
+  },
+  {
+    q: 'W jakiej kolejności przerabiać działy?',
+    a: 'Po kolei, od działu 1 do 16: mechanika (kinematyka, dynamika, energia, bryła sztywna), drgania i fale, hydrostatyka i termodynamika, grawitacja, elektryczność i magnetyzm, optyka, na końcu fizyka atomowa i jądrowa. Późniejsze działy korzystają z wcześniejszych: ruch drgający z dynamiki, a magnetyzm z ruchu po okręgu.',
   },
   {
     q: 'Jak długo mam dostęp do kursu?',
@@ -121,6 +146,18 @@ const compareRows: { label: string; nagrania: string; zywo: string; stacjonarny:
   },
 ];
 
+const forWho = [
+  'Zdajesz maturę rozszerzoną z fizyki i chcesz przerobić cały materiał w jednym miejscu, zamiast składać go z wielu źródeł.',
+  'Jesteś w 2. lub 3. klasie liceum albo technikum i chcesz zacząć wcześniej, dział po dziale.',
+  'Poprawiasz wynik matury i potrzebujesz uporządkowanej powtórki z zadaniami z arkuszy.',
+  'Masz zaległości z konkretnych działów: wtedy możesz kupić tylko te działy.',
+];
+
+const notForWho = [
+  'Szukasz kursu fizyki akademickiej (studia): tu jest zakres szkoły średniej.',
+  'Potrzebujesz zajęć na żywo w grupie o stałej godzinie: kurs to nagrania, a na żywo są zajęcia VIP 1:1 i korepetycje.',
+];
+
 const timeline = [
   {
     when: 'Wrzesień i październik',
@@ -150,9 +187,22 @@ export default function KursMaturalnyZFizykiPage() {
     { name: 'Kurs maturalny z fizyki', url: PATH },
   ];
 
+  const syllabusLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `Program kursu maturalnego z fizyki - ${COURSES.length} działów`,
+    numberOfItems: COURSES.length,
+    itemListElement: COURSES.map((c) => ({
+      '@type': 'ListItem',
+      position: c.id,
+      name: c.title,
+      description: c.topics.join('; '),
+    })),
+  };
+
   return (
     <>
-      <JsonLd data={[courseLd(), faqLd(faq)!, breadcrumbLd(crumbs)]} />
+      <JsonLd data={[courseLd(), syllabusLd, faqLd(faq)!, breadcrumbLd(crumbs)]} />
       <CtaTracker pageType="landing_kurs_maturalny" />
 
       <PageHero
@@ -187,7 +237,8 @@ export default function KursMaturalnyZFizykiPage() {
               Kurs maturalny z fizyki online w skrócie
             </h2>
             <p className="prose-fs mt-4">
-              Fizyka Statkiem to kurs maturalny z fizyki online na poziomie rozszerzonym. Materiał
+              Fizyka Statkiem to kurs maturalny z fizyki online na poziomie rozszerzonym, czyli
+              całe przygotowanie do matury z fizyki w jednym miejscu. Materiał
               matury jest podzielony na {COURSES.length} działów, od kinematyki po fizykę jądrową i
               relatywistykę, i każdy dział przerabiasz tą samą ścieżką: lekcja wideo, teoria w PDF,
               zadania o rosnącej trudności, prawdziwe arkusze CKE i quiz. Kurs jest nagrany (ponad{' '}
@@ -248,12 +299,12 @@ export default function KursMaturalnyZFizykiPage() {
               ))}
             </ol>
             <p className="mt-6 text-sm text-muted">
-              Pełną listę zagadnień każdego działu znajdziesz na stronie{' '}
+              Pełną listę zagadnień każdego działu znajdziesz niżej, w{' '}
               <Link
-                href="/kurs-fizyki-online"
+                href="#program"
                 className="font-semibold text-brand-600 underline underline-offset-4 hover:text-magenta-600"
               >
-                program kursu fizyki online
+                programie kursu
               </Link>
               .
             </p>
@@ -352,38 +403,124 @@ export default function KursMaturalnyZFizykiPage() {
         </Container>
       </section>
 
-      {/* Program w pigułce */}
-      <section className="bg-white py-14 sm:py-20">
+      {/* Pełny program (przeniesiony z /kurs-fizyki-online/, 301) */}
+      <section id="program" className="scroll-mt-20 bg-white py-14 sm:py-20">
+        <Container size="wide">
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="font-display text-2xl font-extrabold text-ink sm:text-3xl">
+              Program kursu: {COURSES.length} działów matury rozszerzonej i lista zagadnień
+            </h2>
+            <p className="mt-3 text-muted">
+              Działy są ułożone w kolejności, w jakiej najlepiej je przerabiać: późniejsze korzystają
+              z wcześniejszych. Przy każdym jest link do darmowej teorii z bazy wiedzy, więc możesz
+              sprawdzić, jak tłumaczymy dany temat, zanim kupisz kurs.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {COURSES.map((c) => {
+              const topic = getTopic(c.slug);
+              return (
+                <article
+                  key={c.id}
+                  id={`dzial-${c.id}`}
+                  className="scroll-mt-24 rounded-3xl border border-line bg-cloud/60 p-6"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#f2efff,#ffe6f3)] text-2xl ring-1 ring-brand-100">
+                      {c.icon}
+                    </span>
+                    <h3 className="text-lg font-extrabold leading-tight text-ink">
+                      <span className="block text-xs font-bold uppercase tracking-wider text-brand-500">
+                        Dział {c.id}
+                      </span>
+                      {c.title}
+                    </h3>
+                  </div>
+                  <ul className="mt-4 space-y-1.5 text-sm text-slate">
+                    {c.topics.map((t) => (
+                      <li key={t} className="flex gap-2">
+                        <span className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-brand-400" />
+                        <span>{t}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {topic && (
+                    <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-4 text-sm font-semibold">
+                      <Link href={`/fizyka/${topic.slug}`} className="text-brand-600 hover:text-magenta-600">
+                        Teoria i wzory
+                      </Link>
+                      <Link
+                        href={`/zadania-z-fizyki/${topic.slug}`}
+                        className="text-brand-600 hover:text-magenta-600"
+                      >
+                        Zadania z rozwiązaniami
+                      </Link>
+                      <Link
+                        href={`/matura-z-fizyki/${topic.slug}`}
+                        className="text-brand-600 hover:text-magenta-600"
+                      >
+                        {c.title} na maturze
+                      </Link>
+                    </p>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+
+          <p className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-semibold">
+            <Link href="/dzialy" className="text-brand-600 hover:text-magenta-600">
+              Pojedynczy dział za {SINGLE_COURSE_PRICE} zł →
+            </Link>
+            <Link href="/kurs-fizyki-od-podstaw" className="text-brand-600 hover:text-magenta-600">
+              Zaczynasz od zera? Fizyka od podstaw →
+            </Link>
+          </p>
+        </Container>
+      </section>
+
+      {/* Dla kogo */}
+      <section className="bg-cloud py-14 sm:py-20">
         <Container>
           <div className="mx-auto max-w-4xl">
             <h2 className="font-display text-2xl font-extrabold text-ink sm:text-3xl">
-              Program kursu: {COURSES.length} działów matury rozszerzonej
+              Dla kogo jest ten kurs maturalny
             </h2>
-            <p className="prose-fs mt-4">
-              Działy są ułożone w kolejności, w jakiej najlepiej je przerabiać: późniejsze korzystają
-              z wcześniejszych. Pojedynczy dział możesz też kupić osobno za {SINGLE_COURSE_PRICE} zł.
-            </p>
-            <ol className="mt-8 grid gap-2 sm:grid-cols-2">
-              {COURSES.map((c) => (
-                <li key={c.id} className="flex items-center gap-3 rounded-xl border border-line bg-cloud px-4 py-3 text-sm">
-                  <span className="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-white text-xs font-extrabold text-brand-600 ring-1 ring-line">
-                    {c.id}
-                  </span>
-                  <span className="font-semibold text-ink">{c.title}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
-              <Link href="/kurs-fizyki-online#program" className="text-brand-600 hover:text-magenta-600">
-                Pełna lista zagadnień →
-              </Link>
-              <Link href="/dzialy" className="text-brand-600 hover:text-magenta-600">
-                Pojedyncze działy →
-              </Link>
-              <Link href="/kurs-fizyki-od-podstaw" className="text-brand-600 hover:text-magenta-600">
-                Zaczynasz od zera? Kurs od podstaw →
-              </Link>
-            </p>
+            <div className="mt-8 grid gap-5 md:grid-cols-2">
+              <div className="rounded-3xl border border-brand-100 bg-brand-50/50 p-6">
+                <h3 className="font-extrabold text-ink">Kurs jest dla Ciebie, jeśli:</h3>
+                <ul className="mt-3 space-y-2.5 text-sm text-slate">
+                  {forWho.map((t) => (
+                    <li key={t} className="flex gap-2.5">
+                      <span className="font-bold text-brand-600">✓</span>
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-3xl border border-line bg-white p-6">
+                <h3 className="font-extrabold text-ink">Lepiej wybierz coś innego, jeśli:</h3>
+                <ul className="mt-3 space-y-2.5 text-sm text-slate">
+                  {notForWho.map((t) => (
+                    <li key={t} className="flex gap-2.5">
+                      <span className="font-bold text-muted">-</span>
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-sm text-slate">
+                  Wolisz pracę 1:1?{' '}
+                  <Link
+                    href="/korepetycje"
+                    className="font-semibold text-brand-600 underline underline-offset-4 hover:text-magenta-600"
+                  >
+                    Korepetycje z fizyki online
+                  </Link>{' '}
+                  kosztują {TUTORING_PRICE} zł za 60 minut.
+                </p>
+              </div>
+            </div>
           </div>
         </Container>
       </section>
@@ -431,22 +568,22 @@ export default function KursMaturalnyZFizykiPage() {
           <h2 className="mb-6 font-display text-2xl font-extrabold text-ink">Zobacz również</h2>
           <RelatedGrid>
             <RelatedCard
-              kicker="Program"
-              title="Kurs fizyki online - 16 działów"
-              desc="Pełna lista zagadnień każdego działu zwykłym tekstem."
-              href="/kurs-fizyki-online"
+              kicker="Od zera"
+              title="Fizyka od podstaw"
+              desc="Od czego zacząć, gdy fizyka to czarna magia, i czy da się zdążyć do matury."
+              href="/kurs-fizyki-od-podstaw/"
             />
             <RelatedCard
               kicker="Poradnik"
-              title="Jak wybrać kurs maturalny z fizyki"
+              title="Jak wybrać kurs przygotowawczy do matury"
               desc="Na co patrzeć, rodzaje kursów i czerwone flagi."
-              href="/blog/jak-wybrac-kurs-maturalny-z-fizyki"
+              href="/blog/jak-wybrac-kurs-maturalny-z-fizyki/"
             />
             <RelatedCard
               kicker="Ceny"
-              title="Ile kosztuje kurs maturalny z fizyki"
+              title="Ile kosztuje kurs fizyki do matury"
               desc="Widełki cen kursów wideo i zajęć na żywo w roku 2026/2027."
-              href="/blog/ile-kosztuje-kurs-maturalny-z-fizyki"
+              href="/blog/ile-kosztuje-kurs-maturalny-z-fizyki/"
             />
           </RelatedGrid>
         </div>

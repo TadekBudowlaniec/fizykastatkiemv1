@@ -67,9 +67,10 @@ export const META_OVERRIDES: Record<string, MetaOverride> = {
     description:
       'Czy fizyka rozszerzona się opłaca? Ile punktów daje w rekrutacji, ile pracy wymaga i dla kogo ma sens. Konkretne za i przeciw od nauczyciela fizyki.',
   },
-  // „kurs przygotowawczy do matury z fizyki” - poz. 22.
+  // „kurs przygotowawczy do matury z fizyki” - poz. 22. 29.12.2026: tytuł zaczyna się od
+  // intencji „jak wybrać”, żeby nie konkurować z /kurs-maturalny-z-fizyki/ o frazy kursowe.
   '/blog/jak-wybrac-kurs-maturalny-z-fizyki/': {
-    title: 'Kurs przygotowawczy do matury z fizyki - jak wybrać dobry?',
+    title: 'Jak wybrać kurs przygotowawczy do matury z fizyki?',
     description:
       'Jak wybrać kurs przygotowawczy do matury z fizyki? Zakres CKE, wideo, zadania, wsparcie, gwarancja i cena - lista kryteriów i czerwonych flag przed zakupem.',
   },

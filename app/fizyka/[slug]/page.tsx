@@ -28,6 +28,7 @@ import {
   breadcrumbLd,
 } from '@/components/seo/SeoBits';
 import { TopicOffer, MaturaPath, LeadBox, SeoSalesLayer } from '@/components/seo/SalesBits';
+import { KursLink } from '@/components/seo/KursLink';
 import { CtaTracker } from '@/components/seo/SeoClient';
 
 type Params = { params: Promise<{ slug: string }> };
@@ -192,6 +193,8 @@ export default async function TeoriaPage({ params }: Params) {
               </Link>
             </p>
           ) : null}
+
+          <KursLink slug={t.slug} name={t.name} kind="teoria" />
 
           {!t.singleCta ? <LeadBox source={`fizyka/${t.slug}`} /> : null}
         </div>

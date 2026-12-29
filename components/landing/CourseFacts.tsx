@@ -23,11 +23,11 @@ export function CourseFactsTable() {
 }
 
 const guides = [
-  { label: 'Kurs maturalny z fizyki online - wszystko o kursie', href: '/kurs-maturalny-z-fizyki' },
-  { label: 'Szczegółowy program kursu fizyki online', href: '/kurs-fizyki-online' },
-  { label: 'Kurs fizyki od podstaw - dla zaczynających od zera', href: '/kurs-fizyki-od-podstaw' },
-  { label: 'Ile kosztuje kurs maturalny z fizyki', href: '/blog/ile-kosztuje-kurs-maturalny-z-fizyki' },
-  { label: 'Jak wybrać kurs maturalny z fizyki', href: '/blog/jak-wybrac-kurs-maturalny-z-fizyki' },
+  { label: 'Kurs maturalny z fizyki online - wszystko o kursie', href: '/kurs-maturalny-z-fizyki/' },
+  { label: 'Program kursu: 16 działów i lista zagadnień', href: '/kurs-maturalny-z-fizyki/#program' },
+  { label: 'Fizyka od podstaw - dla zaczynających od zera', href: '/kurs-fizyki-od-podstaw/' },
+  { label: 'Ile kosztuje kurs fizyki do matury', href: '/blog/ile-kosztuje-kurs-maturalny-z-fizyki/' },
+  { label: 'Jak wybrać kurs przygotowawczy do matury', href: '/blog/jak-wybrac-kurs-maturalny-z-fizyki/' },
 ];
 
 /**
@@ -41,7 +41,7 @@ export function CourseFacts() {
       <Container>
         <SectionHeading
           eyebrow="Kurs w pigułce"
-          title="Kurs maturalny z fizyki online - najważniejsze informacje"
+          title="Kurs Fizyka Statkiem - najważniejsze informacje"
           subtitle="Fizyka Statkiem to kurs maturalny z fizyki na poziomie rozszerzonym, który przerabiasz online we własnym tempie: od pierwszej lekcji kinematyki do arkuszy CKE na czas."
         />
         <div className="mx-auto mt-10 max-w-4xl">

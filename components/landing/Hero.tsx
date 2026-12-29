@@ -29,10 +29,10 @@ export function Hero() {
             <span className="sm:hidden">Matura 2027 · online</span>
             <span className="hidden sm:inline">Matura 2027 · poziom rozszerzony · online</span>
           </Eyebrow>
-          {/* Fraza „kurs maturalny z fizyki” musi być w H1 (widocznym też na
-              telefonie) - wcześniej była tylko w eyebrow ukrytym na mobile. */}
+          {/* Strona główna = marka. Frazę „kurs maturalny z fizyki” w H1 ma tylko
+              /kurs-maturalny-z-fizyki/ (jedna strona na frazę, bez kanibalizacji). */}
           <h1 className="mt-5 font-display text-[2.25rem] font-extrabold leading-[1.08] text-white sm:text-5xl lg:text-[3.4rem]">
-            Kurs maturalny z fizyki - zdaj rozszerzoną{' '}
+            Fizyka do matury rozszerzonej - zdaj ją{' '}
             <span className="text-gradient">krok po kroku</span>
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300/85 sm:mt-5 sm:text-lg">

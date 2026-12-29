@@ -223,9 +223,9 @@ export const SEO_PUBLISHED = '2025-09-01';
 /** Ostatnia realna aktualizacja treści bazy wiedzy (batch*.json). Podbijać
  *  ręcznie przy edycji treści - NIE `new Date()`, bo każdy deploy zawyżałby
  *  dateModified/lastmod wszystkich stron i Google przestałby ufać datom. */
-export const SEO_CONTENT_UPDATED = '2026-12-23';
+export const SEO_CONTENT_UPDATED = '2026-12-29';
 /** Ostatnia zmiana stron marketingowych (oferta, cennik, layout). */
-export const SITE_UPDATED = '2026-11-03';
+export const SITE_UPDATED = '2026-12-29';
 export function seoModified(): string {
   return process.env.SEO_DATE || SEO_CONTENT_UPDATED;
 }

@@ -40,7 +40,7 @@ export const PUBLIC_ENV = {
 export type NavLink = { label: string; href: string };
 
 export const PRIMARY_NAV: NavLink[] = [
-  { label: 'Kurs', href: '/kurs' },
+  { label: 'Kurs maturalny', href: '/kurs' },
   { label: 'Cennik', href: '/cennik' },
   { label: 'Korepetycje', href: '/korepetycje' },
   { label: 'Baza wiedzy', href: '/baza-wiedzy' },

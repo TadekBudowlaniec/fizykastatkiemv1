@@ -15,14 +15,16 @@ import { courseLd, landingOpenGraph, DZIAL_PATH, MATURA } from '@/lib/kurs';
 import { getTopic, seoTitle, SITE_UPDATED, type Faq } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 
-// Strona pod frazy „kurs fizyki od podstaw” / „fizyka od zera do matury”.
+// Strona pod frazy „fizyka od podstaw” / „przygotowanie do matury z fizyki od zera”
+// (GSC 12.2026: poz. ~8). „Kurs maturalny z fizyki” NIE w title/H1 - to fraza
+// /kurs-maturalny-z-fizyki/; tutaj tylko link do niej.
 // Inna intencja niż strona główna: czytelnik nie wybiera jeszcze kursu, tylko
 // sprawdza, czy z jego poziomu w ogóle da się zdążyć i od czego zacząć.
 
 const fullPlan = PLANS.find((p) => p.key === 'full_access')!;
 const PATH = '/kurs-fizyki-od-podstaw/';
-const TITLE = 'Kurs fizyki od podstaw - od zera do matury';
-const DESC = `Kurs fizyki od podstaw do matury rozszerzonej ${MATURA.year}: każdy z 16 działów zaczyna się od zera - wideo, teoria, proste zadania, potem arkusze CKE. Z planerem.`;
+const TITLE = 'Fizyka od podstaw - przygotowanie do matury od zera';
+const DESC = `Fizyka od podstaw: przygotowanie do matury rozszerzonej ${MATURA.year} od zera. Od czego zacząć, ile to trwa i jak przejść od prostych zadań do arkuszy CKE.`;
 
 export const metadata: Metadata = {
   title: seoTitle(TITLE),
@@ -111,14 +113,13 @@ const h2 = 'mb-3 font-display text-2xl font-extrabold text-ink';
 export default function KursOdPodstawPage() {
   const crumbs = [
     { name: 'Strona główna', url: '/' },
-    { name: 'Kurs fizyki online', url: '/kurs-fizyki-online/' },
-    { name: 'Kurs fizyki od podstaw' },
+    { name: 'Fizyka od podstaw' },
   ];
 
   const article = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Kurs fizyki od podstaw - od zera do matury rozszerzonej',
+    headline: 'Fizyka od podstaw - od zera do matury rozszerzonej',
     inLanguage: 'pl',
     description: DESC,
     author: { '@type': 'Person', '@id': `${SITE.url}/#czarek`, name: SITE.owner },
@@ -134,8 +135,8 @@ export default function KursOdPodstawPage() {
     <>
       <JsonLd data={[breadcrumbLd(crumbs), courseLd(), article, faqLd(faq)!]} />
       <SeoHero
-        eyebrow="Kurs fizyki od podstaw"
-        title="Kurs fizyki od podstaw - od zera do matury rozszerzonej"
+        eyebrow="Fizyka od podstaw"
+        title="Fizyka od podstaw - od zera do matury rozszerzonej"
         intro="Masz braki z pierwszej klasy, zmieniłeś profil albo fizyka w szkole praktycznie nie istniała? Każdy z 16 działów kursu zaczyna się od zera i kończy na zadaniach z arkuszy CKE."
         crumbs={crumbs}
       >
@@ -147,7 +148,7 @@ export default function KursOdPodstawPage() {
           Zobacz kurs
         </Link>
         <Link
-          href="/kurs-fizyki-online"
+          href="/kurs-maturalny-z-fizyki/#program"
           data-cta="hero_program"
           className="rounded-full bg-white/10 px-6 py-3 font-semibold text-white ring-1 ring-white/20 transition hover:bg-white/20"
         >
@@ -313,7 +314,7 @@ export default function KursOdPodstawPage() {
                   chcesz najpierw sprawdzić, czy ten sposób tłumaczenia Ci odpowiada, możesz
                   kupić sam pierwszy dział (kinematykę) za {SINGLE_COURSE_PRICE} zł. Warianty i
                   porównanie znajdziesz w <Link href="/cennik">cenniku</Link>, a całość oferty na
-                  stronie <Link href="/">kursu maturalnego z fizyki</Link>.
+                  stronie <Link href="/kurs-maturalny-z-fizyki/">kursu maturalnego z fizyki</Link>.
                 </p>
               </div>
             </section>
@@ -334,10 +335,10 @@ export default function KursOdPodstawPage() {
           <h2 className="mb-6 font-display text-2xl font-extrabold text-ink">Zobacz również</h2>
           <RelatedGrid>
             <RelatedCard
-              kicker="Program"
-              title="Kurs fizyki online - 16 działów"
-              desc="Pełna lista zagadnień i ścieżka każdego działu."
-              href="/kurs-fizyki-online"
+              kicker="Kurs"
+              title="Kurs maturalny z fizyki online"
+              desc="Cały kurs: 16 działów, program, ceny i FAQ."
+              href="/kurs-maturalny-z-fizyki/"
             />
             <RelatedCard
               kicker="Poradnik"

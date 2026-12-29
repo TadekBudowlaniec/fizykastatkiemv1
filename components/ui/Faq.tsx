@@ -1,7 +1,9 @@
+import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 
-export type FaqItem = { q: string; a: string };
+/** `link` - opcjonalny link pod odpowiedzią (linkowanie wewnętrzne z FAQ). */
+export type FaqItem = { q: string; a: string; link?: { href: string; label: string } };
 
 export function FaqList({ items }: { items: FaqItem[] }) {
   return (
@@ -17,7 +19,20 @@ export function FaqList({ items }: { items: FaqItem[] }) {
               +
             </span>
           </summary>
-          <div className="pb-5 text-muted">{it.a}</div>
+          <div className="pb-5 text-muted">
+            {it.a}
+            {it.link && (
+              <>
+                {' '}
+                <Link
+                  href={it.link.href}
+                  className="font-semibold text-brand-600 underline underline-offset-4 hover:text-magenta-600"
+                >
+                  {it.link.label}
+                </Link>
+              </>
+            )}
+          </div>
         </details>
       ))}
     </div>

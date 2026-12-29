@@ -27,6 +27,7 @@ import {
   breadcrumbLd,
 } from '@/components/seo/SeoBits';
 import { TopicOffer, LeadBox, SeoSalesLayer } from '@/components/seo/SalesBits';
+import { KursLink } from '@/components/seo/KursLink';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -196,6 +197,8 @@ export default async function MaturaPage({ params }: Params) {
           ) : null}
 
           {t.faqMatura?.length ? <SeoFaq faqs={t.faqMatura} /> : null}
+
+          <KursLink slug={t.slug} name={t.name} kind="matura" />
 
           <LeadBox source={`matura/${t.slug}`} />
         </div>

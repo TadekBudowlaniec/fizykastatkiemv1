@@ -126,10 +126,10 @@ export default function CennikPage() {
           <p className="mt-3 text-center text-sm text-muted">
             Chcesz wiedzieć, co dokładnie jest w kursie?{' '}
             <Link
-              href="/kurs-fizyki-online"
+              href="/kurs-maturalny-z-fizyki/#program"
               className="font-semibold text-brand-600 underline underline-offset-4 hover:text-magenta-600"
             >
-              Zobacz program kursu fizyki online →
+              Zobacz program kursu maturalnego →
             </Link>
           </p>
         </Container>

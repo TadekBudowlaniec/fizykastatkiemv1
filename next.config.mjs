@@ -42,6 +42,10 @@ const nextConfig = {
         destination: '/blog/studia-za-granica-po-maturze-dokumenty/',
         permanent: true,
       },
+      // Program kursu scalony ze stroną docelową frazy „kurs maturalny z fizyki” (29.12.2026):
+      // /kurs-fizyki-online/ nie miał własnej frazy (GSC: tylko marka) i rozpraszał
+      // „kurs maturalny fizyka online” na kilka podstron. Program jest teraz w #program.
+      { source: '/kurs-fizyki-online/', destination: '/kurs-maturalny-z-fizyki/', permanent: true },
       // Krótkie linki do bio w social media -> UTM (302, żeby dało się zmienić cel)
       ...Object.entries(BIO_LINKS).map(([path, source]) => ({
         source: `/${path}`,

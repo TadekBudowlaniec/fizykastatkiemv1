@@ -80,10 +80,10 @@ export default function DzialyPage() {
             <p className="mt-4 text-sm text-muted">
               Lista zagadnień wszystkich działów:{' '}
               <Link
-                href="/kurs-fizyki-online#program"
+                href="/kurs-maturalny-z-fizyki/#program"
                 className="font-semibold text-brand-600 underline underline-offset-4 hover:text-magenta-600"
               >
-                program kursu fizyki online
+                program kursu maturalnego z fizyki
               </Link>
             </p>
           </div>

@@ -59,7 +59,7 @@
 
 ## Najważniejsze strony
 - [Strona główna — kurs maturalny z fizyki](https://fizykastatkiem.pl/)
-- [Kurs fizyki online — pełny program 16 działów z listą zagadnień](https://fizykastatkiem.pl/kurs-fizyki-online/)
+- [Program kursu maturalnego z fizyki — 16 działów z listą zagadnień](https://fizykastatkiem.pl/kurs-maturalny-z-fizyki/#program)
 - [Kurs fizyki od podstaw — od zera do matury rozszerzonej](https://fizykastatkiem.pl/kurs-fizyki-od-podstaw/)
 - [Cennik — Kurs Pełny i VIP 1:1](https://fizykastatkiem.pl/cennik/)
 - [Pojedyncze działy](https://fizykastatkiem.pl/dzialy/)

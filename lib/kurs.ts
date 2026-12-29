@@ -1,5 +1,5 @@
 // Jedno źródło faktów o kursie dla stron sprzedażowych pod frazy „kurs maturalny
-// z fizyki” / „kurs fizyki online” (strona główna, /kurs-fizyki-online,
+// z fizyki” (strona główna, /kurs-maturalny-z-fizyki,
 // /kurs-fizyki-od-podstaw). Te same zdania czytają ludzie, Google i silniki AI,
 // więc liczby i nazwy muszą być wszędzie identyczne - stąd jeden plik.
 import { COURSES, PLANS, SINGLE_COURSE_PRICE, VIP_SEATS } from '@/lib/courses';
@@ -114,7 +114,8 @@ export function courseLd() {
     '@id': `${SITE.url}/#kurs`,
     name: 'Fizyka Statkiem - Kurs maturalny z fizyki online',
     alternateName: ['Kurs maturalny z fizyki', 'Kurs fizyki online do matury rozszerzonej'],
-    url: `${SITE.url}/`,
+    // Strona docelowa kursu (frazy „kurs maturalny z fizyki”), nie strona główna.
+    url: `${SITE.url}/kurs-maturalny-z-fizyki/`,
     description: `Kurs maturalny z fizyki online na poziomie rozszerzonym: ${COURSES.length} działów, ponad ${VIDEO_HOURS} godzin wideo HD, PDF-y, zadania na wzór CKE, quizy i planer nauki. Przygotowuje do matury ${MATURA.year}.`,
     inLanguage: 'pl',
     provider: {

@@ -10,7 +10,7 @@
     "sections": [
       {
         "heading": "Dlaczego wkuwanie wzorów nie działa",
-        "html": "<p>Na maturze z fizyki dostajesz kartę „Wybrane wzory i stałe fizykochemiczne”, wydawaną przez CKE. Wzory masz więc podane. Punkty zdobywasz za co innego: za rozpoznanie sytuacji fizycznej, dobór właściwego prawa, poprawne przekształcenie i rzetelny rachunek z jednostkami.</p><p>Dlatego nauka polegająca na przepisywaniu formuł do zeszytu daje złudzenie postępu. Sprawdzianem nie jest to, czy pamiętasz \\( E_k = \\frac{mv^2}{2} \\), lecz czy widzisz, kiedy sięgnąć po zasadę zachowania energii zamiast po kinematykę.</p>"
+        "html": "<p>Na maturze z fizyki dostajesz kartę „Wybrane wzory i stałe fizykochemiczne”, wydawaną przez CKE. Wzory masz więc podane. Punkty zdobywasz za co innego: za rozpoznanie sytuacji fizycznej, dobór właściwego prawa, poprawne przekształcenie i rzetelny rachunek z jednostkami.</p><p>Jeśli wolisz gotową ścieżkę zamiast składania planu samemu, cały materiał w tej kolejności przerabiasz w <a href=\"/kurs-maturalny-z-fizyki/\">kursie maturalnym z fizyki online</a>.</p><p>Dlatego nauka polegająca na przepisywaniu formuł do zeszytu daje złudzenie postępu. Sprawdzianem nie jest to, czy pamiętasz \\( E_k = \\frac{mv^2}{2} \\), lecz czy widzisz, kiedy sięgnąć po zasadę zachowania energii zamiast po kinematykę.</p>"
       },
       {
         "heading": "Trzy etapy skutecznej nauki",
@@ -69,7 +69,7 @@
     "sections": [
       {
         "heading": "Co znajdziesz w karcie wzorów",
-        "html": "<p>Karta obejmuje wzory ze wszystkich działów fizyki objętych podstawą programową oraz zestaw stałych fizycznych. Znajdziesz w niej między innymi:</p><ul><li>zależności kinematyczne dla ruchu jednostajnego i jednostajnie zmiennego,</li><li>zasady dynamiki, wzory na pęd, pracę, moc i energię,</li><li>prawo powszechnego ciążenia i wzory dla ruchu po okręgu,</li><li>równania drgań i fal,</li><li>równanie stanu gazu doskonałego i zasady termodynamiki,</li><li>prawo Coulomba, prawa Ohma i Kirchhoffa, wzory na pole magnetyczne i indukcję,</li><li>wzory z optyki geometrycznej i falowej,</li><li>zależności z fizyki atomowej, jądrowej i teorii względności,</li><li>stałe: \\( g \\), \\( G \\), \\( c \\), \\( h \\), ładunek elementarny, stała Avogadra i inne.</li></ul>"
+        "html": "<p>Karta obejmuje wzory ze wszystkich działów fizyki objętych podstawą programową oraz zestaw stałych fizycznych. Znajdziesz w niej między innymi:</p><p>Każdy wzór z karty omawiamy na przykładach w <a href=\"/kurs-maturalny-z-fizyki/\">kursie do matury z fizyki rozszerzonej</a>, ale zasady poniżej działają niezależnie od tego, jak się uczysz.</p><ul><li>zależności kinematyczne dla ruchu jednostajnego i jednostajnie zmiennego,</li><li>zasady dynamiki, wzory na pęd, pracę, moc i energię,</li><li>prawo powszechnego ciążenia i wzory dla ruchu po okręgu,</li><li>równania drgań i fal,</li><li>równanie stanu gazu doskonałego i zasady termodynamiki,</li><li>prawo Coulomba, prawa Ohma i Kirchhoffa, wzory na pole magnetyczne i indukcję,</li><li>wzory z optyki geometrycznej i falowej,</li><li>zależności z fizyki atomowej, jądrowej i teorii względności,</li><li>stałe: \\( g \\), \\( G \\), \\( c \\), \\( h \\), ładunek elementarny, stała Avogadra i inne.</li></ul>"
       },
       {
         "heading": "Czego w karcie nie ma - i to jest sedno",
@@ -116,7 +116,7 @@
     "sections": [
       {
         "heading": "Podstawowe parametry egzaminu",
-        "html": "<p>Egzamin z fizyki na poziomie rozszerzonym trwa <strong>180 minut</strong>. Arkusz obejmuje wszystkie działy fizyki z podstawy programowej, a zadania mają zróżnicowaną formę.</p><p>Ponieważ fizyka jest przedmiotem dodatkowym, nie ma progu 30% wymaganego przy przedmiotach obowiązkowych. Każdy wynik pozwala zdać maturę - ale to uczelnie decydują, ile punktów faktycznie potrzebujesz na wybrany kierunek.</p><p>Szczegółowe parametry danego rocznika, łącznie z liczbą punktów do zdobycia, publikuje CKE w informatorze i komunikatach na dany rok. Warto sprawdzić je przed rozpoczęciem powtórek.</p>"
+        "html": "<p>Egzamin z fizyki na poziomie rozszerzonym trwa <strong>180 minut</strong>. Arkusz obejmuje wszystkie działy fizyki z podstawy programowej, a zadania mają zróżnicowaną formę.</p><p>Jak przygotować się do każdego typu zadania, pokazuje krok po kroku <a href=\"/kurs-maturalny-z-fizyki/\">kurs maturalny z fizyki</a>; tutaj opisujemy sam egzamin.</p><p>Ponieważ fizyka jest przedmiotem dodatkowym, nie ma progu 30% wymaganego przy przedmiotach obowiązkowych. Każdy wynik pozwala zdać maturę - ale to uczelnie decydują, ile punktów faktycznie potrzebujesz na wybrany kierunek.</p><p>Szczegółowe parametry danego rocznika, łącznie z liczbą punktów do zdobycia, publikuje CKE w informatorze i komunikatach na dany rok. Warto sprawdzić je przed rozpoczęciem powtórek.</p>"
       },
       {
         "heading": "Typy zadań w arkuszu",
@@ -167,7 +167,7 @@
     "sections": [
       {
         "heading": "Błąd 1: jednostki spoza układu SI",
-        "html": "<p>To absolutny lider zestawienia. Prędkość podana w \\( \\mathrm{km/h} \\) podstawiona wprost do wzoru z czasem w sekundach daje wynik zawyżony 3,6 razy. Podobnie masa w gramach, ciśnienie w hektopaskalach czy czas w minutach.</p><p><strong>Jak temu zapobiec:</strong> wypisując dane, od razu przeliczaj wszystko na jednostki podstawowe SI i zapisuj je obok symboli. Ten nawyk kosztuje kilkanaście sekund na zadanie i eliminuje całą kategorię błędów.</p>"
+        "html": "<p>To absolutny lider zestawienia. Prędkość podana w \\( \\mathrm{km/h} \\) podstawiona wprost do wzoru z czasem w sekundach daje wynik zawyżony 3,6 razy. Podobnie masa w gramach, ciśnienie w hektopaskalach czy czas w minutach.</p><p>Te same błędy wyłapujemy u uczniów w <a href=\"/kurs-maturalny-z-fizyki/\">kursie maturalnym z fizyki online</a>, więc lista poniżej pochodzi z praktyki poprawiania zadań.</p><p><strong>Jak temu zapobiec:</strong> wypisując dane, od razu przeliczaj wszystko na jednostki podstawowe SI i zapisuj je obok symboli. Ten nawyk kosztuje kilkanaście sekund na zadanie i eliminuje całą kategorię błędów.</p>"
       },
       {
         "heading": "Błąd 2: brak jednostki w wyniku",
@@ -222,7 +222,7 @@
     "sections": [
       {
         "heading": "Kierunki, na których fizyka jest praktycznie niezbędna",
-        "html": "<p>Na części kierunków fizyka pojawia się w rekrutacji jako przedmiot punktowany z wysoką wagą, a jej brak realnie obniża szanse przyjęcia:</p><ul><li><strong>kierunki inżynierskie na politechnikach</strong> - budownictwo, mechanika i budowa maszyn, elektrotechnika, energetyka, lotnictwo i kosmonautyka, inżynieria materiałowa, automatyka i robotyka,</li><li><strong>fizyka, fizyka techniczna, astronomia</strong>,</li><li><strong>fizyka medyczna</strong> i pokrewne kierunki na styku nauk ścisłych i medycyny,</li><li><strong>inżynieria biomedyczna</strong> oraz <strong>mechatronika</strong>,</li><li><strong>geofizyka</strong> i część kierunków geologicznych.</li></ul>"
+        "html": "<p>Na części kierunków fizyka pojawia się w rekrutacji jako przedmiot punktowany z wysoką wagą, a jej brak realnie obniża szanse przyjęcia:</p><p>Jeśli fizyka jest Ci potrzebna do rekrutacji, a do matury zostało niewiele czasu, zobacz <a href=\"/kurs-maturalny-z-fizyki/\">kurs do matury z fizyki rozszerzonej</a>.</p><ul><li><strong>kierunki inżynierskie na politechnikach</strong> - budownictwo, mechanika i budowa maszyn, elektrotechnika, energetyka, lotnictwo i kosmonautyka, inżynieria materiałowa, automatyka i robotyka,</li><li><strong>fizyka, fizyka techniczna, astronomia</strong>,</li><li><strong>fizyka medyczna</strong> i pokrewne kierunki na styku nauk ścisłych i medycyny,</li><li><strong>inżynieria biomedyczna</strong> oraz <strong>mechatronika</strong>,</li><li><strong>geofizyka</strong> i część kierunków geologicznych.</li></ul>"
       },
       {
         "heading": "Kierunki, gdzie fizyka jest jedną z opcji",
@@ -273,7 +273,7 @@
     "sections": [
       {
         "heading": "Dlaczego potrzebujesz stałego schematu",
-        "html": "<p>Zadanie z fizyki to tłumaczenie z języka opisu na język matematyki i z powrotem. Bez ustalonej kolejności działań łatwo pominąć krok - najczęściej analizę zjawiska - i od razu rzucić się na wzory. To prosta droga do rozwiązania, które „liczy się ładnie”, ale odpowiada na inne pytanie niż zadane.</p><p>Stały schemat ma dwie zalety. Po pierwsze, daje początek nawet wtedy, gdy nie widzisz całej drogi do wyniku. Po drugie, na egzaminie działa automatycznie, bez obciążania uwagi, którą możesz przeznaczyć na trudną część zadania.</p>"
+        "html": "<p>Zadanie z fizyki to tłumaczenie z języka opisu na język matematyki i z powrotem. Bez ustalonej kolejności działań łatwo pominąć krok - najczęściej analizę zjawiska - i od razu rzucić się na wzory. To prosta droga do rozwiązania, które „liczy się ładnie”, ale odpowiada na inne pytanie niż zadane.</p><p>Tego schematu używamy w każdym zadaniu w <a href=\"/kurs-maturalny-z-fizyki/\">kursie maturalnym z fizyki</a>.</p><p>Stały schemat ma dwie zalety. Po pierwsze, daje początek nawet wtedy, gdy nie widzisz całej drogi do wyniku. Po drugie, na egzaminie działa automatycznie, bez obciążania uwagi, którą możesz przeznaczyć na trudną część zadania.</p>"
       },
       {
         "heading": "Krok 1: przeczytaj i wypisz dane w SI",
@@ -336,7 +336,7 @@
     "sections": [
       {
         "heading": "Ruch jednostajny prostoliniowy",
-        "html": "<p>Najprostszy przypadek: stała prędkość, brak przyspieszenia. Cała kinematyka tego ruchu mieści się w jednej zależności:</p><p>\\( s = v\\,t \\)</p><p>gdzie \\( s \\) to droga, \\( v \\) - stała prędkość, \\( t \\) - czas. Wykres prędkości od czasu jest linią poziomą, a pole pod nim równa się przebytej drodze. Wykres drogi od czasu jest linią prostą, której nachylenie odpowiada prędkości. Ta interpretacja graficzna wraca w zadaniach częściej niż sam wzór.</p>"
+        "html": "<p>Najprostszy przypadek: stała prędkość, brak przyspieszenia. Cała kinematyka tego ruchu mieści się w jednej zależności:</p><p>Kinematyka to pierwszy dział <a href=\"/kurs-maturalny-z-fizyki/\">kursu maturalnego z fizyki online</a>: tam każdy z tych wzorów omawiamy na wideo i ćwiczymy na zadaniach CKE.</p><p>\\( s = v\\,t \\)</p><p>gdzie \\( s \\) to droga, \\( v \\) - stała prędkość, \\( t \\) - czas. Wykres prędkości od czasu jest linią poziomą, a pole pod nim równa się przebytej drodze. Wykres drogi od czasu jest linią prostą, której nachylenie odpowiada prędkości. Ta interpretacja graficzna wraca w zadaniach częściej niż sam wzór.</p>"
       },
       {
         "heading": "Ruch jednostajnie zmienny",
@@ -399,7 +399,7 @@
     "sections": [
       {
         "heading": "Fizyka istnieje na maturze tylko jako rozszerzenie",
-        "html": "<p>Warto zacząć od faktu, który porządkuje całą decyzję: fizyka jest przedmiotem dodatkowym zdawanym wyłącznie na poziomie rozszerzonym. Nie ma matury podstawowej z fizyki. „Zdaję fizykę” zawsze oznacza poziom rozszerzony, egzamin trwający 180 minut i zakres obejmujący całą podstawę programową.</p><p>Nie obowiązuje przy niej próg 30% wymagany przy przedmiotach obowiązkowych - każdy wynik pozwala zdać maturę. Liczba zdobytych punktów przekłada się natomiast na punkty rekrutacyjne, a o wymaganym poziomie decyduje wybrana uczelnia.</p>"
+        "html": "<p>Warto zacząć od faktu, który porządkuje całą decyzję: fizyka jest przedmiotem dodatkowym zdawanym wyłącznie na poziomie rozszerzonym. Nie ma matury podstawowej z fizyki. „Zdaję fizykę” zawsze oznacza poziom rozszerzony, egzamin trwający 180 minut i zakres obejmujący całą podstawę programową.</p><p>Jeśli zdecydujesz się zdawać, zobacz, jak wygląda <a href=\"/kurs-maturalny-z-fizyki/\">kurs maturalny z fizyki rozszerzonej</a> i ile czasu realnie zajmuje przygotowanie.</p><p>Nie obowiązuje przy niej próg 30% wymagany przy przedmiotach obowiązkowych - każdy wynik pozwala zdać maturę. Liczba zdobytych punktów przekłada się natomiast na punkty rekrutacyjne, a o wymaganym poziomie decyduje wybrana uczelnia.</p>"
       },
       {
         "heading": "Argumenty za zdawaniem fizyki",
@@ -458,7 +458,7 @@
     "sections": [
       {
         "heading": "Co realnie dają korepetycje",
-        "html": "<p>Dobry korepetytor daje trzy rzeczy, które trudno zorganizować samemu. Po pierwsze, <strong>diagnozę</strong> - wskazuje, gdzie dokładnie leży problem, zamiast pozwalać błądzić. Po drugie, <strong>natychmiastową informację zwrotną</strong> - błąd w rozumowaniu zostaje wychwycony od razu, a nie utrwalony przez tygodnie. Po trzecie, <strong>strukturę i tempo</strong> - narzucony rytm spotkań wymusza regularność.</p><p>Czego korepetycje nie dają: nie zastąpią samodzielnej pracy między spotkaniami. Godzina tygodniowo z korepetytorem bez rozwiązywania zadań w międzyczasie to wyrzucone pieniądze. Korepetytor pokazuje drogę - przejść ją musisz sam.</p>"
+        "html": "<p>Dobry korepetytor daje trzy rzeczy, które trudno zorganizować samemu. Po pierwsze, <strong>diagnozę</strong> - wskazuje, gdzie dokładnie leży problem, zamiast pozwalać błądzić. Po drugie, <strong>natychmiastową informację zwrotną</strong> - błąd w rozumowaniu zostaje wychwycony od razu, a nie utrwalony przez tygodnie. Po trzecie, <strong>strukturę i tempo</strong> - narzucony rytm spotkań wymusza regularność.</p><p>Jest też trzecia droga: <a href=\"/kurs-maturalny-z-fizyki/\">kurs maturalny z fizyki online</a>, czyli nagrane lekcje i zadania z planem nauki, do których korepetycje dokładasz tylko przy trudnych tematach.</p><p>Czego korepetycje nie dają: nie zastąpią samodzielnej pracy między spotkaniami. Godzina tygodniowo z korepetytorem bez rozwiązywania zadań w międzyczasie to wyrzucone pieniądze. Korepetytor pokazuje drogę - przejść ją musisz sam.</p>"
       },
       {
         "heading": "Co daje nauka samodzielna",
@@ -517,7 +517,7 @@
     "sections": [
       {
         "heading": "Dlaczego warto ćwiczyć ten typ zadań",
-        "html": "<p>Zadania doświadczalne są często zaniedbywane w przygotowaniach, bo wydają się „inne” niż klasyczne zadania obliczeniowe. To błąd taktyczny: pojawiają się regularnie i mają dużą wagę punktową, a jednocześnie opierają się na kilku powtarzalnych schematach. Kto je przećwiczy, zdobywa punkty tam, gdzie wielu zdających je oddaje.</p><p>Co ważne, zwykle nie wymagają trudnej teorii. Sednem jest metodyczna praca z danymi: odczyt, przeliczenie, wykres, wniosek. To umiejętności proceduralne, które da się opanować w kilka sesji.</p>"
+        "html": "<p>Zadania doświadczalne są często zaniedbywane w przygotowaniach, bo wydają się „inne” niż klasyczne zadania obliczeniowe. To błąd taktyczny: pojawiają się regularnie i mają dużą wagę punktową, a jednocześnie opierają się na kilku powtarzalnych schematach. Kto je przećwiczy, zdobywa punkty tam, gdzie wielu zdających je oddaje.</p><p>Zadania doświadczalne są w każdym dziale <a href=\"/kurs-maturalny-z-fizyki/\">kursu do matury z fizyki</a>, z rozwiązaniami zapisanymi tak, jak oczekuje tego CKE.</p><p>Co ważne, zwykle nie wymagają trudnej teorii. Sednem jest metodyczna praca z danymi: odczyt, przeliczenie, wykres, wniosek. To umiejętności proceduralne, które da się opanować w kilka sesji.</p>"
       },
       {
         "heading": "Praca z tabelą wyników pomiarów",
@@ -580,7 +580,7 @@
     "sections": [
       {
         "heading": "Ile kosztują korepetycje z fizyki w 2026 roku",
-        "html": "<p>W 2026 roku stawki za korepetycje z fizyki w Polsce mieszczą się zwykle w przedziale <strong>60–150 zł za 60 minut</strong>. Rozrzut wynika głównie z poziomu i formy zajęć:</p><ul><li><strong>Poziom podstawowy / szkoła:</strong> najczęściej 60–90 zł za godzinę.</li><li><strong>Matura rozszerzona:</strong> zwykle 90–150 zł za godzinę - więcej, bo wymaga węższej specjalizacji.</li><li><strong>Online (1:1):</strong> często nieco taniej niż stacjonarnie, bo odpada dojazd.</li><li><strong>Duże miasta</strong> (Warszawa, Kraków, Wrocław) bywają o kilkanaście–kilkadziesiąt procent droższe niż mniejsze miejscowości.</li></ul>"
+        "html": "<p>W 2026 roku stawki za korepetycje z fizyki w Polsce mieszczą się zwykle w przedziale <strong>60–150 zł za 60 minut</strong>. Rozrzut wynika głównie z poziomu i formy zajęć:</p><p>Dla porównania: <a href=\"/kurs-maturalny-z-fizyki/\">kurs maturalny z fizyki online</a> z całym materiałem matury kosztuje 828 zł jednorazowo, czyli mniej więcej tyle, co 8 godzin korepetycji po 100 zł.</p><ul><li><strong>Poziom podstawowy / szkoła:</strong> najczęściej 60–90 zł za godzinę.</li><li><strong>Matura rozszerzona:</strong> zwykle 90–150 zł za godzinę - więcej, bo wymaga węższej specjalizacji.</li><li><strong>Online (1:1):</strong> często nieco taniej niż stacjonarnie, bo odpada dojazd.</li><li><strong>Duże miasta</strong> (Warszawa, Kraków, Wrocław) bywają o kilkanaście–kilkadziesiąt procent droższe niż mniejsze miejscowości.</li></ul>"
       },
       {
         "heading": "Co wpływa na cenę korepetycji",
@@ -619,7 +619,7 @@
   {
     "slug": "jak-wybrac-kurs-maturalny-z-fizyki",
     "date": "2026-08-29",
-    "title": "Jak wybrać kurs maturalny z fizyki - na co zwrócić uwagę",
+    "title": "Jak wybrać kurs do matury z fizyki - na co zwrócić uwagę",
     "metaDesc": "Jak wybrać kurs maturalny z fizyki? Lista kryteriów: zakres CKE, kompletność materiału, wideo i zadania, wsparcie, gwarancja i cena. Rodzaje kursów i czerwone flagi.",
     "keywords": "jak wybrać kurs maturalny z fizyki, kurs maturalny fizyka, najlepszy kurs fizyki do matury, kurs fizyki online opinie",
     "excerpt": "Praktyczna lista kryteriów wyboru kursu maturalnego z fizyki: zakres, materiały, wsparcie, gwarancja i cena - plus czerwone flagi, których warto unikać.",
@@ -627,7 +627,7 @@
     "sections": [
       {
         "heading": "Na co zwrócić uwagę przy wyborze kursu",
-        "html": "<p>Zanim zapłacisz, sprawdź sześć rzeczy:</p><ol><li><strong>Zakres zgodny z CKE i poziomem rozszerzonym</strong> - matura z fizyki jest dziś tylko na poziomie rozszerzonym, więc kurs musi pokrywać pełne wymagania.</li><li><strong>Kompletność</strong> - czy obejmuje wszystkie działy (mechanika, termodynamika, elektromagnetyzm, optyka, fizyka współczesna), a nie tylko wybrane tematy.</li><li><strong>Materiały</strong> - dobre wideo to za mało; potrzebujesz też PDF-ów, zadań z rozwiązaniami i quizów.</li><li><strong>Zadania maturalne</strong> - czy uczysz się rozwiązywać w schemacie CKE, czy tylko oglądasz teorię.</li><li><strong>Wsparcie i plan</strong> - planer nauki oraz możliwość zadawania pytań realnie zmieniają wynik.</li><li><strong>Gwarancja i cena</strong> - jasna cena, brak abonamentu i gwarancja zwrotu lub zdanej matury to sygnał, że twórca stoi za produktem.</li></ol>"
+        "html": "<p>Zanim zapłacisz, sprawdź sześć rzeczy:</p><p>Kryteria poniżej sprawdzą się przy każdym kursie. Jeśli chcesz zobaczyć, jak wyglądają w praktyce, porównaj je z naszym <a href=\"/kurs-maturalny-z-fizyki/\">kursem maturalnym z fizyki online</a>.</p><ol><li><strong>Zakres zgodny z CKE i poziomem rozszerzonym</strong> - matura z fizyki jest dziś tylko na poziomie rozszerzonym, więc kurs musi pokrywać pełne wymagania.</li><li><strong>Kompletność</strong> - czy obejmuje wszystkie działy (mechanika, termodynamika, elektromagnetyzm, optyka, fizyka współczesna), a nie tylko wybrane tematy.</li><li><strong>Materiały</strong> - dobre wideo to za mało; potrzebujesz też PDF-ów, zadań z rozwiązaniami i quizów.</li><li><strong>Zadania maturalne</strong> - czy uczysz się rozwiązywać w schemacie CKE, czy tylko oglądasz teorię.</li><li><strong>Wsparcie i plan</strong> - planer nauki oraz możliwość zadawania pytań realnie zmieniają wynik.</li><li><strong>Gwarancja i cena</strong> - jasna cena, brak abonamentu i gwarancja zwrotu lub zdanej matury to sygnał, że twórca stoi za produktem.</li></ol>"
       },
       {
         "heading": "Rodzaje kursów maturalnych z fizyki",
@@ -674,7 +674,7 @@
     "sections": [
       {
         "heading": "Umiejętność numer jeden: przekształcanie wzorów",
-        "html": "<p>Jeśli miałbyś opanować tylko jedną rzecz, to właśnie tę. Niemal każde zadanie z fizyki wymaga wyznaczenia jednej wielkości z równania, w którym występuje kilka innych. To czysta algebra: mnożenie i dzielenie obu stron, przenoszenie wyrazów, pierwiastkowanie.</p><p>Przykład: z \\( E_k = \\frac{mv^2}{2} \\) wyznaczasz prędkość, dochodząc do \\( v = \\sqrt{\\frac{2E_k}{m}} \\). Ta jedna umiejętność decyduje o większości zadań obliczeniowych. Bez niej nawet znajomość fizyki nie wystarcza.</p>"
+        "html": "<p>Jeśli miałbyś opanować tylko jedną rzecz, to właśnie tę. Niemal każde zadanie z fizyki wymaga wyznaczenia jednej wielkości z równania, w którym występuje kilka innych. To czysta algebra: mnożenie i dzielenie obu stron, przenoszenie wyrazów, pierwiastkowanie.</p><p>Matematykę potrzebną w danym dziale przypominamy na początku lekcji w <a href=\"/kurs-maturalny-z-fizyki/\">kursie maturalnym z fizyki</a>.</p><p>Przykład: z \\( E_k = \\frac{mv^2}{2} \\) wyznaczasz prędkość, dochodząc do \\( v = \\sqrt{\\frac{2E_k}{m}} \\). Ta jedna umiejętność decyduje o większości zadań obliczeniowych. Bez niej nawet znajomość fizyki nie wystarcza.</p>"
       },
       {
         "heading": "Potęgi i notacja naukowa",
@@ -729,7 +729,7 @@
     "sections": [
       {
         "heading": "Dlaczego układ SI jest punktem odniesienia",
-        "html": "<p>Międzynarodowy Układ Jednostek Miar, czyli SI, to wspólny język fizyki. Wszystkie wzory, których uczysz się w szkole i które masz na karcie maturalnej, zakładają jednostki SI. To założenie jest milczące - wzór nie ostrzeże Cię, że oczekuje sekund, a nie minut. Dlatego podstawianie w złych jednostkach daje wynik błędny mimo poprawnej metody.</p><p>Praktyczny wniosek jest prosty: zanim cokolwiek podstawisz, sprowadź wszystkie dane do jednostek podstawowych SI. To jedyny sposób, by mieć pewność, że wzór zadziała.</p>"
+        "html": "<p>Międzynarodowy Układ Jednostek Miar, czyli SI, to wspólny język fizyki. Wszystkie wzory, których uczysz się w szkole i które masz na karcie maturalnej, zakładają jednostki SI. To założenie jest milczące - wzór nie ostrzeże Cię, że oczekuje sekund, a nie minut. Dlatego podstawianie w złych jednostkach daje wynik błędny mimo poprawnej metody.</p><p>Przeliczanie jednostek ćwiczysz w każdym dziale <a href=\"/kurs-maturalny-z-fizyki/\">kursu do matury z fizyki rozszerzonej</a>; tutaj masz całość w jednym miejscu.</p><p>Praktyczny wniosek jest prosty: zanim cokolwiek podstawisz, sprowadź wszystkie dane do jednostek podstawowych SI. To jedyny sposób, by mieć pewność, że wzór zadziała.</p>"
       },
       {
         "heading": "Siedem jednostek podstawowych",
@@ -784,7 +784,7 @@
     "sections": [
       {
         "heading": "Dwie informacje ukryte w każdym wykresie",
-        "html": "<p>Niezależnie od tego, co przedstawia wykres, prawie zawsze niesie dwie kluczowe informacje: <strong>nachylenie</strong> krzywej oraz <strong>pole</strong> pod nią. Obie mają fizyczny sens, który zależy od tego, jakie wielkości są na osiach.</p><p>Zrozumienie tej zasady jest ważniejsze niż zapamiętanie pojedynczych przypadków, bo pozwala odczytać nawet wykres, którego nigdy wcześniej nie widziałeś. Zamiast pytać „co to za wykres”, pytasz „co oznacza jego nachylenie i pole”.</p>"
+        "html": "<p>Niezależnie od tego, co przedstawia wykres, prawie zawsze niesie dwie kluczowe informacje: <strong>nachylenie</strong> krzywej oraz <strong>pole</strong> pod nią. Obie mają fizyczny sens, który zależy od tego, jakie wielkości są na osiach.</p><p>Wykresy pojawiają się w każdym dziale <a href=\"/kurs-maturalny-z-fizyki/\">kursu maturalnego z fizyki online</a>, a na maturze to jeden z najczęstszych typów zadań.</p><p>Zrozumienie tej zasady jest ważniejsze niż zapamiętanie pojedynczych przypadków, bo pozwala odczytać nawet wykres, którego nigdy wcześniej nie widziałeś. Zamiast pytać „co to za wykres”, pytasz „co oznacza jego nachylenie i pole”.</p>"
       },
       {
         "heading": "Nachylenie - jak szybko coś się zmienia",
@@ -831,7 +831,7 @@
   {
     "slug": "ile-kosztuje-kurs-maturalny-z-fizyki",
     "date": "2026-10-02",
-    "title": "Ile kosztuje kurs maturalny z fizyki - ceny 2026/2027",
+    "title": "Ile kosztuje kurs fizyki do matury - ceny 2026/2027",
     "metaDesc": "Ile kosztuje kurs maturalny z fizyki? Kursy wideo: ok. 500–1000 zł jednorazowo. Zajęcia grupowe na żywo: ok. 2600–2800 zł za rok. Porównanie form i kosztów.",
     "keywords": "ile kosztuje kurs maturalny z fizyki, kurs maturalny fizyka cena, kurs fizyki online cena, cennik kursów maturalnych fizyka, tani kurs maturalny z fizyki",
     "excerpt": "Przegląd cen kursów maturalnych z fizyki w roku szkolnym 2026/2027: kursy wideo, abonamenty, zajęcia na żywo i korepetycje - z przeliczeniem, co ile naprawdę kosztuje do matury.",
@@ -839,7 +839,7 @@
     "sections": [
       {
         "heading": "Ile kosztuje kurs maturalny z fizyki w roku 2026/2027",
-        "html": "<p>Ceny zależą przede wszystkim od formy kursu. Typowe widełki wyglądają tak:</p><table><thead><tr><th>Forma kursu</th><th>Typowa cena</th><th>Jak płacisz</th></tr></thead><tbody><tr><td>Kurs wideo (nagrania, własne tempo)</td><td>ok. 500–1000 zł</td><td>jednorazowo</td></tr><tr><td>Platforma w abonamencie</td><td>ok. 180–200 zł miesięcznie</td><td>co miesiąc; pakiet roczny ok. 1700 zł</td></tr><tr><td>Kurs grupowy online na żywo (ok. 30 spotkań po 120 minut)</td><td>ok. 2600–2800 zł za rok, czyli 80–90 zł za spotkanie</td><td>w ratach miesięcznych</td></tr><tr><td>Korepetycje 1:1 (matura rozszerzona)</td><td>90–150 zł za 60 minut</td><td>za każdą godzinę</td></tr></tbody></table><p>Zestawienie powstało na podstawie publicznych cenników kilku ogólnopolskich kursów maturalnych z fizyki, stan na październik 2026 roku. Ceny promocyjne bywają niższe od regularnych nawet o kilkadziesiąt procent, dlatego przy porównaniu patrz na to, ile zapłacisz łącznie do dnia matury.</p>"
+        "html": "<p>Ceny zależą przede wszystkim od formy kursu. Typowe widełki wyglądają tak:</p><p>Nasz <a href=\"/kurs-maturalny-z-fizyki/\">kurs maturalny z fizyki online</a> kosztuje 828 zł jednorazowo. Niżej porównujemy go uczciwie z innymi formami przygotowań.</p><table><thead><tr><th>Forma kursu</th><th>Typowa cena</th><th>Jak płacisz</th></tr></thead><tbody><tr><td>Kurs wideo (nagrania, własne tempo)</td><td>ok. 500–1000 zł</td><td>jednorazowo</td></tr><tr><td>Platforma w abonamencie</td><td>ok. 180–200 zł miesięcznie</td><td>co miesiąc; pakiet roczny ok. 1700 zł</td></tr><tr><td>Kurs grupowy online na żywo (ok. 30 spotkań po 120 minut)</td><td>ok. 2600–2800 zł za rok, czyli 80–90 zł za spotkanie</td><td>w ratach miesięcznych</td></tr><tr><td>Korepetycje 1:1 (matura rozszerzona)</td><td>90–150 zł za 60 minut</td><td>za każdą godzinę</td></tr></tbody></table><p>Zestawienie powstało na podstawie publicznych cenników kilku ogólnopolskich kursów maturalnych z fizyki, stan na październik 2026 roku. Ceny promocyjne bywają niższe od regularnych nawet o kilkadziesiąt procent, dlatego przy porównaniu patrz na to, ile zapłacisz łącznie do dnia matury.</p>"
       },
       {
         "heading": "Co wpływa na cenę kursu",
@@ -851,7 +851,7 @@
       },
       {
         "heading": "Ile kosztuje kurs maturalny Fizyka Statkiem",
-        "html": "<p>W Fizyka Statkiem ceny są stałe i płacisz raz, bez abonamentu:</p><ul><li><strong>Kurs Pełny - 828 zł.</strong> Wszystkie 16 działów: lekcje wideo HD, PDF-y, zadania z rozwiązaniami, quizy i planer nauki. Wychodzi ok. 52 zł za dział.</li><li><strong>VIP 1:1 - 3497 zł.</strong> Cały Kurs Pełny plus godzina zajęć indywidualnych tygodniowo aż do matury. Tylko 6 miejsc.</li><li><strong>Pojedynczy dział - 177 zł.</strong> Gdy chcesz uzupełnić jeden temat.</li><li><strong>Korepetycje - 100 zł za 60 minut.</strong> Online albo w Lublinie.</li></ul><p>Dostęp do kursu trwa do końca sesji maturalnej, a zakup obejmuje Gwarancja Dobrego Wyniku (zwrot ceny przy wyniku poniżej 30% po przerobieniu co najmniej 90% materiałów - szczegóły w regulaminie). Pełne porównanie wariantów jest w <a href=\"/cennik/\">cenniku</a>, a program w opisie <a href=\"/kurs-fizyki-online/\">kursu fizyki online</a>. Opis całej oferty, porównanie z zajęciami na żywo i odpowiedzi na najczęstsze pytania znajdziesz na stronie <a href=\"/kurs-maturalny-z-fizyki/\">kurs maturalny z fizyki online</a>.</p>"
+        "html": "<p>W Fizyka Statkiem ceny są stałe i płacisz raz, bez abonamentu:</p><ul><li><strong>Kurs Pełny - 828 zł.</strong> Wszystkie 16 działów: lekcje wideo HD, PDF-y, zadania z rozwiązaniami, quizy i planer nauki. Wychodzi ok. 52 zł za dział.</li><li><strong>VIP 1:1 - 3497 zł.</strong> Cały Kurs Pełny plus godzina zajęć indywidualnych tygodniowo aż do matury. Tylko 6 miejsc.</li><li><strong>Pojedynczy dział - 177 zł.</strong> Gdy chcesz uzupełnić jeden temat.</li><li><strong>Korepetycje - 100 zł za 60 minut.</strong> Online albo w Lublinie.</li></ul><p>Dostęp do kursu trwa do końca sesji maturalnej, a zakup obejmuje Gwarancja Dobrego Wyniku (zwrot ceny przy wyniku poniżej 30% po przerobieniu co najmniej 90% materiałów - szczegóły w regulaminie). Pełne porównanie wariantów jest w <a href=\"/cennik/\">cenniku</a>, a program na stronie <a href=\"/kurs-maturalny-z-fizyki/#program\">kursu maturalnego z fizyki</a>. Opis całej oferty, porównanie z zajęciami na żywo i odpowiedzi na najczęstsze pytania znajdziesz na stronie <a href=\"/kurs-maturalny-z-fizyki/\">kurs maturalny z fizyki online</a>.</p>"
       },
       {
         "heading": "Kurs czy korepetycje - co wychodzi taniej",
@@ -882,7 +882,7 @@
   {
     "slug": "kurs-maturalny-z-fizyki-nagrania-czy-na-zywo",
     "date": "2026-10-02",
-    "title": "Kurs maturalny z fizyki: nagrania czy zajęcia na żywo",
+    "title": "Kurs z nagrań czy zajęcia na żywo - co wybrać do matury z fizyki",
     "metaDesc": "Kurs maturalny z fizyki online z nagrań czy na żywo? Porównanie tempa, terminów, kontaktu z prowadzącym i ceny - oraz komu która forma pasuje.",
     "keywords": "kurs maturalny z fizyki online, kurs maturalny fizyka na żywo, kurs wideo fizyka matura, kurs fizyki online czy stacjonarny, kurs maturalny online",
     "excerpt": "Nagrania we własnym tempie czy cotygodniowe zajęcia na żywo? Porównanie dwóch form kursu maturalnego z fizyki i prosta reguła wyboru.",
@@ -890,7 +890,7 @@
     "sections": [
       {
         "heading": "Nagrania a zajęcia na żywo - porównanie",
-        "html": "<table><thead><tr><th>Cecha</th><th>Kurs z nagrań</th><th>Kurs na żywo</th></tr></thead><tbody><tr><td>Tempo</td><td>własne - przyspieszasz to, co umiesz, zatrzymujesz się na trudnym</td><td>narzucone przez grupę i harmonogram</td></tr><tr><td>Terminy</td><td>dowolne, także w weekendy i ferie</td><td>stały dzień i godzina co tydzień</td></tr><tr><td>Powtarzanie lekcji</td><td>bez limitu</td><td>zależy od tego, czy są nagrania spotkań</td></tr><tr><td>Pytania do prowadzącego</td><td>zwykle ograniczone lub w osobnym pakiecie</td><td>na bieżąco, w trakcie zajęć</td></tr><tr><td>Start</td><td>w dowolnym momencie roku</td><td>zwykle we wrześniu; dołączenie w trakcie oznacza zaległości</td></tr><tr><td>Typowa cena</td><td>ok. 500–1000 zł jednorazowo</td><td>ok. 2600–2800 zł za rok</td></tr></tbody></table><p>Ceny według publicznych cenników kursów maturalnych z fizyki, stan na październik 2026 roku. Szczegóły w artykule <a href=\"/blog/ile-kosztuje-kurs-maturalny-z-fizyki/\">ile kosztuje kurs maturalny z fizyki</a>.</p>"
+        "html": "<table><thead><tr><th>Cecha</th><th>Kurs z nagrań</th><th>Kurs na żywo</th></tr></thead><tbody><tr><td>Tempo</td><td>własne - przyspieszasz to, co umiesz, zatrzymujesz się na trudnym</td><td>narzucone przez grupę i harmonogram</td></tr><tr><td>Terminy</td><td>dowolne, także w weekendy i ferie</td><td>stały dzień i godzina co tydzień</td></tr><tr><td>Powtarzanie lekcji</td><td>bez limitu</td><td>zależy od tego, czy są nagrania spotkań</td></tr><tr><td>Pytania do prowadzącego</td><td>zwykle ograniczone lub w osobnym pakiecie</td><td>na bieżąco, w trakcie zajęć</td></tr><tr><td>Start</td><td>w dowolnym momencie roku</td><td>zwykle we wrześniu; dołączenie w trakcie oznacza zaległości</td></tr><tr><td>Typowa cena</td><td>ok. 500–1000 zł jednorazowo</td><td>ok. 2600–2800 zł za rok</td></tr></tbody></table><p>Ceny według publicznych cenników kursów maturalnych z fizyki, stan na październik 2026 roku. Szczegóły w artykule <a href=\"/blog/ile-kosztuje-kurs-maturalny-z-fizyki/\">ile kosztuje kurs maturalny z fizyki</a>.</p><p>Nasz <a href=\"/kurs-maturalny-z-fizyki/\">kurs maturalny z fizyki</a> to nagrania z planerem, a zajęcia na żywo dokładamy w wariancie VIP, dlatego porównujemy obie formy bez taryfy ulgowej.</p>"
       },
       {
         "heading": "Kiedy lepszy jest kurs z nagrań",
@@ -906,7 +906,7 @@
       },
       {
         "heading": "Model mieszany: nagrania plus zajęcia 1:1",
-        "html": "<p>Najskuteczniejsze połączenie to komplet materiału w nagraniach i indywidualne spotkania tam, gdzie pojawiają się problemy. Płacisz za czas prowadzącego tylko wtedy, kiedy naprawdę go potrzebujesz.</p><p>Tak jest zbudowana oferta Fizyka Statkiem: <a href=\"/\">kurs maturalny z fizyki</a> w wariancie Kurs Pełny (828 zł) to nagrania wideo, PDF-y, zadania i planer; do tego możesz dobrać pojedyncze <a href=\"/korepetycje/\">korepetycje</a> (100 zł za 60 minut) albo wybrać wariant VIP 1:1 (3497 zł) z godziną zajęć indywidualnych tygodniowo aż do matury.</p>"
+        "html": "<p>Najskuteczniejsze połączenie to komplet materiału w nagraniach i indywidualne spotkania tam, gdzie pojawiają się problemy. Płacisz za czas prowadzącego tylko wtedy, kiedy naprawdę go potrzebujesz.</p><p>Tak jest zbudowana oferta Fizyka Statkiem: <a href=\"/kurs-maturalny-z-fizyki/\">kurs maturalny z fizyki</a> w wariancie Kurs Pełny (828 zł) to nagrania wideo, PDF-y, zadania i planer; do tego możesz dobrać pojedyncze <a href=\"/korepetycje/\">korepetycje</a> (100 zł za 60 minut) albo wybrać wariant VIP 1:1 (3497 zł) z godziną zajęć indywidualnych tygodniowo aż do matury.</p>"
       }
     ],
     "faq": [
@@ -941,7 +941,7 @@
     "sections": [
       {
         "heading": "Matura z fizyki 2027 - najważniejsze daty",
-        "html": "<table><thead><tr><th>Wydarzenie</th><th>Termin</th></tr></thead><tbody><tr><td>Egzaminy pisemne - sesja główna</td><td>4–24 maja 2027</td></tr><tr><td><strong>Matura z fizyki (poziom rozszerzony)</strong></td><td><strong>19 maja 2027 (środa), godz. 9:00</strong></td></tr><tr><td>Fizyka - termin dodatkowy</td><td>11 czerwca 2027</td></tr><tr><td>Ogłoszenie wyników</td><td>9 lipca 2027</td></tr></tbody></table><p>Daty pochodzą z komunikatu dyrektora CKE z 20 sierpnia 2026 roku o harmonogramie egzaminu maturalnego w 2027 roku. Fizykę jako przedmiot dodatkowy wpisujesz w deklaracji maturalnej; ostateczną wersję deklaracji składa się na początku lutego - dokładny termin potwierdź w sekretariacie szkoły.</p>"
+        "html": "<table><thead><tr><th>Wydarzenie</th><th>Termin</th></tr></thead><tbody><tr><td>Egzaminy pisemne - sesja główna</td><td>4–24 maja 2027</td></tr><tr><td><strong>Matura z fizyki (poziom rozszerzony)</strong></td><td><strong>19 maja 2027 (środa), godz. 9:00</strong></td></tr><tr><td>Fizyka - termin dodatkowy</td><td>11 czerwca 2027</td></tr><tr><td>Ogłoszenie wyników</td><td>9 lipca 2027</td></tr></tbody></table><p>Daty pochodzą z komunikatu dyrektora CKE z 20 sierpnia 2026 roku o harmonogramie egzaminu maturalnego w 2027 roku. Fizykę jako przedmiot dodatkowy wpisujesz w deklaracji maturalnej; ostateczną wersję deklaracji składa się na początku lutego - dokładny termin potwierdź w sekretariacie szkoły.</p><p>Planer w <a href=\"/kurs-maturalny-z-fizyki/\">kursie maturalnym z fizyki online</a> dopasowuje tempo do daty startu, ale zasady poniżej działają niezależnie od tego, jak się uczysz.</p>"
       },
       {
         "heading": "Ile czasu zostaje przy różnych terminach startu",
@@ -957,7 +957,7 @@
       },
       {
         "heading": "Kiedy zacząć kurs maturalny z fizyki",
-        "html": "<p>Kurs z nagrań możesz zacząć w dowolnym momencie, ale im wcześniej, tym spokojniejsze tempo. W Fizyka Statkiem dostęp do <a href=\"/\">kursu maturalnego z fizyki</a> trwa do końca sesji maturalnej niezależnie od daty zakupu, więc start w październiku daje po prostu więcej tygodni na ten sam materiał. Uwaga na jedno: Gwarancja Dobrego Wyniku wymaga zakupu najpóźniej 30 dni przed egzaminem.</p>"
+        "html": "<p>Kurs z nagrań możesz zacząć w dowolnym momencie, ale im wcześniej, tym spokojniejsze tempo. W Fizyka Statkiem dostęp do <a href=\"/kurs-maturalny-z-fizyki/\">kursu maturalnego z fizyki</a> trwa do końca sesji maturalnej niezależnie od daty zakupu, więc start w październiku daje po prostu więcej tygodni na ten sam materiał. Uwaga na jedno: Gwarancja Dobrego Wyniku wymaga zakupu najpóźniej 30 dni przed egzaminem.</p>"
       }
     ],
     "faq": [
@@ -992,7 +992,7 @@
     "sections": [
       {
         "heading": "Za co dokładnie są punkty w zadaniu otwartym",
-        "html": "<p>Każde zadanie otwarte ma w zasadach oceniania rozpisane kryteria, zwykle w układzie: punkt za zapisanie właściwej zależności fizycznej, punkt za jej przekształcenie lub połączenie z drugą zależnością, punkt za wynik z jednostką. W zadaniach za 3 lub 4 punkty wynik liczbowy to zazwyczaj tylko jeden z nich.</p><table><thead><tr><th>Element rozwiązania</th><th>Przykład</th><th>Co ocenia egzaminator</th></tr></thead><tbody><tr><td>Metoda</td><td>zapis \\( F_w = mg \\sin\\alpha - \\mu mg \\cos\\alpha \\)</td><td>czy użyto właściwych praw i czy pasują do sytuacji z zadania</td></tr><tr><td>Przekształcenia</td><td>wyprowadzenie \\( a = g(\\sin\\alpha - \\mu\\cos\\alpha) \\)</td><td>poprawność algebry, spójność oznaczeń</td></tr><tr><td>Wynik</td><td>\\( a \\approx 2{,}3\\ \\mathrm{m/s^2} \\)</td><td>wartość liczbowa, jednostka, sensowne zaokrąglenie</td></tr></tbody></table><p>Wniosek praktyczny: każdy z tych elementów musi być <strong>widoczny na kartce</strong>. Obliczenia zrobione w głowie lub na kalkulatorze nie istnieją dla egzaminatora.</p>"
+        "html": "<p>Każde zadanie otwarte ma w zasadach oceniania rozpisane kryteria, zwykle w układzie: punkt za zapisanie właściwej zależności fizycznej, punkt za jej przekształcenie lub połączenie z drugą zależnością, punkt za wynik z jednostką. W zadaniach za 3 lub 4 punkty wynik liczbowy to zazwyczaj tylko jeden z nich.</p><p>Taki zapis rozwiązań ćwiczymy przy każdym zadaniu <a href=\"/kurs-maturalny-z-fizyki/\">kursu do matury z fizyki</a>.</p><table><thead><tr><th>Element rozwiązania</th><th>Przykład</th><th>Co ocenia egzaminator</th></tr></thead><tbody><tr><td>Metoda</td><td>zapis \\( F_w = mg \\sin\\alpha - \\mu mg \\cos\\alpha \\)</td><td>czy użyto właściwych praw i czy pasują do sytuacji z zadania</td></tr><tr><td>Przekształcenia</td><td>wyprowadzenie \\( a = g(\\sin\\alpha - \\mu\\cos\\alpha) \\)</td><td>poprawność algebry, spójność oznaczeń</td></tr><tr><td>Wynik</td><td>\\( a \\approx 2{,}3\\ \\mathrm{m/s^2} \\)</td><td>wartość liczbowa, jednostka, sensowne zaokrąglenie</td></tr></tbody></table><p>Wniosek praktyczny: każdy z tych elementów musi być <strong>widoczny na kartce</strong>. Obliczenia zrobione w głowie lub na kalkulatorze nie istnieją dla egzaminatora.</p>"
       },
       {
         "heading": "Błąd przeniesiony - dlaczego pomyłka rachunkowa nie przekreśla zadania",
@@ -1012,7 +1012,7 @@
       },
       {
         "heading": "Jak ćwiczyć zapis przed maturą",
-        "html": "<p>Najskuteczniejsza metoda to sprawdzanie własnych rozwiązań z oficjalnymi zasadami oceniania CKE, które są publikowane do każdego arkusza. Po rozwiązaniu zadania przyznaj sobie punkty tak, jak zrobiłby egzaminator: osobno za metodę, osobno za wynik. Po kilku arkuszach zobaczysz, które kryterium gubisz najczęściej.</p><p>W <a href=\"/\">kursie maturalnym Fizyka Statkiem</a> każde zadanie maturalne ma rozwiązanie zapisane w tym samym układzie, jaki opisałem powyżej, z zaznaczeniem, za co przypada punkt. Jeśli dopiero układasz plan, zajrzyj do artykułu o tym, <a href=\"/blog/kiedy-zaczac-przygotowania-do-matury-z-fizyki/\">kiedy zacząć przygotowania do matury z fizyki</a>, a konkretne zadania z zapisem krok po kroku znajdziesz w działach <a href=\"/matura-z-fizyki/dynamika/\">dynamika</a> i <a href=\"/matura-z-fizyki/praca-moc-energia/\">praca, moc, energia</a>.</p>"
+        "html": "<p>Najskuteczniejsza metoda to sprawdzanie własnych rozwiązań z oficjalnymi zasadami oceniania CKE, które są publikowane do każdego arkusza. Po rozwiązaniu zadania przyznaj sobie punkty tak, jak zrobiłby egzaminator: osobno za metodę, osobno za wynik. Po kilku arkuszach zobaczysz, które kryterium gubisz najczęściej.</p><p>W <a href=\"/kurs-maturalny-z-fizyki/\">kursie maturalnym Fizyka Statkiem</a> każde zadanie maturalne ma rozwiązanie zapisane w tym samym układzie, jaki opisałem powyżej, z zaznaczeniem, za co przypada punkt. Jeśli dopiero układasz plan, zajrzyj do artykułu o tym, <a href=\"/blog/kiedy-zaczac-przygotowania-do-matury-z-fizyki/\">kiedy zacząć przygotowania do matury z fizyki</a>, a konkretne zadania z zapisem krok po kroku znajdziesz w działach <a href=\"/matura-z-fizyki/dynamika/\">dynamika</a> i <a href=\"/matura-z-fizyki/praca-moc-energia/\">praca, moc, energia</a>.</p>"
       }
     ],
     "faq": [
@@ -1047,7 +1047,7 @@
     "sections": [
       {
         "heading": "Jak zagraniczne uczelnie czytają polską maturę",
-        "html": "<p>Każda uczelnia ma własną tabelę przeliczeń. Uczelnie brytyjskie zwykle opisują wymagania jako liczbę przedmiotów na <strong>poziomie rozszerzonym</strong> z minimalnym wynikiem procentowym - np. University of Leeds przelicza swoją ofertę na trzy przedmioty rozszerzone z określonym wynikiem. Na fizyce, inżynierii czy informatyce wśród tych przedmiotów prawie zawsze jest matematyka, a często także fizyka.</p><p>Wniosek praktyczny: wynik z fizyki rozszerzonej nie jest tylko dodatkiem do polskiej rekrutacji. Na kierunkach ścisłych za granicą bywa jedną z dwóch-trzech liczb, na które komisja w ogóle patrzy. Wymagania sprawdzaj zawsze na stronie konkretnego kierunku, w sekcji dla kandydatów z Polski (często „entry requirements by country”).</p>"
+        "html": "<p>Każda uczelnia ma własną tabelę przeliczeń. Uczelnie brytyjskie zwykle opisują wymagania jako liczbę przedmiotów na <strong>poziomie rozszerzonym</strong> z minimalnym wynikiem procentowym - np. University of Leeds przelicza swoją ofertę na trzy przedmioty rozszerzone z określonym wynikiem. Na fizyce, inżynierii czy informatyce wśród tych przedmiotów prawie zawsze jest matematyka, a często także fizyka.</p><p>Jeśli wynik z fizyki jest wymagany na wybranym kierunku, a matura dopiero przed Tobą, zobacz <a href=\"/kurs-maturalny-z-fizyki/\">kurs maturalny z fizyki rozszerzonej</a>.</p><p>Wniosek praktyczny: wynik z fizyki rozszerzonej nie jest tylko dodatkiem do polskiej rekrutacji. Na kierunkach ścisłych za granicą bywa jedną z dwóch-trzech liczb, na które komisja w ogóle patrzy. Wymagania sprawdzaj zawsze na stronie konkretnego kierunku, w sekcji dla kandydatów z Polski (często „entry requirements by country”).</p>"
       },
       {
         "heading": "Lista dokumentów - wersja podstawowa",
