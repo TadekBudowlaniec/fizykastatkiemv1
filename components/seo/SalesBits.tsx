@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { PLANS, SINGLE_COURSE_PRICE, COURSES } from '@/lib/courses';
 import { courseForTopic } from '@/lib/seo';
+import { VIDEO_HOURS } from '@/lib/kurs';
 import { BuyButton } from '@/components/shop/BuyButton';
 import { SqueezeForm } from '@/components/landing/SqueezeForm';
 import { CtaTracker, PriceViewTracker, SeoStickyCta } from '@/components/seo/SeoClient';
@@ -163,7 +164,7 @@ export function ZadaniaKursCta({ slug, dopelniacz }: { slug: string; dopelniacz:
   const c = courseForTopic(slug);
   const points = [
     `${COURSES.length} działów w zakresie wymagań CKE dla matury rozszerzonej`,
-    'Lekcje wideo HD - każdy dział zaczyna się od zera',
+    `Ponad ${VIDEO_HOURS} godzin lekcji wideo - każdy dział zaczyna się od zera`,
     'Na końcu działu zadania z prawdziwych arkuszy CKE i quiz',
   ];
   return (
@@ -238,7 +239,7 @@ export function KursCenaBox({ slug, note }: { slug: string; note?: string }) {
         >
           przygotowanie do matury z fizyki online
         </Link>
-        : {COURSES.length} działów z lekcjami wideo HD, a na końcu
+        : {COURSES.length} działów, ponad {VIDEO_HOURS} godzin lekcji wideo, a na końcu
         każdego działu zadania z prawdziwych arkuszy CKE.
       </p>
       <div className="mt-5 grid gap-3 sm:grid-cols-2">

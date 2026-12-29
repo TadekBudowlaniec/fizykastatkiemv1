@@ -144,7 +144,7 @@ const CAMPAIGNS = [
             'Do matury z fizyki zostało **{{dni}} dni**. Brzmi jak dużo, ale w praktyce to {{tygodnie}} tygodni, a w nich szkoła, inne przedmioty i zwykłe życie. Na fizykę realnie zostaje kilka godzin w tygodniu.',
             'Dobra wiadomość: przy 16 działach to wciąż wystarcza, **jeśli idziesz po kolei i wiesz, co robić dziś**. Po to jest planer. Gorsza wiadomość: każdy tydzień zwlekania zabiera z tego zapasu kawałek, którego potem nie da się odzyskać.',
             'Więc pytanie: **na czym stoisz?** Odpisz mi jednym zdaniem, który dział sprawia Ci najwięcej problemu. Czytam każdą odpowiedź i odpisuję, czasem z krótkim materiałem, który pomaga odblokować temat.',
-            'A jeśli czujesz, że sam planer to za mało i brakuje Ci kogoś, kto wytłumaczy „dlaczego” zamiast podać wzór, to po to jest **Kurs Pełny**: wszystkie 16 działów z lekcjami wideo, zadania z rozwiązaniami krok po kroku i ten sam planer, który prowadzi Cię do egzaminu. Cena: **828 zł** jednorazowo, z **Gwarancją Dobrego Wyniku**. Jeśli kurs Ci nie pomoże, masz jasne zasady zwrotu.',
+            'A jeśli czujesz, że sam planer to za mało i brakuje Ci kogoś, kto wytłumaczy „dlaczego” zamiast podać wzór, to po to jest **Kurs Pełny**: wszystkie 16 działów, ponad 30 godzin wideo, zadania z rozwiązaniami krok po kroku i ten sam planer, który prowadzi Cię do egzaminu. Cena: **828 zł** jednorazowo, z **Gwarancją Dobrego Wyniku**. Jeśli kurs Ci nie pomoże, masz jasne zasady zwrotu.',
         ],
         cta: { label: 'Zobacz Kurs Pełny', url: `${FRONTEND_URL}/cennik` },
         outro: [

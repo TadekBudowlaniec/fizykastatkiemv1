@@ -12,7 +12,7 @@ import { Guarantee } from '@/components/landing/Guarantee';
 import { JsonLd, breadcrumbLd, faqLd, RelatedCard, RelatedGrid } from '@/components/seo/SeoBits';
 import { CtaTracker } from '@/components/seo/SeoClient';
 import { COURSES, PLANS, SINGLE_COURSE_PRICE, TUTORING_PRICE, VIP_SEATS } from '@/lib/courses';
-import { courseLd, landingOpenGraph, DZIAL_PATH, MATURA } from '@/lib/kurs';
+import { courseLd, landingOpenGraph, DZIAL_PATH, MATURA, VIDEO_HOURS } from '@/lib/kurs';
 import { getTopic, seoTitle } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 
@@ -50,7 +50,7 @@ const faq: FaqItem[] = [
   },
   {
     q: 'Ile trwa kurs maturalny z fizyki?',
-    a: `Zależy od tego, ile już umiesz i ile czasu zostało do matury. Nie ma stałych terminów: darmowy planer rozkłada ${COURSES.length} działów na dni, które zostały do ${MATURA.examDate}, pomija działy opanowane i zostawia ostatnie 3 tygodnie na arkusze CKE.`,
+    a: `Same lekcje wideo to ponad ${VIDEO_HOURS} godzin, a ile zajmą zadania i arkusze, zależy od tego, ile już umiesz i ile czasu zostało do matury. Nie ma stałych terminów: darmowy planer rozkłada ${COURSES.length} działów na dni, które zostały do ${MATURA.examDate}, pomija działy opanowane i zostawia ostatnie 3 tygodnie na arkusze CKE.`,
     link: { href: '/planer', label: 'Rozpisz swój plan w planerze.' },
   },
   {
@@ -80,7 +80,7 @@ const faq: FaqItem[] = [
   },
   {
     q: 'Czy to kurs na żywo, czy z nagrań?',
-    a: `Kurs Pełny to nagrania: lekcje wideo HD do każdego z 16 działów, PDF-y, zadania i quizy dostępne od razu po zakupie. Uczysz się wtedy, kiedy masz czas, i wracasz do każdej lekcji bez limitu. Zajęcia na żywo są w wariancie VIP 1:1 (godzina tygodniowo z Czarkiem) oraz na korepetycjach.`,
+    a: `Kurs Pełny to nagrania: ponad ${VIDEO_HOURS} godzin lekcji wideo HD, PDF-y, zadania i quizy dostępne od razu po zakupie. Uczysz się wtedy, kiedy masz czas, i wracasz do każdej lekcji bez limitu. Zajęcia na żywo są w wariancie VIP 1:1 (godzina tygodniowo z Czarkiem) oraz na korepetycjach.`,
   },
   {
     q: 'Czy kurs obejmuje fizykę rozszerzoną w pełnym zakresie?',
@@ -241,8 +241,8 @@ export default function KursMaturalnyZFizykiPage() {
               całe przygotowanie do matury z fizyki w jednym miejscu. Materiał
               matury jest podzielony na {COURSES.length} działów, od kinematyki po fizykę jądrową i
               relatywistykę, i każdy dział przerabiasz tą samą ścieżką: lekcja wideo, teoria w PDF,
-              zadania o rosnącej trudności, prawdziwe arkusze CKE i quiz. Kurs jest nagrany
-              (lekcje wideo HD), więc zaczynasz od razu po zakupie i uczysz się we
+              zadania o rosnącej trudności, prawdziwe arkusze CKE i quiz. Kurs jest nagrany (ponad{' '}
+              {VIDEO_HOURS} godzin wideo HD), więc zaczynasz od razu po zakupie i uczysz się we
               własnym tempie, a darmowy planer rozkłada naukę na dni do egzaminu. Kurs Pełny
               kosztuje {fullPlan.price} zł jednorazowo, dostęp masz do końca sesji maturalnej.
             </p>
