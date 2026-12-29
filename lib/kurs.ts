@@ -17,8 +17,9 @@ export const MATURA = {
   resultsDate: '9 lipca 2027',
 } as const;
 
-/** Łączny czas lekcji wideo w kursie - „ponad 30 godzin” (potwierdzone przez właściciela 10.2026). */
-export const VIDEO_HOURS = 30;
+// Łącznego czasu wideo NIE podajemy (29.12.2026): „ponad 30 godzin” nie było policzone
+// z długości filmów. Po zsumowaniu długości (video_segments / YouTube) można dodać tu
+// stałą z liczbą i wrócić do niej w tekstach oraz w courseWorkload niżej.
 
 /** Ścieżka każdego działu - ta sama kolejność co w panelu kursu i planerze. */
 export const DZIAL_PATH: { name: string; desc: string }[] = [
@@ -63,7 +64,7 @@ export const COURSE_FACTS: CourseFact[] = [
   {
     label: 'Forma',
     value:
-      `Kurs online z nagrań: ponad ${VIDEO_HOURS} godzin lekcji wideo HD, PDF-y z teorią i wzorami, zadania z rozwiązaniami i quizy. Uczysz się we własnym tempie, bez stałych godzin zajęć.`,
+      `Kurs online z nagrań: lekcje wideo HD w każdym dziale, PDF-y z teorią i wzorami, zadania z rozwiązaniami i quizy. Uczysz się we własnym tempie, bez stałych godzin zajęć.`,
   },
   {
     label: 'Ścieżka działu',
@@ -116,7 +117,7 @@ export function courseLd() {
     alternateName: ['Kurs maturalny z fizyki', 'Kurs fizyki online do matury rozszerzonej'],
     // Strona docelowa kursu (frazy „kurs maturalny z fizyki”), nie strona główna.
     url: `${SITE.url}/kurs-maturalny-z-fizyki/`,
-    description: `Kurs maturalny z fizyki online na poziomie rozszerzonym: ${COURSES.length} działów, ponad ${VIDEO_HOURS} godzin wideo HD, PDF-y, zadania na wzór CKE, quizy i planer nauki. Przygotowuje do matury ${MATURA.year}.`,
+    description: `Kurs maturalny z fizyki online na poziomie rozszerzonym: ${COURSES.length} działów z lekcjami wideo HD, PDF-y, zadania na wzór CKE, quizy i planer nauki. Przygotowuje do matury ${MATURA.year}.`,
     inLanguage: 'pl',
     provider: {
       '@type': 'EducationalOrganization',
@@ -146,9 +147,8 @@ export function courseLd() {
       '@type': 'CourseInstance',
       courseMode: 'online',
       inLanguage: 'pl',
-      // Wymagane przez Google do rich resultu „Course info”. Podajemy sam czas
-      // lekcji wideo (dolna granica) - czasu na zadania nie da się uczciwie oszacować.
-      courseWorkload: `PT${VIDEO_HOURS}H`,
+      // courseWorkload (wymagany do rich resultu „Course info”) celowo pominięty,
+      // dopóki łączny czas wideo nie jest policzony z długości filmów.
       instructor: { '@id': `${SITE.url}/#czarek` },
     },
     offers: PLANS.map((p) => ({

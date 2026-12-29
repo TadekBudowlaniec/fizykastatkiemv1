@@ -4,7 +4,6 @@
 
 ## Czym jest Fizyka Statkiem
 - Kompletny kurs maturalny z fizyki online, poziom rozszerzony, 16 działów: mechanika, termodynamika, elektromagnetyzm, optyka i fizyka współczesna.
-- Kurs ma ponad 30 godzin lekcji wideo.
 - Każdy dział zawiera: wideo HD, PDF-y (teoria, wzory, zadania), quizy, spersonalizowany planer nauki oraz Gwarancję Dobrego Wyniku.
 - Dodatkowo: darmowa baza wiedzy (teoria i zadania z rozwiązaniami krok po kroku) oraz blog maturalny.
 
