@@ -10,6 +10,7 @@ import { PushSettings, isStandaloneApp } from '@/components/admin/PushSettings';
 import { StudentProgress } from '@/components/admin/StudentProgress';
 import { Campaigns } from '@/components/admin/Campaigns';
 import { Feedback } from '@/components/admin/Feedback';
+import { Inbox } from '@/components/admin/Inbox';
 import { postAdmin } from '@/components/admin/adminApi';
 
 type AdminUser = {
@@ -200,7 +201,8 @@ type IconName =
   | 'send'
   | 'search'
   | 'bell'
-  | 'star';
+  | 'star'
+  | 'inbox';
 function Icon({ name, className = 'h-5 w-5' }: { name: IconName; className?: string }) {
   const p: Record<IconName, React.ReactNode> = {
     overview: (
@@ -269,6 +271,12 @@ function Icon({ name, className = 'h-5 w-5' }: { name: IconName; className?: str
     star: (
       <>
         <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z" />
+      </>
+    ),
+    inbox: (
+      <>
+        <path d="M22 12h-6l-2 3h-4l-2-3H2" />
+        <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
       </>
     ),
   };
@@ -464,6 +472,7 @@ const NAV: { id: string; label: string; short: string; icon: IconName }[] = [
   { id: 'mailing', label: 'Sekwencja mailowa', short: 'Mailing', icon: 'mail' },
   { id: 'kampanie', label: 'Kampanie', short: 'Kampanie', icon: 'send' },
   { id: 'oceny', label: 'Oceny kursu', short: 'Oceny', icon: 'star' },
+  { id: 'poczta', label: 'Poczta', short: 'Poczta', icon: 'inbox' },
   { id: 'powiadomienia', label: 'Powiadomienia', short: 'Push', icon: 'bell' },
 ];
 
@@ -1407,6 +1416,15 @@ export default function AdminPage() {
                 ocenę” na stronie /ocena/.
               </p>
               <Feedback />
+            </div>
+
+            {/* Poczta: maile odebrane i wysłane (Resend) */}
+            <div id="poczta" className={SECTION}>
+              <h2 className="text-xl font-extrabold tracking-tight text-ink">Poczta</h2>
+              <p className="mt-1 text-sm text-muted">
+                Maile, które przyszły na adresy @fizykastatkiem.pl, i wszystko, co wysłała strona. Stuknij mail, żeby go rozwinąć.
+              </p>
+              <Inbox />
             </div>
 
             {/* Powiadomienia (panel jako aplikacja na telefonie) */}
